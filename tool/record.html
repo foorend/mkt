@@ -1,0 +1,108 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매출·재고 기록 · MKT IN SEOUL</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1a;--bg:#fafaf7;--sub:#5d5d58;--line:#dcdcd5;--soft:#f0f0ea;--hi:#ffd84d;--warn:#c2410c;font:500 16px/1.55 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.wrap{max-width:760px;margin:auto;padding:16px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+header a{font-weight:800;text-decoration:none;color:inherit}header small{color:var(--sub)}
+h1{font-size:1.6rem;letter-spacing:-.03em;margin:0 0 4px}h2{font-size:1.1rem;margin:22px 0 8px}
+.tabs{display:flex;gap:4px;margin:0 0 14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;padding:10px;font-weight:800}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.box{background:#fff;border:1px solid var(--line);padding:14px 16px;margin:0 0 10px}
+label{display:grid;gap:4px;font-size:.85rem;font-weight:700;margin:0 0 10px}
+input[type=number],input[type=date],input[type=text],input[type=password],select{border:1px solid #b9b9b0;background:#fff;padding:10px;font-size:16px;border-radius:0;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk{display:flex;gap:8px;align-items:center;font-weight:700}.chk input{width:20px;height:20px;accent-color:#1c1c1a}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:11px 18px;font-weight:800;width:100%}.btn.line{background:#fff;color:var(--ink);width:auto;padding:7px 12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);margin:0 0 10px}.kpis div{padding:12px 14px;border-bottom:1px solid var(--line)}.kpis div:nth-child(odd){border-right:1px solid var(--line)}
+.kpis small{display:block;color:var(--sub);font-size:.78rem}.kpis strong{font-size:1.35rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--soft)}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}.warn{color:var(--warn);font-weight:800}.note{color:var(--sub);font-size:.82rem}
+.del{border:0;background:none;color:var(--sub);text-decoration:underline;padding:0 4px}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;font-weight:700;font-size:.9rem}
+.gate{max-width:420px;margin:12vh auto;text-align:left}
+</style></head><body><div class="wrap">
+<header><a href="../#tool-record">← MKT IN SEOUL</a><small>PRO · 매출·재고 기록</small></header>
+
+<section id="gate" class="gate" hidden><h1>PRO 코드를 넣어 주세요</h1><p class="note">PRO 신청 후 받은 코드입니다. 한 번 넣으면 이 기기에서는 다시 묻지 않습니다.</p>
+<form id="gateForm"><label>코드<input id="code" type="password" autocomplete="off" required></label><button class="btn">열기</button><p id="gateMsg" class="warn" role="alert"></p></form>
+<p class="note"><a href="../#book">코드가 없다면 PRO 신청</a></p></section>
+
+<section id="app" hidden>
+<div class="tabs" role="tablist"><button data-t="sales" aria-pressed="true">매출 입력</button><button data-t="stock" aria-pressed="false">재고 입력</button><button data-t="dash" aria-pressed="false">한눈에</button></div>
+
+<div data-p="sales"><form id="salesForm" class="box"><h1>오늘 매출</h1>
+<div class="row"><label>날짜<input id="sDate" type="date" required></label><label>매출(원)<input id="sAmt" type="number" inputmode="numeric" min="0" required></label></div>
+<div class="row"><label>주문 수(선택)<input id="sOrd" type="number" inputmode="numeric" min="0"></label><label class="chk" style="align-self:center"><input id="sAd" type="checkbox"> 오늘 광고 켬</label></div>
+<button class="btn">저장</button><p class="note">같은 날짜를 다시 저장하면 덮어씁니다.</p></form>
+<h2>최근 기록</h2><div class="scroll"><table id="salesList"></table></div></div>
+
+<div data-p="stock" hidden><form id="itemForm" class="box"><h1>재고 품목</h1><div class="row"><label>품목<input id="iName" type="text" placeholder="예: 원두" required></label><label>단위<input id="iUnit" type="text" placeholder="kg, 개, 팩" required></label></div><button class="btn line">품목 추가</button></form>
+<form id="stockForm" class="box"><h1>이번 주 재고 세기</h1><label>센 날<input id="kDate" type="date" required></label><div id="stockRows"></div><button class="btn">저장</button>
+<p class="note">남은 양: 지금 창고에 있는 양 · 들어온 양: 지난번 센 뒤로 받은 양. 두 번째 기록부터 주 사용량과 소진 예상이 나옵니다.</p></form></div>
+
+<div data-p="dash" hidden><h1>한눈에</h1><p class="note" id="dashNote"></p><div class="kpis" id="kpis"></div>
+<h2>최근 14일 매출</h2><div id="chart"></div><p class="note">노란 막대 = 광고 켠 날</p>
+<h2>재고</h2><div class="scroll"><table id="stockTable"></table></div>
+<h2>백업</h2><p class="note">기록은 이 기기의 브라우저에만 저장됩니다. 폰을 바꾸거나 다른 기기에서 보려면 백업 파일을 옮기세요.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" id="exp" type="button">백업 파일 저장</button><label class="btn line" style="margin:0;display:inline-block">백업 불러오기<input id="imp" type="file" accept="application/json" hidden></label></div></div>
+</section></div>
+<script type="module">
+import { weekSummary, adSplit, lastDays, stockStatus } from './record.js';
+const $ = id => document.getElementById(id), won = n => n == null ? '—' : Math.round(n).toLocaleString('ko-KR');
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const KEY = 'mkt-record', HASH = 'a3791ce872df5abf5e210e80dc1040bab0e8b0ed79d35887c99bfb61e4f0a4ac';
+let db = JSON.parse(localStorage.getItem(KEY) || '{"sales":[],"items":[],"counts":[]}');
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const toast = t => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 1600); };
+
+// ponytail: 코드 하나를 모든 PRO 고객이 같이 씀(해시만 저장). 결제·계정이 붙으면 서버 확인으로 바꿀 것
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const open = () => { $('gate').hidden = true; $('app').hidden = false; draw(); };
+if (localStorage.getItem('mkt-pro') === HASH) open(); else $('gate').hidden = false;
+$('gateForm').onsubmit = async e => { e.preventDefault(); const h = await sha($('code').value.trim().toUpperCase());
+  if (h === HASH) { localStorage.setItem('mkt-pro', h); open(); } else $('gateMsg').textContent = '코드가 맞지 않습니다.'; };
+
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); draw(); };
+
+$('sDate').value = $('kDate').value = today();
+$('salesForm').onsubmit = e => { e.preventDefault();
+  const r = { date: $('sDate').value, amount: +$('sAmt').value, orders: +$('sOrd').value || 0, ad: $('sAd').checked };
+  db.sales = db.sales.filter(s => s.date !== r.date).concat(r).sort((a, b) => a.date < b.date ? 1 : -1); save();
+  $('sAmt').value = $('sOrd').value = ''; $('sAd').checked = false; toast('저장했습니다'); draw(); };
+$('itemForm').onsubmit = e => { e.preventDefault(); const n = $('iName').value.trim();
+  if (db.items.some(i => i.name === n)) return toast('이미 있는 품목입니다');
+  db.items.push({ name: n, unit: $('iUnit').value.trim() }); save(); $('iName').value = $('iUnit').value = ''; draw(); };
+$('stockForm').onsubmit = e => { e.preventDefault(); const d = $('kDate').value;
+  db.items.forEach((it, i) => { const l = $('L' + i).value; if (l === '') return;
+    db.counts = db.counts.filter(c => !(c.date === d && c.item === it.name)).concat({ date: d, item: it.name, left: +l, inbound: +$('N' + i).value || 0 }); });
+  save(); toast('저장했습니다'); draw(); };
+document.addEventListener('click', e => { const t = e.target.dataset;
+  if (t.delSale && confirm(`${t.delSale} 매출 기록을 지울까요?`)) { db.sales = db.sales.filter(s => s.date !== t.delSale); save(); draw(); }
+  if (t.delItem && confirm(`${t.delItem} 품목과 기록을 지울까요?`)) { db.items = db.items.filter(i => i.name !== t.delItem); db.counts = db.counts.filter(c => c.item !== t.delItem); save(); draw(); } });
+
+function draw() {
+  $('salesList').innerHTML = '<tr><th>날짜</th><th>매출</th><th>주문</th><th>광고</th><th></th></tr>' + (db.sales.slice(0, 14).map(s =>
+    `<tr><td>${s.date}</td><td>${won(s.amount)}</td><td>${s.orders || '—'}</td><td>${s.ad ? '켬' : ''}</td><td><button class="del" data-del-sale="${s.date}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">아직 기록이 없습니다.</td></tr>');
+  $('stockRows').innerHTML = db.items.length ? db.items.map((it, i) =>
+    `<div class="row"><label>${esc(it.name)} 남은 양(${esc(it.unit)})<input id="L${i}" type="number" inputmode="decimal" min="0" step="any"></label><label>들어온 양(${esc(it.unit)})<input id="N${i}" type="number" inputmode="decimal" min="0" step="any"></label></div>`).join('') : '<p class="note">먼저 위에서 품목을 추가하세요.</p>';
+  const t = today(), w = weekSummary(db.sales, t), a = adSplit(db.sales);
+  $('dashNote').textContent = `최근 7일(${w.days}일 기록) 기준`;
+  $('kpis').innerHTML = `<div><small>최근 7일 매출</small><strong>${won(w.amount)}</strong></div><div><small>그 전 7일 대비</small><strong>${w.change == null ? '—' : (w.change >= 0 ? '+' : '') + Math.round(w.change * 100) + '%'}</strong></div><div><small>객단가</small><strong>${won(w.ticket)}</strong></div><div><small>일평균: 광고 켠 날 / 안 켠 날</small><strong>${won(a.ad)} / ${won(a.noAd)}</strong></div>`;
+  const d = lastDays(db.sales, t, 14), ads = new Set(db.sales.filter(s => s.ad).map(s => s.date)), m = Math.max(1, ...d.map(x => x.amount)), W = 640, H = 180, bw = (W - 20) / 14;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 14일 매출 막대">${d.map((x, i) => { const h = x.amount / m * (H - 40);
+    return `<rect x="${10 + i * bw + bw * .15}" y="${H - 22 - h}" width="${bw * .7}" height="${h}" fill="${ads.has(x.date) ? '#ffd84d' : '#1c1c1a'}"/><text x="${10 + i * bw + bw / 2}" y="${H - 7}" font-size="11" text-anchor="middle" fill="#5d5d58">${+x.date.slice(8)}</text>`; }).join('')}</svg>`;
+  const st = stockStatus(db.items, db.counts);
+  $('stockTable').innerHTML = '<tr><th>품목</th><th>남은 양</th><th>주 사용량</th><th>소진 예상</th><th></th></tr>' + (st.map(s =>
+    `<tr><td>${esc(s.name)}</td><td>${s.left ?? '—'} ${esc(s.unit)}</td><td>${s.weekly == null ? '—' : +s.weekly.toFixed(1) + ' ' + esc(s.unit)}</td><td class="${s.daysLeft != null && s.daysLeft <= 7 ? 'warn' : ''}">${s.daysLeft == null ? '—' : Math.floor(s.daysLeft) + '일'}</td><td><button class="del" data-del-item="${esc(s.name)}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">재고 품목이 없습니다.</td></tr>');
+}
+$('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' })); a.download = `매출재고_${today()}.json`; a.click(); };
+$('imp').onchange = async e => { try { const v = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(v.sales) || !Array.isArray(v.items) || !Array.isArray(v.counts)) throw 0;
+  if (confirm('지금 기록을 백업 파일 내용으로 바꿀까요?')) { db = v; save(); draw(); toast('불러왔습니다'); } } catch { toast('백업 파일이 아닙니다'); } e.target.value = ''; };
+</script></body></html>
