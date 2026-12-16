@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>매출·재고 기록 · MKT IN SEOUL</title><meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
+
+
 <link rel="stylesheet" href="tool.css"></head><body><div class="wrap">
 <header><a href="../#tool-record">← MKT IN SEOUL</a><small>PRO · 매출·재고 기록</small></header>
 
@@ -23,7 +23,7 @@
 <p class="note">남은 양: 지금 창고에 있는 양 · 들어온 양: 지난번 센 뒤로 받은 양. 두 번째 기록부터 주 사용량과 소진 예상이 나옵니다.</p></form></div>
 
 <div data-p="dash" hidden><h1>한눈에</h1><p class="note" id="dashNote"></p><div class="kpis" id="kpis"></div>
-<h2>최근 14일 매출</h2><div id="chart"></div><p class="note">노란 막대 = 광고 켠 날</p>
+<h2>최근 14일 매출</h2><div id="chart"></div><p class="note">검은 막대 = 광고 켠 날 · 회색 = 광고 안 한 날</p>
 <h2>재고</h2><div class="scroll"><table id="stockTable"></table></div>
 <h2>백업</h2><p class="note">기록은 이 기기의 브라우저에만 저장됩니다. 폰을 바꾸거나 다른 기기에서 보려면 백업 파일을 옮기세요.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" id="exp" type="button">백업 파일 저장</button><label class="btn line" style="margin:0;display:inline-block">백업 불러오기<input id="imp" type="file" accept="application/json" hidden></label></div></div>
@@ -71,7 +71,7 @@ function draw() {
   $('kpis').innerHTML = `<div><small>최근 7일 매출</small><strong>${won(w.amount)}</strong></div><div><small>그 전 7일 대비</small><strong>${w.change == null ? '—' : (w.change >= 0 ? '+' : '') + Math.round(w.change * 100) + '%'}</strong></div><div><small>객단가</small><strong>${won(w.ticket)}</strong></div><div><small>일평균: 광고 켠 날 / 안 켠 날</small><strong>${won(a.ad)} / ${won(a.noAd)}</strong></div>`;
   const d = lastDays(db.sales, t, 14), ads = new Set(db.sales.filter(s => s.ad).map(s => s.date)), m = Math.max(1, ...d.map(x => x.amount)), W = 640, H = 180, bw = (W - 20) / 14;
   $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 14일 매출 막대">${d.map((x, i) => { const h = x.amount / m * (H - 40);
-    return `<rect x="${10 + i * bw + bw * .15}" y="${H - 22 - h}" width="${bw * .7}" height="${h}" fill="${ads.has(x.date) ? '#ffd84d' : '#1c1c1a'}"/><text x="${10 + i * bw + bw / 2}" y="${H - 7}" font-size="11" text-anchor="middle" fill="#5d5d58">${+x.date.slice(8)}</text>`; }).join('')}</svg>`;
+    return `<rect x="${10 + i * bw + bw * .15}" y="${H - 22 - h}" width="${bw * .7}" height="${h}" fill="${ads.has(x.date) ? '#111' : '#c9c9c9'}"/><text x="${10 + i * bw + bw / 2}" y="${H - 7}" font-size="11" text-anchor="middle" fill="#5d5d58">${+x.date.slice(8)}</text>`; }).join('')}</svg>`;
   const st = stockStatus(db.items, db.counts);
   $('stockTable').innerHTML = '<tr><th>품목</th><th>남은 양</th><th>주 사용량</th><th>소진 예상</th><th></th></tr>' + (st.map(s =>
     `<tr><td>${esc(s.name)}</td><td>${s.left ?? '—'} ${esc(s.unit)}</td><td>${s.weekly == null ? '—' : +s.weekly.toFixed(1) + ' ' + esc(s.unit)}</td><td class="${s.daysLeft != null && s.daysLeft <= 7 ? 'warn' : ''}">${s.daysLeft == null ? '—' : Math.floor(s.daysLeft) + '일'}</td><td><button class="del" data-del-item="${esc(s.name)}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">재고 품목이 없습니다.</td></tr>');

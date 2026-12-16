@@ -1,4 +1,4 @@
-:root{--ink:#1c1c1a;--bg:#fafaf7;--sub:#5d5d58;--line:#dcdcd5;--soft:#f0f0ea;--hi:#ffd84d;--warn:#c2410c;font:500 16px/1.55 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
+:root{--ink:#0b0b0b;--bg:#fff;--sub:#545454;--line:#ddd;--soft:#f6f6f6;--hi:#ffd84d;--warn:#c2410c;font:500 16px/1.55 Inter,Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 .wrap{max-width:760px;margin:auto;padding:16px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}

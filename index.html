@@ -1,241 +1,220 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="외식업 사장님을 위한 마케팅 기본기, 인플루언서 거르는 법, 광고 용어, 마케팅 도구와 네이버 플레이스·메타 광고 대행. FOOREND.">
-<title>MKT IN SEOUL · FOOREND</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="외식업 마케팅 대시보드. 기본기, 매출·광고, 네이버 플레이스, 메타 광고, 리뷰·검색어, 인플루언서, 재고. FOOREND.">
+<title>MKT IN SEOUL · FOOREND</title><link rel="stylesheet" href="styles.css">
 <style>
-:root{--ink:#1c1c1a;--bg:#fafaf7;--sub:#5d5d58;--line:#dcdcd5;--soft:#f0f0ea;--hi:#ffd84d;font:500 18px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
-*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:pointer}[hidden]{display:none!important}
-:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
-.top{position:fixed;inset:0 0 auto;height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 max(20px,calc(50% - 560px));border-bottom:1px solid var(--line);background:var(--bg);z-index:5;gap:16px}
-.top b{font-weight:800;font-size:.95rem;white-space:nowrap}.top nav{display:flex;gap:20px;overflow:auto}
-.top nav a{text-decoration:none;font-size:.9rem;font-weight:700;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}.top nav a[aria-current]{border-color:var(--ink)}
-.bottom{position:fixed;inset:auto 0 0;height:64px;display:flex;align-items:center;gap:16px;padding:0 max(20px,calc(50% - 560px));border-top:1px solid var(--line);background:var(--bg);z-index:5}
-.bottom button{border:1px solid var(--ink);background:none;padding:7px 16px;font-weight:700;font-size:.9rem}.bottom #next{background:var(--ink);color:#fff}
-.bottom button:disabled{opacity:.35;cursor:default}.prog{flex:1;height:2px;background:var(--line)}.prog span{display:block;height:100%;background:var(--ink);transition:width .2s}.count{font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
-main{padding:56px 0 64px}
-.slide{min-height:calc(100vh - 120px);min-height:calc(100dvh - 120px);display:flex;flex-direction:column;justify-content:safe center;padding:40px max(20px,calc(50% - 560px))}
-.slide:not(.on){display:none}
-h1{font-size:clamp(3rem,10vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:0 0 20px}
-h2{font-size:clamp(1.8rem,4.4vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.2;margin:0 0 14px}
-h3{font-size:1.05rem;font-weight:800;margin:0 0 6px}
-.kick{font-weight:800;font-size:1.05rem;margin:0 0 10px}.lead{font-size:1.1rem;max-width:44em;margin:0 0 22px}
-.sub,.note{color:var(--sub)}.note{font-size:.85rem;margin:12px 0 0}
-mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit}
-.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.box{background:#fff;border:1px solid var(--line);padding:16px 18px}.box p{margin:0;font-size:.92rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:800;border:1px solid var(--ink);padding:1px 7px;margin-bottom:8px}.tag.pro{background:var(--ink);color:#fff}.tag.free{background:var(--hi);border-color:var(--hi)}
-.check label{display:flex;gap:10px;cursor:pointer}.check input{width:18px;height:18px;margin-top:3px;accent-color:#1c1c1a;flex:none}.check .done{background:var(--soft)}
-.meter{display:flex;gap:12px;align-items:center;font-weight:800;margin:0 0 12px}.meter i{flex:1;height:5px;background:var(--line)}.meter i span{display:block;height:100%;background:var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
-table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;background:#fff}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--soft);font-weight:800}th:first-child,td:first-child{text-align:left}
-.scroll{overflow:auto}
-.ex{position:relative}.ex::before{content:"예시";position:absolute;top:-10px;right:10px;background:var(--hi);font-size:.72rem;font-weight:800;padding:1px 8px;z-index:1}
+.top nav{gap:26px}
+.sec{padding:34px 0 10px;border-top:2px solid var(--ink);margin-top:34px;scroll-margin-top:10px}
+.sec>header h2{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.05em;margin:8px 0 6px}
+.sec>header p{margin:0 0 18px;color:var(--sub);max-width:72ch}
+h3{font-size:1.02rem;margin:22px 0 8px;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);padding:16px 18px;background:#fff}
+.card h4{font-size:1rem;margin:4px 0 6px;letter-spacing:-.02em}.card p{margin:0;font-size:.92rem;color:#333}
+.card label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.card input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:#111;flex:none}.card.done{background:var(--soft)}
+.score{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-weight:750}.score .meter{flex:1;height:6px;background:#e7e7e7}.score .meter span{display:block;height:100%;background:#111;transition:width .2s}
+.guide{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 0 6px}.guide div{padding:12px 14px;font-size:.88rem}.guide div+div{border-left:1px solid var(--line)}.guide b{display:block;font-size:.8rem;font-family:ui-monospace,monospace;letter-spacing:.1em}
+.store{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);padding:10px 14px;font-size:.88rem;margin:0 0 12px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}
+.kpi div{padding:14px 16px;border-bottom:1px solid var(--line)}.kpi div:not(:nth-child(4n)){border-right:1px solid var(--line)}.kpi div:nth-last-child(-n+4){border-bottom:0}
+.kpi small{display:block;font-size:.8rem;color:var(--sub)}.kpi strong{display:block;font-size:clamp(1.15rem,2.4vw,1.7rem);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:3px 0}
+.up{color:#111;font-weight:750;font-size:.82rem}.down{color:#c2410c;font-weight:750;font-size:.82rem}
+.fig{border:1px solid var(--line);background:#fff;padding:12px}.fig svg{width:100%;height:auto;display:block}
+.key{display:flex;gap:16px;justify-content:flex-end;font-size:.82rem;color:var(--sub);margin-top:6px;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.calc{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:12px}
+.calc .panel label{display:grid;gap:4px;margin:0 0 9px;font-size:.88rem;font-weight:650}
+.flags{padding-left:18px}.flags li{margin:0 0 7px}
 .blur{filter:blur(4px);user-select:none;pointer-events:none}
-.lockbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px dashed var(--ink);padding:12px 16px;margin-top:14px;background:#fff}
-.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 18px;font-weight:800;text-decoration:none;display:inline-block}.btn.line{background:#fff;color:var(--ink)}
-.kw{display:flex;flex-wrap:wrap;gap:6px}.kw span{background:#fff;border:1px solid var(--line);padding:4px 10px;font-size:.9rem}
-.rv{display:grid;gap:10px}.rv .box b{font-size:.8rem}.rv .reply{border-left:3px solid var(--ink);padding-left:10px;margin-top:8px}
-.tabs{display:flex;gap:4px;margin:0 0 10px}.tabs button{border:1px solid var(--line);background:#fff;padding:6px 14px;font-weight:700}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-label.f{display:grid;gap:4px;font-size:.85rem;font-weight:700;margin:0 0 10px}
-label.f input,label.f select,label.f textarea{border:1px solid #b9b9b0;background:#fff;padding:8px 10px;font-size:16px;border-radius:0;width:100%}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);margin:0 0 12px}.kpis div{padding:12px 14px}.kpis div+div{border-left:1px solid var(--line)}
-.kpis small{display:block;color:var(--sub);font-size:.78rem}.kpis strong{font-size:1.45rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.term{font-size:clamp(3rem,9vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:1}.term small{font-size:1.1rem;color:var(--sub);letter-spacing:0;margin-left:10px;font-weight:700}
-.formula{display:inline-block;background:#fff;border:1px solid var(--ink);padding:10px 16px;font-weight:800;font-size:1.15rem;margin:6px 0 18px}
-.chart svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
-.consent{display:flex!important;gap:8px;align-items:flex-start;font-weight:500!important}.consent input{width:auto!important;margin-top:4px}
-.price{font-size:2rem;font-weight:800;letter-spacing:-.04em}
-@media (max-width:800px){:root{font-size:16px}.g3,.g4,.two{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(3){border-left:0}.kpis div:nth-child(n+3){border-top:1px solid var(--line)}.top b{display:none}.slide{justify-content:flex-start}}
+.lockbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed #888;padding:12px 16px;margin-top:10px;background:repeating-linear-gradient(135deg,#fafafa 0 1px,#fff 1px 8px)}
+.lockbar b::before{content:"🔒 "}
+.ex{font:700 .72rem/1 ui-monospace,monospace;letter-spacing:.1em;background:#111;color:#fff;padding:3px 7px;margin-left:8px;vertical-align:3px}
+td:first-child{text-align:left}td.l{text-align:left;white-space:normal}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border:1px solid var(--line);background:#fff;margin:0}
+.terms div{padding:14px 16px;border-bottom:1px solid var(--line)}.terms dt{font-weight:800}.terms dd{margin:4px 0 0;font-size:.9rem;color:#333}.terms code{font:700 .85rem ui-monospace,monospace;background:var(--soft);padding:1px 5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 0 16px}
+.steps div{padding:14px 16px}.steps div+div{border-left:1px solid var(--line)}.steps b{display:block;font-size:.98rem;margin:4px 0}
+.agency{background:#101010;color:#fff;padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.agency .eyebrow,.agency .muted{color:#bbb}.agency .plan{border-top:1px solid #444;padding:12px 0}.agency .plan b{font-size:1.6rem;letter-spacing:-.05em;display:block}
+.agency form{display:grid;gap:9px}.agency label{display:grid;gap:4px;font-size:.88rem;font-weight:650}
+.agency input,.agency select,.agency textarea{background:#fff;color:#111;border:0;border-radius:0;padding:9px 10px;font:inherit;font-size:16px}
+.agency .consent{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.82rem;color:#ccc}
+.agency .button{background:#fff;color:#111}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prolist{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:860px){.frame{width:calc(100% - 32px)}.calc,.agency{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.kpi div{border-right:0!important;border-bottom:1px solid var(--line)!important}.kpi div:nth-child(odd){border-right:1px solid var(--line)!important}
+.guide,.steps,.prolist{grid-template-columns:1fr 1fr}.guide div:nth-child(3),.steps div:nth-child(3){border-left:0}.guide div:nth-child(n+3),.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style></head><body>
-<header class="top"><b>MKT IN SEOUL · FOOREND</b><nav id="nav" aria-label="목차"></nav></header>
-<main id="deck">
+<header class="top"><div class="frame brand"><a href="#top" aria-label="FOOREND · MKT IN SEOUL"><img src="art/foorend-original.png" alt="FOOREND" width="88" height="44"></a><small>F&amp;B MARKETING / SEOUL</small></div>
+<nav class="frame" aria-label="주 메뉴"><a href="#basics">기본기</a><a href="#summary">요약</a><a href="#trend">매출·광고</a><a href="#place">네이버 플레이스</a><a href="#meta">메타 광고</a><a href="#review">리뷰·검색어</a><a href="#buzz">인플루언서</a><a href="#stock">재고</a><a href="#terms">용어</a><a href="#pro">PRO</a><a href="#agency">맡기기</a></nav></header>
+<main class="frame" id="top">
+<div class="intro"><div class="eyebrow">F&amp;B MARKETING DASHBOARD</div><h1>MKT IN SEOUL<span class="dot">.</span></h1><p>광고비를 쓰기 전에, 손님이 우리 가게를 찾는 길부터 막힌 곳이 없는지 봅니다.</p></div>
+<div class="guide"><div><b>01</b>맨 위 기본기 여덟 가지부터 체크</div><div><b>02</b>예시 매장 숫자로 대시보드 읽는 법 익히기</div><div><b>03</b>🔒 표시는 PRO 100,000원 · 내 가게 숫자로</div><div><b>04</b>광고를 맡기면 매주 이 대시보드로 보고</div></div>
 
-<section class="slide" data-ch="소개" id="top">
-<p class="kick">외식업 마케팅 스터디</p><h1>MKT IN SEOUL</h1>
-<p class="lead">광고비를 쓰기 전에 <mark>손님이 우리 가게를 찾는 길</mark>부터 막힌 곳이 없는지 봅니다. 공부는 무료, 매일 쓰는 도구와 광고 대행은 유료입니다.</p>
-<div class="grid g3"><div class="box"><span class="tag free">무료</span><h3>배우기</h3><p>기본기 여덟 가지, 인플루언서 거르는 법, 노출·CTR·CPC·ROAS</p></div>
-<div class="box"><span class="tag pro">100,000원</span><h3>마케팅 도구</h3><p>검색어 만들기, 리뷰 답글 자동화, 매출·재고 기록, 인플루언서 분석</p></div>
-<div class="box"><span class="tag">맡기기</span><h3>광고 대행</h3><p>네이버 플레이스 월 200,000원 · 메타 광고 상담. 결과보고서까지</p></div></div>
-</section>
+<section class="sec" id="basics"><header><span class="eyebrow">01 / BASICS FIRST</span><h2>광고 전에 끝내야 할 여덟 가지</h2><p>업종·동네와 상관없이 해두면 손해 볼 일이 없는 것들입니다. 체크하면 이 브라우저에 저장됩니다. ★는 PRO 도구가 대신해 줍니다.</p></header>
+<div class="score"><span id="scoreText">0 / 8</span><div class="meter"><span id="scoreBar" style="width:0"></span></div></div>
+<div class="cards" id="basicCards"></div></section>
 
-<section class="slide" data-ch="기본기" id="basics">
-<p class="kick">광고 전에 끝내야 할 여덟 가지</p><h2>업종·동네와 상관없이 해두면 손해 볼 일이 없는 것</h2>
-<div class="meter"><span id="scoreText">0 / 8</span><i><span id="scoreBar" style="width:0"></span></i></div>
-<div class="grid g4 check" id="basicCards"></div>
-<p class="note">체크하면 이 브라우저에 저장됩니다. ★ 표시는 PRO 도구가 대신해 줍니다.</p>
-</section>
+<section class="sec" id="summary"><header><span class="eyebrow">02 / OVERVIEW</span><h2>이번 주 우리 가게<span class="ex">예시</span></h2><p>매출, 광고, 플레이스를 한 화면에. 기간을 바꾸면 직전 같은 기간과 비교합니다.</p></header>
+<div class="store"><span><b>예시 매장</b> · 성수동 브런치 카페 · 2026.9.17~12.15 · 가상 데이터</span><div class="switch" id="period"><button data-d="7" aria-pressed="true">최근 7일</button><button data-d="14" aria-pressed="false">14일</button><button data-d="30" aria-pressed="false">30일</button></div></div>
+<div class="kpi" id="kpi"></div>
+<div class="lockbar"><span><b>내 가게 숫자로 보기</b> 매일 매출, 매주 재고만 입력하면 내 가게 숫자로 정리됩니다.</span><a class="button" href="tool/record.html">PRO 코드로 열기</a></div></section>
 
-<section class="slide" data-ch="도구" id="tool-keyword">
-<div class="two"><div><span class="tag pro">PRO 도구 1</span><h2>손님이 검색할 말,<br>대신 뽑아 드립니다</h2>
-<p class="lead">손님은 가게 이름이 아니라 "성수 브런치"처럼 찾습니다. 가게 이름·동네·업종·대표 메뉴를 넣으면 플레이스 소개글, 메뉴 이름, 광고 검색어에 쓸 말을 묶어서 줍니다.</p><a class="btn line" href="tool/keyword.html">PRO 코드로 도구 열기</a></div>
-<div class="box ex"><b>입력</b><p class="sub">성수동 · 브런치 카페 · 대표 메뉴 리코타 팬케이크</p><hr>
-<b>동네 + 업종</b><div class="kw"><span>성수 브런치</span><span>성수동 브런치 카페</span><span>서울숲 브런치</span><span>뚝섬역 카페</span></div>
-<b>동네 + 메뉴</b><div class="kw"><span>성수 팬케이크</span><span>서울숲 리코타</span><span>성수 수플레</span></div>
-<b>상황</b><div class="kw"><span>성수 데이트 브런치</span><span>성수 주말 아침</span><span>서울숲 산책 후 카페</span></div>
-<div class="blur"><b>소개글 문장 · 광고 검색어 묶음 · 월별 바꿀 말</b><div class="kw"><span>성수 브런치 맛집 추천</span><span>성수 조용한 카페</span><span>성수 반려견 동반 브런치</span></div></div></div></div>
-</section>
+<section class="sec" id="trend"><header><span class="eyebrow">03 / SALES · ADS</span><h2>매출과 광고, 같이 보기<span class="ex">예시</span></h2><p>막대는 하루 매출, 검은 막대는 광고를 켠 날입니다. 점선은 그날 쓴 광고비입니다.</p></header>
+<div class="fig" id="trendFig"></div><div class="key"><span><i style="background:#c9c9c9"></i>광고 안 한 날 매출</span><span><i style="background:#111"></i>광고 켠 날 매출</span><span><i style="border-top:2px dashed #c2410c;height:0"></i>광고비</span></div>
+<p class="muted" id="trendNote"></p></section>
 
-<section class="slide" data-ch="도구" id="tool-review">
-<div class="two"><div><span class="tag pro">PRO 도구 2</span><h2>리뷰 답글,<br>매일 쓰지 않아도 됩니다</h2>
-<p class="lead">리뷰를 붙여 넣으면 칭찬·불만·사진 리뷰를 나눠 우리 가게 말투로 답글 초안을 만듭니다. 사장님은 읽고 고쳐서 올리기만 하면 됩니다.</p>
-<p class="note">불만 리뷰는 자동으로 올리지 않고 꼭 사장님이 확인하게 둡니다.</p></div>
-<div class="rv ex"><div class="box"><b>칭찬 리뷰</b><p>"팬케이크 진짜 폭신해요. 또 올게요!"</p><p class="reply">폭신함 알아봐 주셔서 감사해요. 다음엔 시즌 과일 올린 것도 드셔 보세요. 기다릴게요!</p></div>
-<div class="box"><b>불만 리뷰</b><p>"주말에 40분 기다렸는데 안내가 없었어요."</p><p class="reply">오래 기다리시게 해 죄송합니다. 이번 주부터 주말엔 입구에 대기 순서와 예상 시간을 적어 두겠습니다.</p></div>
-<div class="box blur"><b>사진 리뷰</b><p>"창가 자리 햇살 최고"</p><p class="reply">창가 자리는 오전 10시~12시가 가장 밝아요...</p></div></div></div>
-<p class="note">예시 리뷰는 설명을 위해 지어낸 글입니다.</p>
-</section>
+<section class="sec" id="place"><header><span class="eyebrow">04 / NAVER PLACE ADS</span><h2>네이버 플레이스 광고 성과<span class="ex">예시</span></h2><p>'동네 + 업종'을 검색한 사람에게 지도·플레이스 영역에서 먼저 보이는 광고입니다. 클릭이 일어날 때 비용이 나갑니다. 아래는 대행 고객이 매주 받는 검색어별 성과표입니다.</p></header>
+<div class="scroll"><table id="placeTable"></table></div>
+<div class="lockbar"><span><b>검색어별 성과표 전체</b> 광고 계정을 받아 저희가 운영하고 매주 보내 드립니다.</span><a class="button" href="#agency" data-type="place">월 200,000원 대행 신청</a></div>
+<h3>직접 해 보신다면</h3>
+<div class="cards">
+<div class="card"><span class="eyebrow">BEFORE</span><h4>플레이스부터 채우기</h4><p>사진·메뉴·가격·영업시간이 비어 있으면 클릭해 들어온 손님이 그냥 나갑니다.</p></div>
+<div class="card"><span class="eyebrow">KEYWORD</span><h4>손님이 치는 말로</h4><p>'역 이름 + 메뉴', '동네 + 상황(데이트·회식)'처럼 실제로 검색하는 말을 고릅니다.</p></div>
+<div class="card"><span class="eyebrow">BUDGET</span><h4>하루 한도를 정하고 시작</h4><p>처음 2주는 작게 걸고, 어떤 검색어에서 전화·길찾기가 나오는지 봅니다.</p></div>
+<div class="card"><span class="eyebrow">CHECK</span><h4>클릭 말고 행동을 보기</h4><p>전화·길찾기·예약·저장이 늘었는지 매주 같은 요일에 적어야 광고가 일했는지 압니다.</p></div></div></section>
 
-<section class="slide" data-ch="도구" id="tool-record">
-<div class="two"><div><span class="tag pro">PRO 도구 3</span><h2>매출은 매일, 재고는 매주.<br>입력만 하면 보입니다</h2>
-<p class="lead">현장에서 휴대폰으로 숫자만 넣으면 지난주와 비교, 광고한 날과 안 한 날의 차이, 떨어질 재고가 한 화면에 정리됩니다.</p><a class="btn line" href="tool/record.html">PRO 코드로 도구 열기</a></div>
-<div class="ex"><div class="kpis"><div><small>이번 주 매출</small><strong>8,420,000</strong></div><div><small>지난주 대비</small><strong>+6%</strong></div><div><small>객단가</small><strong>18,300</strong></div><div><small>곧 떨어질 재고</small><strong>2개</strong></div></div>
-<div class="chart" id="weekChart"></div>
-<div class="scroll blur" style="margin-top:10px"><table><tr><th>재고</th><th>남은 양</th><th>주 사용량</th><th>소진 예상</th></tr><tr><td>리코타 치즈</td><td>3kg</td><td>4kg</td><td>5일</td></tr><tr><td>원두</td><td>6kg</td><td>5kg</td><td>8일</td></tr></table></div></div></div>
-</section>
+<section class="sec" id="meta"><header><span class="eyebrow">05 / META ADS</span><h2>인스타그램·페이스북 광고 성과<span class="ex">예시</span></h2><p>가게 주변 사람에게 보여 줄 수 있어서 동네 가게에 맞습니다. 같은 예산으로 소재만 바꿔 비교한 결과입니다.</p></header>
+<div class="scroll"><table id="metaTable"></table></div>
+<div class="lockbar"><span><b>소재별 성과표 전체</b> 캠페인 세팅부터 운영·보고까지 맡기실 수 있습니다.</span><a class="button" href="#agency" data-type="meta">메타 광고 대행 상담</a></div>
+<h3>예산으로 노출 가늠하기</h3>
+<div class="calc"><div class="panel">
+<label>하루 예산(원)<input id="mB" type="number" min="0" step="1000" value="10000"></label>
+<label>기간(일)<input id="mD" type="number" min="1" value="14"></label>
+<label>1,000회 노출당 비용(CPM, 원)<input id="mC" type="number" min="1" value="5000"></label>
+<p class="muted">CPM은 예시값입니다. 광고 관리자에 나온 내 값으로 바꾸세요.</p></div>
+<div class="report"><div class="metrics" id="mOut" aria-live="polite"></div>
+<div class="panel"><h2>처음 캠페인 순서</h2><ol class="flags">
+<li><b>목표 하나</b> — 프로필 방문·메시지·길찾기 중 하나만.</li>
+<li><b>위치는 가게 반경</b> — 실제로 걸어오거나 차로 올 수 있는 거리까지만.</li>
+<li><b>세로 영상 2~3개 비교</b> — 같은 예산으로 며칠 돌리고 반응 좋은 하나에 예산을 옮깁니다.</li>
+<li><b>첫 3초에 메뉴</b> — 외관보다 먹고 싶은 장면을 먼저.</li></ol></div></div></div></section>
 
-<section class="slide" data-ch="도구" id="pro">
-<span class="tag pro">PRO</span><h2>마케팅 도구 전부, 100,000원</h2>
-<p class="lead">아래 네 가지를 우리 가게 이름·메뉴·말투에 맞춰 만들어 드립니다.</p>
-<div class="grid g4"><div class="box"><h3>검색어 만들기</h3><p>플레이스 소개글·메뉴 이름·광고 검색어</p></div><div class="box"><h3>리뷰 답글 자동화</h3><p>유형별 답글 초안, 우리 가게 말투</p></div><div class="box"><h3>매출·재고 기록</h3><p>매일 매출, 매주 재고 입력 → 주간 정리</p></div><div class="box"><h3>인플루언서 분석</h3><p>인스타그램·틱톡·유튜브 주소로 비교표</p></div></div>
-<div class="lockbar"><span>결제 연결 전이라 신청을 먼저 받고 연락드립니다. 코드를 받으셨다면 <a href="tool/keyword.html">검색어 만들기</a> · <a href="tool/record.html">매출·재고 기록</a></span><a class="btn" href="#book" data-type="pro">100,000원 도구 신청</a></div>
-</section>
+<section class="sec" id="review"><header><span class="eyebrow">06 / REVIEWS · SEARCH</span><h2>리뷰와 검색어<span class="ex">예시</span></h2><p>손님은 가게 이름이 아니라 "성수 브런치"처럼 찾고, 들어와서는 리뷰와 답글을 읽습니다.</p></header>
+<div class="kpi" id="reviewKpi"></div>
+<h3>손님이 검색할 말 <small class="muted">· PRO 검색어 만들기</small></h3>
+<div id="kwList"></div>
+<div class="lockbar"><span><b>우리 가게 검색어 전부</b> 가게 이름·동네·업종·메뉴를 넣으면 다섯 묶음과 플레이스 소개글 초안이 나옵니다.</span><a class="button" href="tool/keyword.html">PRO 코드로 열기</a></div>
+<h3>리뷰 답글 <small class="muted">· PRO 리뷰 답글</small></h3>
+<div class="scroll"><table><tr><th>리뷰</th><th>유형</th><th>답글 초안</th></tr>
+<tr><td class="l">"팬케이크 진짜 폭신해요. 또 올게요!"</td><td>칭찬</td><td class="l">폭신함 알아봐 주셔서 감사해요. 다음엔 시즌 과일 올린 것도 드셔 보세요.</td></tr>
+<tr><td class="l">"주말에 40분 기다렸는데 안내가 없었어요."</td><td>불만</td><td class="l">오래 기다리시게 해 죄송합니다. 이번 주부터 주말엔 입구에 대기 순서와 예상 시간을 적어 두겠습니다.</td></tr>
+<tr class="blur"><td class="l">"창가 자리 햇살 최고"</td><td>사진</td><td class="l">창가 자리는 오전이 가장 밝아요...</td></tr></table></div>
+<p class="muted">예시 리뷰는 설명을 위해 지어낸 글입니다. 불만 리뷰 답글은 사장님이 확인한 뒤에 올리게 둡니다.</p></section>
 
-<section class="slide" data-ch="인플루언서" id="inf-check">
-<span class="tag free">무료</span><h2>인플루언서, 팔로워 말고 이걸 보세요</h2>
-<div class="grid g2" style="margin-top:8px">
-<div class="box"><h3>댓글을 읽어 보기</h3><p>이모지·외국어 한 줄 댓글만 반복되면 반응이 사람에게서 온 게 아닐 수 있습니다.</p></div>
-<div class="box"><h3>팔로워 그래프</h3><p>짧은 기간에 계단처럼 늘었다면 이유를 물어보세요.</p></div>
-<div class="box"><h3>우리 동네 손님인지</h3><p>서울 가게라면 서울 맛집·동네 글을 꾸준히 올리는 계정이 낫습니다.</p></div>
-<div class="box"><h3>광고 표기</h3><p>대가를 받은 글은 '광고'·'협찬'을 밝혀야 합니다(공정위 추천·보증 심사지침). 표기를 빼자는 계정은 피하세요.</p></div>
-<div class="box"><h3>비교는 같은 체급끼리</h3><p>비율은 계정 크기마다 다르니 같은 동네, 비슷한 팔로워 계정 3곳과 나란히 보세요.</p></div></div>
-</section>
+<section class="sec" id="buzz"><header><span class="eyebrow">07 / MENTIONS · INFLUENCERS</span><h2>언급과 인플루언서<span class="ex">예시</span></h2><p>우리 가게를 태그한 글과, 협찬을 맡길 후보 계정을 같은 기준으로 봅니다.</p></header>
+<div class="kpi"><div><small>최근 30일 언급</small><strong>23</strong><span class="muted">인스타 19 · 유튜브 2 · 틱톡 2</span></div><div><small>언급한 계정</small><strong>18</strong><span class="muted">처음 6 · 다시 12</span></div><div><small>조회수 합</small><strong>41,200</strong><span class="muted">릴스·영상</span></div><div><small>협찬 / 자연</small><strong>4 / 19</strong><span class="muted">자연 비중 83%</span></div></div>
+<h3>후보 계정 비교 <small class="muted">· PRO 인플루언서 분석</small></h3>
+<div class="calc"><div class="panel"><div class="switch" id="plat" style="margin-bottom:10px"><button aria-pressed="true" data-p="ig">인스타그램</button><button aria-pressed="false" data-p="tt">틱톡</button><button aria-pressed="false" data-p="yt">유튜브</button></div>
+<label>후보 계정 주소 (한 줄에 하나)<textarea id="urls" rows="3" style="border:1px solid #aaa;padding:8px;font-size:16px;border-radius:0"></textarea></label>
+<button class="ghost" id="analyze" type="button">예시 결과 보기</button></div>
+<div><div class="scroll"><table id="infTable"></table></div><p class="muted" id="infNote"></p>
+<div class="lockbar"><span><b>내 후보 계정 분석</b> 주소를 보내 주시면 같은 기준으로 비교표를 만들어 드립니다.</span><a class="button" href="#agency" data-type="pro">PRO 신청</a></div></div></div>
+<h3>숫자보다 먼저 거를 것</h3>
+<div class="cards">
+<div class="card"><h4>댓글을 읽어 보기</h4><p>이모지·외국어 한 줄 댓글만 반복되면 반응이 사람에게서 온 게 아닐 수 있습니다.</p></div>
+<div class="card"><h4>팔로워 그래프</h4><p>짧은 기간에 계단처럼 늘었다면 이유를 물어보세요.</p></div>
+<div class="card"><h4>우리 동네 손님인지</h4><p>서울 가게라면 서울 맛집·동네 글을 꾸준히 올리는 계정이 낫습니다.</p></div>
+<div class="card"><h4>광고 표기</h4><p>대가를 받은 글은 '광고'·'협찬'을 밝혀야 합니다(공정위 추천·보증 심사지침). 표기를 빼자는 계정은 피하세요.</p></div>
+<div class="card"><h4>비교는 같은 체급끼리</h4><p>비율은 계정 크기마다 다르니 같은 동네, 비슷한 팔로워 계정 3곳과 나란히 보세요.</p></div></div></section>
 
-<section class="slide" data-ch="인플루언서" id="inf-tool">
-<div class="two"><div><span class="tag pro">PRO 도구 4</span><h2>주소만 넣으면<br>비교표가 나옵니다</h2>
-<p class="lead">플랫폼별로 후보 계정 주소를 넣으면 반응률·도달·댓글 비율을 같은 기준으로 계산해 나란히 보여 드립니다.</p>
-<div class="tabs" id="plat"><button aria-pressed="true" data-p="ig">인스타그램</button><button aria-pressed="false" data-p="tt">틱톡</button><button aria-pressed="false" data-p="yt">유튜브</button></div>
-<label class="f">후보 계정 주소 (한 줄에 하나)<textarea id="urls" rows="3" placeholder="https://www.instagram.com/계정이름"></textarea></label>
-<button class="btn line" id="analyze" type="button">예시 결과 보기</button></div>
-<div class="ex"><div class="scroll"><table id="infTable"></table></div><p class="note" id="infNote"></p>
-<div class="lockbar"><span>실제 계정 분석은 PRO에서 해 드립니다.</span><a class="btn" href="#book" data-type="pro">100,000원 도구 신청</a></div></div></div>
-</section>
+<section class="sec" id="stock"><header><span class="eyebrow">08 / INVENTORY</span><h2>재고 현황<span class="ex">예시</span></h2><p>매주 남은 양과 들어온 양만 적으면 주 사용량과 떨어질 날이 계산됩니다. 광고로 손님이 늘면 재료가 먼저 떨어집니다.</p></header>
+<div class="scroll"><table><tr><th>품목</th><th>남은 양</th><th>지난주 대비</th><th>주 사용량</th><th>소진 예상</th></tr>
+<tr><td>리코타 치즈</td><td>3 kg</td><td>−2 kg</td><td>4.5 kg</td><td class="down">4일</td></tr>
+<tr><td>원두</td><td>6 kg</td><td>−1 kg</td><td>5 kg</td><td>8일</td></tr>
+<tr><td>우유</td><td>24 L</td><td>+4 L</td><td>30 L</td><td class="down">5일</td></tr>
+<tr><td>달걀</td><td>180 개</td><td>+30 개</td><td>150 개</td><td>8일</td></tr></table></div>
+<div class="lockbar"><span><b>내 가게 재고로 보기</b> 휴대폰으로 현장에서 입력, 기록은 그 기기에만 저장됩니다.</span><a class="button" href="tool/record.html">PRO 코드로 열기</a></div></section>
 
-<section class="slide" data-ch="광고 용어" id="t-imp">
-<span class="tag free">광고 용어 1</span><div class="term">노출<small>Impression</small></div>
-<p class="lead" style="margin-top:16px">광고가 화면에 한 번 보인 횟수입니다. 같은 사람이 세 번 보면 노출은 3입니다.</p>
-<div class="formula">노출 ≠ 본 사람 수</div>
-<div class="grid g2"><div class="box"><h3>예시</h3><p>동네 사람 2,000명에게 평균 4번씩 보이면 노출은 8,000회, 도달은 2,000명입니다.</p></div><div class="box"><h3>사장님이 볼 것</h3><p>노출만 크면 의미가 없습니다. 가게 반경 안의 사람에게 보였는지 위치 설정부터 확인하세요.</p></div></div>
-</section>
+<section class="sec" id="terms"><header><span class="eyebrow">09 / TERMS</span><h2>용어와 계산 기준</h2><p>광고 관리자와 보고서에서 매번 나오는 말입니다. 위 숫자도 모두 이 기준으로 계산했습니다.</p></header>
+<dl class="terms">
+<div><dt>노출</dt><dd>광고가 화면에 보인 횟수. 같은 사람이 세 번 보면 3입니다.</dd></div>
+<div><dt>도달</dt><dd>광고를 한 번이라도 본 사람 수. 노출 ÷ 도달 = 한 사람이 평균 본 횟수(빈도).</dd></div>
+<div><dt>CTR (클릭률)</dt><dd><code>클릭 ÷ 노출 × 100</code> 소재가 먹히는지 봅니다. 노출 10,000에 클릭 150이면 1.5%.</dd></div>
+<div><dt>CPC (클릭당 비용)</dt><dd><code>광고비 ÷ 클릭</code> 네이버 플레이스 광고는 클릭할 때 비용이 나갑니다.</dd></div>
+<div><dt>CPM (1,000회 노출당 비용)</dt><dd><code>광고비 ÷ 노출 × 1,000</code> 메타 광고 예산을 가늠할 때 씁니다.</dd></div>
+<div><dt>전환</dt><dd>광고를 보고 한 행동. 가게라면 전화·길찾기·예약·저장·메시지.</dd></div>
+<div><dt>ROAS (광고비 대비 매출)</dt><dd><code>광고로 생긴 매출 ÷ 광고비 × 100</code> 100%는 쓴 만큼 벌었다는 뜻이지 남았다는 뜻이 아닙니다.</dd></div>
+<div><dt>손익분기 ROAS</dt><dd><code>1 ÷ (1 − 원가율) × 100</code> 원가율 35%면 약 154%를 넘어야 재료비와 광고비가 나옵니다.</dd></div>
+<div><dt>객단가</dt><dd><code>매출 ÷ 주문 수</code> 광고로 손님이 늘었는데 객단가가 떨어지면 할인 손님만 온 것일 수 있습니다.</dd></div>
+<div><dt>비교 기간</dt><dd>최근 N일과 그 직전 N일. 요일 구성이 같아야 공정해서 7일 단위로 봅니다.</dd></div>
+<div><dt>자연 / 협찬</dt><dd>대가 없이 올라온 글과 대가를 주고 받은 글. 협찬 뒤에 자연 언급이 늘었는지가 진짜 효과입니다.</dd></div>
+<div><dt>광고 매출</dt><dd>광고 관리자가 잡은 전환 매출. 실제 주문 매출과 다를 수 있어서 가게 장부와 같이 봅니다.</dd></div></dl></section>
 
-<section class="slide" data-ch="광고 용어" id="t-ctr">
-<span class="tag free">광고 용어 2</span><div class="term">CTR<small>클릭률</small></div>
-<p class="lead" style="margin-top:16px">광고를 본 사람 중 몇 %가 눌렀는지. 소재(사진·영상·문구)가 먹히는지 보는 숫자입니다.</p>
-<div class="formula">CTR = 클릭 ÷ 노출 × 100</div>
-<div class="grid g2"><div class="box"><h3>예시</h3><p>노출 10,000회에 클릭 150번이면 CTR 1.5%.</p></div><div class="box"><h3>사장님이 볼 것</h3><p>같은 예산으로 소재만 바꾼 두 광고의 CTR을 비교하세요. 낮은 쪽을 끄면 됩니다.</p></div></div>
-</section>
+<section class="sec" id="pro"><header><span class="eyebrow">PRO / ₩100,000</span><h2>내 가게 숫자로 쓰는 마케팅 도구</h2><p>위 🔒 칸을 내 가게 숫자로 바꿔 주는 도구입니다. 신청하시면 코드를 보내 드립니다.</p></header>
+<div class="prolist"><div class="card"><span class="eyebrow">TOOL 1</span><h4>검색어 만들기</h4><p>플레이스 소개글·메뉴 이름·광고 검색어</p><p><a class="link" href="tool/keyword.html">열기</a></p></div>
+<div class="card"><span class="eyebrow">TOOL 2</span><h4>매출·재고 기록</h4><p>매일 매출, 매주 재고 입력 → 한눈에 정리</p><p><a class="link" href="tool/record.html">열기</a></p></div>
+<div class="card"><span class="eyebrow">TOOL 3</span><h4>리뷰 답글</h4><p>유형별 답글 초안, 우리 가게 말투</p></div>
+<div class="card"><span class="eyebrow">TOOL 4</span><h4>인플루언서 분석</h4><p>인스타그램·틱톡·유튜브 후보 비교표</p></div></div>
+<div class="lockbar"><span><b>PRO 신청</b> 결제 연결 전이라 신청을 먼저 받고 연락드립니다.</span><a class="button" href="#agency" data-type="pro">100,000원 PRO 신청</a></div></section>
 
-<section class="slide" data-ch="광고 용어" id="t-cpc">
-<span class="tag free">광고 용어 3</span><div class="term">CPC<small>클릭당 비용</small></div>
-<p class="lead" style="margin-top:16px">한 번 클릭에 쓴 돈. 네이버 플레이스 광고는 클릭이 일어날 때 비용이 나갑니다.</p>
-<div class="formula">CPC = 광고비 ÷ 클릭</div>
-<div class="grid g2"><div class="box"><h3>예시</h3><p>30,000원 써서 클릭 150번이면 CPC 200원.</p></div><div class="box"><h3>사장님이 볼 것</h3><p>싼 클릭보다 전화·길찾기·예약으로 이어진 클릭이 중요합니다. 플레이스 정보가 비어 있으면 비싼 클릭이 됩니다.</p></div></div>
-</section>
-
-<section class="slide" data-ch="광고 용어" id="t-cpm">
-<span class="tag free">광고 용어 4</span><div class="term">CPM<small>1,000회 노출당 비용</small></div>
-<p class="lead" style="margin-top:16px">메타(인스타그램·페이스북) 광고는 보여 준 만큼 돈이 나가는 경우가 많습니다. 예산으로 노출을 가늠해 보세요.</p>
-<div class="two"><div class="box"><label class="f">하루 예산(원)<input id="mB" type="number" min="0" step="1000" value="10000"></label><label class="f">기간(일)<input id="mD" type="number" min="1" value="14"></label><label class="f">CPM(원, 예시값 · 광고 관리자 값으로 바꾸세요)<input id="mC" type="number" min="1" value="5000"></label></div>
-<div><div class="formula">노출 = 광고비 ÷ CPM × 1,000</div><div class="kpis" id="mOut" style="grid-template-columns:repeat(3,1fr)"></div></div></div>
-</section>
-
-<section class="slide" data-ch="광고 용어" id="t-roas">
-<span class="tag free">광고 용어 5</span><div class="term">ROAS<small>광고비 대비 매출</small></div>
-<p class="lead" style="margin-top:16px">광고비 1원이 매출 몇 원을 데려왔는지. 100%면 쓴 만큼 벌었다는 뜻이지 남았다는 뜻은 아닙니다.</p>
-<div class="formula">ROAS = 광고로 생긴 매출 ÷ 광고비 × 100</div>
-<div class="grid g2"><div class="box"><h3>예시</h3><p>광고비 200,000원, 광고로 온 손님 매출 800,000원이면 ROAS 400%.</p></div><div class="box"><h3>사장님이 볼 것</h3><p>원가율을 빼고도 남는지 보세요. 원가율 35%라면 ROAS가 약 154%(1 ÷ 0.65)는 넘어야 재료비와 광고비가 나옵니다.</p></div></div>
-</section>
-
-<section class="slide" data-ch="광고 용어" id="t-start">
-<span class="tag free">시작 전에</span><h2>네이버 플레이스 · 메타 광고, 이것부터</h2>
-<div class="grid g2"><div class="box"><h3>네이버 플레이스</h3><p>'동네 + 업종'을 검색한 사람에게 지도·플레이스 영역에서 먼저 보이는 광고. ① 플레이스 정보부터 채우기 ② 손님이 치는 말로 검색어 ③ 하루 한도 작게 2주 ④ 클릭 말고 전화·길찾기·예약을 보기</p></div>
-<div class="box"><h3>메타 광고</h3><p>가게 주변 사람에게 보여 줄 수 있는 광고. ① 목표 하나(프로필 방문·메시지·길찾기) ② 위치는 실제로 올 수 있는 반경 ③ 세로 영상 2~3개를 같은 예산으로 비교 ④ 첫 3초에 메뉴</p></div></div>
-</section>
-
-<section class="slide" data-ch="결과보고서" id="report">
-<span class="tag">대행 고객용</span><h2>맡기시면 매주 이렇게 받습니다</h2>
-<div class="ex"><div class="kpis" id="rKpi"></div><div class="chart" id="rChart"></div>
-<div class="scroll" style="margin-top:10px"><table id="rTable"></table></div></div>
-<p class="note">예시 데이터입니다. 실제 보고서는 광고 관리자 숫자에 가게가 알려 준 예약·매출을 붙여 만듭니다. 광고 관리자의 전환 매출은 실제 주문 매출과 다를 수 있습니다.</p>
-</section>
-
-<section class="slide" data-ch="맡기기" id="book">
-<div class="two"><div><h2>광고, 맡겨 주세요</h2>
-<div class="grid" style="gap:10px"><div class="box"><span class="tag">네이버 플레이스</span><div class="price">월 200,000원</div><p>검색어·예산 세팅, 운영, 매주 결과보고서. 광고비는 가게 계정에서 직접 결제합니다.</p></div>
-<div class="box"><span class="tag">메타 광고</span><div class="price">상담 후 안내</div><p>인스타그램·페이스북 캠페인 세팅과 운영, 결과보고서.</p></div>
-<div class="box"><span class="tag pro">PRO</span><div class="price">100,000원</div><p>마케팅 도구 네 가지</p></div></div>
-<p class="note">신청 → 2~3일 안에 연락 → 광고 계정 권한 받아 운영 → 결과보고서 전달</p></div>
-<form id="ask" class="box"><label class="f">신청 종류<select id="fType"><option value="place">네이버 플레이스 광고 대행 (월 200,000원)</option><option value="meta">메타 광고 대행 상담</option><option value="pro">마케팅 도구 PRO (100,000원)</option></select></label>
-<label class="f">가게 이름<input id="fName" required></label><label class="f">동네·업종<input id="fArea" placeholder="예: 성수동 브런치 카페" required></label>
-<label class="f">연락처(전화 또는 이메일)<input id="fTel" required></label>
-<div class="grid g2"><label class="f">상담 희망일<input id="fDate" type="date"></label><label class="f">시간대<select id="fTime"><option>오전</option><option>오후</option><option>영업 끝난 뒤</option></select></label></div>
-<label class="f">하고 싶은 것<textarea id="fMsg" rows="2"></textarea></label>
-<label class="f consent"><input type="checkbox" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
-<button class="btn" type="submit">신청 보내기</button><p class="note">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div>
-</section>
+<section class="sec" id="agency"><header><span class="eyebrow">MANAGED ADS</span><h2>광고, 맡겨 주세요</h2><p>광고 계정 권한을 받아 저희가 직접 세팅하고 운영합니다.</p></header>
+<div class="steps"><div><span class="eyebrow">01</span><b>신청 남기기</b><span class="muted">아래 폼 작성</span></div><div><span class="eyebrow">02</span><b>2~3일 안에 연락</b><span class="muted">가게 상황 확인</span></div><div><span class="eyebrow">03</span><b>계정 받아 운영</b><span class="muted">검색어·예산 세팅</span></div><div><span class="eyebrow">04</span><b>결과보고서 전달</b><span class="muted">매주 이 대시보드로</span></div></div>
+<div class="agency"><div><span class="eyebrow">PLANS</span>
+<div class="plan"><span class="muted">네이버 플레이스 광고 대행</span><b>월 200,000원</b><span class="muted">광고비는 가게 계정에서 직접 결제</span></div>
+<div class="plan"><span class="muted">메타 광고 대행</span><b>상담 후 안내</b></div>
+<div class="plan"><span class="muted">PRO 마케팅 도구</span><b>100,000원</b></div></div>
+<form id="ask"><label>신청 종류<select id="fType"><option value="place">네이버 플레이스 광고 대행 (월 200,000원)</option><option value="meta">메타 광고 대행 상담</option><option value="pro">PRO 마케팅 도구 (100,000원)</option></select></label>
+<label>가게 이름<input id="fName" required></label><label>동네·업종<input id="fArea" placeholder="예: 성수동 브런치 카페" required></label>
+<label>연락처(전화 또는 이메일)<input id="fTel" required></label>
+<div class="row2"><label>상담 희망일<input id="fDate" type="date"></label><label>시간대<select id="fTime"><option>오전</option><option>오후</option><option>영업 끝난 뒤</option></select></label></div>
+<label>하고 싶은 것<textarea id="fMsg" rows="2"></textarea></label>
+<label class="consent"><input type="checkbox" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
+<button class="button" type="submit">신청 보내기</button><p class="muted">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div></section>
 </main>
-<footer class="bottom"><button id="prev">← 이전</button><div class="prog"><span id="bar"></span></div><span class="count" id="count"></span><button id="next">다음 →</button></footer>
+<footer class="frame methods"><span>FOOREND<span class="dot">.</span> MKT IN SEOUL</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
 <script>
-const S=[...document.querySelectorAll('.slide')],nav=document.getElementById('nav'),chs=[...new Set(S.map(s=>s.dataset.ch))];
-nav.innerHTML=chs.map(c=>`<a href="#${S.find(s=>s.dataset.ch===c).id}">${c}</a>`).join('');
-let cur=0;
-function go(i,push){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));
-document.getElementById('count').textContent=`${cur+1} / ${S.length}`;document.getElementById('bar').style.width=(cur+1)/S.length*100+'%';
-prev.disabled=cur===0;next.disabled=cur===S.length-1;
-nav.querySelectorAll('a').forEach(a=>a.textContent===S[cur].dataset.ch?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-if(push!==false&&location.hash!=='#'+S[cur].id)history.replaceState(null,'','#'+S[cur].id);scrollTo(0,0);}
-const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);go(i<0?0:i,false);setTimeout(()=>scrollTo(0,0));};
-addEventListener('hashchange',fromHash);prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
-fromHash();
+const $=id=>document.getElementById(id),won=n=>Math.round(n).toLocaleString('ko-KR');
+const BASICS=[['PLACE','플레이스 기본 정보 빈칸 0개','영업시간·휴무일·메뉴와 가격·주차·예약 여부. 손님이 전화로 물어볼 것을 미리 적어 둡니다.'],['PHOTO','대표 사진 다섯 장','대표 메뉴, 외관(찾아오는 길), 내부 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'],['SEARCH ★','손님이 검색하는 말 알기','가게 이름이 아니라 "성수 브런치"처럼 찾습니다. 소개글과 메뉴 이름에 그 말을 넣습니다.'],['REVIEW ★','리뷰에 모두 답하기','칭찬엔 짧게, 불만엔 사과와 바꾼 점을. 다음 손님이 답글을 같이 읽습니다.'],['MENU','대표 메뉴 하나로 기억되기','"거기 ○○ 맛있는 집" 한마디가 되도록 사진·소개·메뉴판 맨 위를 같은 메뉴로.'],['RETURN','다시 오게 하는 장치','알림받기·쿠폰·스탬프 중 하나를 계산대에서 말로 권합니다.'],['SNS','인스타그램 프로필 정리','동네·대표 메뉴·영업시간·예약 링크. 마지막 게시물이 너무 오래되지 않게.'],['RECORD ★','매주 같은 날 숫자 적기','매출·재고·플레이스 조회수를 매주 같은 요일에. 무엇이 효과 있었는지 그래야 압니다.']];
+const KEY='mkt-basics',done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+function drawBasics(){$('basicCards').innerHTML=BASICS.map(([e,t,p],i)=>`<div class="card${done.has(i)?' done':''}"><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span><span class="eyebrow">${e}</span><h4>${t}</h4><p>${p}</p></span></label></div>`).join('');
+$('scoreText').textContent=`${done.size} / 8`;$('scoreBar').style.width=done.size/8*100+'%';}
+$('basicCards').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?done.add(i):done.delete(i);localStorage.setItem(KEY,JSON.stringify([...done]));drawBasics();});drawBasics();
 
-const BASICS=[['플레이스 기본 정보 빈칸 0개','영업시간·휴무·메뉴와 가격·주차·예약. 손님이 전화로 물을 것을 미리.'],['대표 사진 다섯 장','대표 메뉴, 외관, 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'],['손님이 검색하는 말 ★','"성수 브런치"처럼 찾습니다. 소개글·메뉴 이름에 그 말을.'],['리뷰에 모두 답하기 ★','칭찬엔 짧게, 불만엔 사과와 바꾼 점. 다음 손님이 같이 읽습니다.'],['대표 메뉴 하나로 기억되기','사진·소개·메뉴판 맨 위를 같은 메뉴로.'],['다시 오게 하는 장치','알림받기·쿠폰·스탬프 중 하나를 계산대에서 말로 권하기.'],['인스타그램 프로필 정리','동네·대표 메뉴·영업시간·예약 링크.'],['매주 같은 날 숫자 적기 ★','매출·재고·플레이스 조회수. 그래야 무엇이 효과 있었는지 압니다.']];
-const KEY='mkt-basics',done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]')),bc=document.getElementById('basicCards');
-function drawB(){bc.innerHTML=BASICS.map(([t,p],i)=>`<div class="box${done.has(i)?' done':''}"><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span><h3>${t}</h3><p>${p}</p></span></label></div>`).join('');
-scoreText.textContent=`${done.size} / 8`;scoreBar.style.width=done.size/8*100+'%';}
-bc.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?done.add(i):done.delete(i);localStorage.setItem(KEY,JSON.stringify([...done]));drawB();});drawB();
+// 예시 매장 90일 가상 데이터 (고정 시드라 매번 같음). 광고는 최근 6주 목~일
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261216),END=Date.UTC(2026,11,15),DOW=[1.3,.8,.8,.85,.95,1.15,1.45];
+const D=Array.from({length:90},(_,i)=>{const dt=new Date(END-(89-i)*864e5),w=dt.getUTCDay(),ad=i>=48&&[0,4,5,6].includes(w);
+const sales=Math.round(1050000*DOW[w]*(.9+.2*R())*(ad?1.12:1)/1000)*1000,ticket=17500*(.95+.1*R()),nav=ad?15000:0,meta=ad?10000:0,views=Math.round(120*DOW[w]*(ad?1.6:1)*(.85+.3*R()));
+return{date:dt.toISOString().slice(0,10),md:`${dt.getUTCMonth()+1}/${dt.getUTCDate()}`,ad,sales,orders:Math.round(sales/ticket),spend:nav+meta,adRev:ad?Math.round((nav*3.6+meta*2.4)*(.85+.3*R())/100)*100:0,views,acts:Math.round(views*.06*(.8+.4*R())),reviews:R()<.45*DOW[w]?(R()<.25?2:1):0,rating:4.4+R()*.6}});
+const sum=(a,k)=>a.reduce((x,d)=>x+d[k],0),pct=(a,b)=>b?(a-b)/b:null;
+const delta=(a,b)=>{const p=pct(a,b);return p==null?'<span class="muted">직전 기간 없음</span>':`<span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p*100).toFixed(0)}%</span> <span class="muted">직전 대비</span>`};
+let N=7;
+function drawSummary(){const c=D.slice(-N),p=D.slice(-2*N,-N),v=a=>({s:sum(a,'sales'),o:sum(a,'orders'),sp:sum(a,'spend'),ar:sum(a,'adRev'),vw:sum(a,'views'),ac:sum(a,'acts')}),A=v(c),B=v(p);
+const roas=x=>x.sp?x.ar/x.sp*100:null,tk=x=>x.o?x.s/x.o:null;
+const cells=[['매출',won(A.s)+'원',delta(A.s,B.s)],['주문 수',won(A.o),delta(A.o,B.o)],['객단가',won(tk(A))+'원',delta(tk(A),tk(B))],['광고비',won(A.sp)+'원',delta(A.sp,B.sp)],
+['광고 매출',won(A.ar)+'원',delta(A.ar,B.ar)],['ROAS',roas(A)==null?'—':Math.round(roas(A))+'%',roas(B)==null?'<span class="muted">직전 기간 광고 없음</span>':delta(roas(A),roas(B))],['플레이스 조회',won(A.vw),delta(A.vw,B.vw)],['전화·길찾기',won(A.ac),delta(A.ac,B.ac)]];
+$('kpi').innerHTML=cells.map(([l,s,d])=>`<div><small>${l}</small><strong>${s}</strong>${d}</div>`).join('');
+const rc=sum(c,'reviews'),avg=rc?c.reduce((x,d)=>x+d.rating*d.reviews,0)/rc:null;
+$('reviewKpi').innerHTML=`<div><small>기간 리뷰</small><strong>${rc}</strong>${delta(rc,sum(p,'reviews'))}</div><div><small>평균 별점</small><strong>${avg?avg.toFixed(2):'—'}</strong><span class="muted">4.5 미만이면 리뷰 확인</span></div><div><small>답글 안 단 리뷰</small><strong>${Math.min(3,rc)}</strong><span class="muted">48시간 안에</span></div><div><small>많이 나온 말</small><strong style="font-size:1.05rem">폭신 · 웨이팅 · 창가</strong><span class="muted">리뷰 본문 기준</span></div>`;}
+function drawTrend(){const c=D.slice(-Math.max(N,30)),W=900,H=240,P=40,m=Math.max(...c.map(d=>d.sales)),ms=Math.max(1,...c.map(d=>d.spend)),bw=(W-P-8)/c.length;
+let s=[0,.5,1].map(f=>`<line x1="${P}" x2="${W}" y1="${H-24-f*(H-44)}" y2="${H-24-f*(H-44)}" stroke="#eee"/><text x="${P-6}" y="${H-20-f*(H-44)}" font-size="11" text-anchor="end" fill="#777">${Math.round(m*f/10000)}만</text>`).join('');
+s+=c.map((d,i)=>{const h=d.sales/m*(H-44),x=P+i*bw;return `<rect x="${x+bw*.15}" y="${H-24-h}" width="${bw*.7}" height="${h}" fill="${d.ad?'#111':'#c9c9c9'}"><title>${d.date} 매출 ${won(d.sales)}원${d.ad?' · 광고비 '+won(d.spend)+'원':''}</title></rect>`+(i%Math.ceil(c.length/10)===0?`<text x="${x+bw/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="#777">${d.md}</text>`:'');}).join('');
+s+=`<polyline fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3" points="${c.map((d,i)=>`${P+i*bw+bw/2},${H-24-d.spend/ms*(H-44)*.35}`).join(' ')}"/>`;
+$('trendFig').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 매출과 광고비">${s}</svg>`;
+const ad=c.filter(d=>d.ad),no=c.filter(d=>!d.ad),avg=a=>a.length?sum(a,'sales')/a.length:0;
+$('trendNote').textContent=`최근 ${c.length}일 · 광고 켠 날 일평균 ${won(avg(ad))}원, 안 한 날 ${won(avg(no))}원. 광고를 목~일에만 켜서 주말 효과가 섞여 있습니다. 같은 요일끼리 비교해야 정확합니다.`;}
+$('period').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.d;$('period').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSummary();drawTrend();});
+drawSummary();drawTrend();
 
-const won=n=>Math.round(n).toLocaleString('ko-KR');
-function bars(vals,labels,line){const W=640,H=200,P=28,m=Math.max(...vals),bw=(W-P*2)/vals.length;
-let s=vals.map((v,i)=>`<rect x="${P+i*bw+bw*.2}" y="${H-P-(v/m)*(H-P*2)}" width="${bw*.6}" height="${(v/m)*(H-P*2)}" fill="#1c1c1a"/><text x="${P+i*bw+bw/2}" y="${H-8}" font-size="12" text-anchor="middle" fill="#5d5d58">${labels[i]}</text>`).join('');
-if(line){const lm=Math.max(...line);s+=`<polyline fill="none" stroke="#e0b100" stroke-width="3" points="${line.map((v,i)=>`${P+i*bw+bw/2},${H-P-(v/lm)*(H-P*2)*.9}`).join(' ')}"/>`;}
-return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="막대 그래프">${s}</svg>`;}
-weekChart.innerHTML=bars([980,1050,1010,1120,1380,1620,1260],['월','화','수','목','금','토','일']);
+const tbl=(h,rows,vis)=>`<tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>`+rows.map((r,i)=>`<tr${i>=vis?' class="blur"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const P=[['성수 브런치',8200,310,52800,24],['성수동 브런치 카페',3900,170,30600,15],['서울숲 브런치',2600,88,15800,6],['성수 팬케이크',1400,61,9100,7],['뚝섬역 카페',5100,120,21600,5],['성수 데이트 카페',2300,74,13300,4]];
+$('placeTable').innerHTML=tbl(['검색어','노출','클릭','CTR','CPC','비용','전화·길찾기'],P.map(([k,i,c,s,a])=>[k,won(i),won(c),(c/i*100).toFixed(1)+'%',won(s/c)+'원',won(s)+'원',a]),2);
+const M=[['팬케이크 굽는 릴스 15초',52000,31000,780,98000,96],['창가 자리 사진',21000,15500,190,70000,22],['메뉴판 카드 3장',18000,13000,150,62000,15]];
+$('metaTable').innerHTML=tbl(['소재','노출','도달','클릭','CTR','CPM','비용','프로필 방문'],M.map(([k,i,r,c,s,v])=>[k,won(i),won(r),won(c),(c/i*100).toFixed(1)+'%',won(s/i*1000)+'원',won(s)+'원',v]),1);
+function meta(){const v=id=>+$(id).value||0,t=v('mB')*v('mD'),imp=v('mC')?t/v('mC')*1000:0;
+$('mOut').innerHTML=[['총 예산',won(t)+'원',v('mD')+'일'],['예상 노출',won(imp)+'회','예산 ÷ CPM × 1,000'],['하루 노출',won(imp/Math.max(v('mD'),1))+'회','같은 사람 반복 포함']].map(([l,s,n])=>`<div class="metric"><small>${l}</small><strong>${s}</strong><small>${n}</small></div>`).join('');}
+['mB','mD','mC'].forEach(id=>$(id).addEventListener('input',meta));meta();
 
-const INF={ig:{h:['계정','팔로워','반응률','릴스 도달','댓글 비율','판단'],r:[['@seongsu_eats','12,000','3.8%','50%','8.3%','후보'],['@seoul_brunch_log','48,000','0.6%','9%','1.1%','댓글 확인'],['@ttukseom_daily','6,500','5.2%','72%','10.4%','후보']],n:'반응률 = (좋아요+댓글) ÷ 팔로워 · 릴스 도달 = 조회수 가운데 값 ÷ 팔로워 · 댓글 비율 = 댓글 ÷ 좋아요'},
-tt:{h:['계정','팔로워','조회 비율','참여율','공유 비율','판단'],r:[['@seongsu.bites','30,000','85%','6.1%','0.9%','후보'],['@seoulfoodie_kr','210,000','12%','1.4%','0.1%','지역 확인']],n:'조회 비율 = 영상 조회수 가운데 값 ÷ 팔로워 · 참여율 = (좋아요+댓글+공유) ÷ 조회수 · 공유 비율 = 공유 ÷ 조회수'},
-yt:{h:['채널','구독자','조회 비율','댓글 비율','좋아요 비율','판단'],r:[['@성수먹방일기','18,000','41%','0.7%','3.9%','후보'],['@서울맛집탐방','120,000','6%','0.1%','1.2%','최근 영상 확인']],n:'조회 비율 = 최근 영상 조회수 가운데 값 ÷ 구독자 · 댓글·좋아요 비율 = 각각 ÷ 조회수'}};
-let plat='ig';
-function drawInf(){const d=INF[plat];infTable.innerHTML=`<tr>${d.h.map(h=>`<th>${h}</th>`).join('')}</tr>`+d.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');infNote.textContent=d.n+' · 계정 이름과 숫자는 예시입니다.';}
-document.getElementById('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.dataset.p;plat_btns();drawInf();urls.placeholder={ig:'https://www.instagram.com/계정이름',tt:'https://www.tiktok.com/@계정이름',yt:'https://www.youtube.com/@채널이름'}[plat];});
-const plat_btns=()=>document.querySelectorAll('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===plat));
-analyze.onclick=drawInf;drawInf();
+const KW=[['동네 + 업종',['성수 브런치','성수동 브런치 카페','서울숲 브런치','뚝섬역 카페']],['동네 + 메뉴',['성수 팬케이크','서울숲 리코타','성수 수플레']],['동네 + 상황',['성수 데이트 카페','성수 주말 브런치','서울숲 산책 카페']]];
+$('kwList').innerHTML=KW.map(([t,w],i)=>`<p${i===2?' class="blur"':''} style="margin:4px 0"><b>${t}</b> · ${w.join(' · ')}</p>`).join('');
 
-function meta(){const v=id=>+document.getElementById(id).value||0,t=v('mB')*v('mD'),imp=v('mC')?t/v('mC')*1000:0;
-mOut.innerHTML=`<div><small>총 광고비</small><strong>${won(t)}</strong></div><div><small>예상 노출</small><strong>${won(imp)}</strong></div><div><small>하루 노출</small><strong>${won(imp/Math.max(v('mD'),1))}</strong></div>`;}
-['mB','mD','mC'].forEach(id=>document.getElementById(id).addEventListener('input',meta));meta();
+const INF={ig:{h:['계정','팔로워','반응률','릴스 도달','댓글 비율','판단'],r:[['@seongsu_eats','12,000','3.8%','50%','8.3%','후보'],['@seoul_brunch_log','48,000','0.6%','9%','1.1%','댓글 확인'],['@ttukseom_daily','6,500','5.2%','72%','10.4%','후보']],n:'반응률 = (좋아요+댓글) ÷ 팔로워 · 릴스 도달 = 조회수 가운데 값 ÷ 팔로워 · 댓글 비율 = 댓글 ÷ 좋아요',ph:'https://www.instagram.com/계정이름'},
+tt:{h:['계정','팔로워','조회 비율','참여율','공유 비율','판단'],r:[['@seongsu.bites','30,000','85%','6.1%','0.9%','후보'],['@seoulfoodie_kr','210,000','12%','1.4%','0.1%','지역 확인']],n:'조회 비율 = 영상 조회수 가운데 값 ÷ 팔로워 · 참여율 = (좋아요+댓글+공유) ÷ 조회수',ph:'https://www.tiktok.com/@계정이름'},
+yt:{h:['채널','구독자','조회 비율','댓글 비율','좋아요 비율','판단'],r:[['@성수먹방일기','18,000','41%','0.7%','3.9%','후보'],['@서울맛집탐방','120,000','6%','0.1%','1.2%','최근 영상 확인']],n:'조회 비율 = 최근 영상 조회수 가운데 값 ÷ 구독자 · 댓글·좋아요 비율 = 각각 ÷ 조회수',ph:'https://www.youtube.com/@채널이름'}};
+let plat='ig';const drawInf=()=>{const d=INF[plat];$('infTable').innerHTML=tbl(d.h,d.r,9);$('infNote').textContent=d.n+' · 계정 이름과 숫자는 예시입니다.';$('urls').placeholder=d.ph;};
+$('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.dataset.p;$('plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawInf();});
+$('analyze').onclick=drawInf;drawInf();
 
-// 예시 보고서: [매체, 광고비, 노출, 클릭, 광고 매출]
-const R=[['네이버 플레이스',300000,42000,1680,1350000],['메타 · 릴스',200000,61000,1100,620000],['메타 · 피드',100000,17000,220,180000]];
-const T=R.reduce((a,r)=>a.map((x,i)=>i?x+r[i]:x),['합계',0,0,0,0]);
-const kp=r=>[(r[3]/r[2]*100).toFixed(1)+'%',won(r[1]/r[3]),Math.round(r[4]/r[1]*100)+'%'];
-rKpi.innerHTML=`<div><small>광고비</small><strong>${won(T[1])}</strong></div><div><small>광고 매출</small><strong>${won(T[4])}</strong></div><div><small>ROAS</small><strong>${kp(T)[2]}</strong></div><div><small>CTR · CPC</small><strong>${kp(T)[0]} · ${kp(T)[1]}</strong></div>`;
-rTable.innerHTML='<tr><th>매체</th><th>광고비</th><th>노출</th><th>클릭</th><th>CTR</th><th>CPC</th><th>광고 매출</th><th>ROAS</th></tr>'+[...R,T].map(r=>{const k=kp(r);return `<tr><td>${r[0]}</td><td>${won(r[1])}</td><td>${won(r[2])}</td><td>${won(r[3])}</td><td>${k[0]}</td><td>${k[1]}</td><td>${won(r[4])}</td><td>${k[2]}</td></tr>`}).join('');
-rChart.innerHTML=bars([480000,520000,610000,540000],['1주','2주','3주','4주'],[310,340,390,360])+'<p class="note">막대 = 주별 광고 매출 · 노란 선 = ROAS</p>';
-
-document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{fType.value=a.dataset.type;}));
-ask.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),t=fType.options[fType.selectedIndex].text;
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{$('fType').value=a.dataset.type;}));
+$('ask').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),t=$('fType').options[$('fType').selectedIndex].text;
 const body=`신청 종류: ${t}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate')||'아무 때나'} ${v('fTime')}\n\n${v('fMsg')}`;
 location.href=`mailto:alex@foodtrend.news?subject=${encodeURIComponent('[MKT IN SEOUL] '+t)}&body=${encodeURIComponent(body)}`;});
 </script></body></html>
