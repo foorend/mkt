@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검색어 만들기 · MKT IN SEOUL</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<style>
+.sit{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sit label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fff;padding:6px 10px;margin:0;font-weight:700;cursor:pointer}
+.sit input{accent-color:#1c1c1a}.kw{display:flex;flex-wrap:wrap;gap:6px}.kw button{background:#fff;border:1px solid var(--line);padding:5px 10px;font-size:.92rem}.kw button:hover{border-color:var(--ink)}
+.group h2{display:flex;justify-content:space-between;align-items:center;gap:8px}.intro{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12px;margin:0}
+</style></head><body><div class="wrap">
+<header><a href="../#tool-keyword">← MKT IN SEOUL</a><small>PRO · 검색어 만들기</small></header>
+
+<section id="gate" class="gate" hidden><h1>PRO 코드를 넣어 주세요</h1><p class="note">PRO 신청 후 받은 코드입니다. 한 번 넣으면 이 기기에서는 다시 묻지 않습니다.</p>
+<form id="gateForm"><label>코드<input id="code" type="password" autocomplete="off" required></label><button class="btn">열기</button><p id="gateMsg" class="warn" role="alert"></p></form>
+<p class="note"><a href="../#book">코드가 없다면 PRO 신청</a></p></section>
+
+<section id="app" hidden>
+<form id="f" class="box"><h1>우리 가게</h1>
+<label>가게 이름<input id="name" type="text" placeholder="예: 오늘팬"></label>
+<label>동네·역·근처 장소 (쉼표로)<input id="areas" type="text" placeholder="예: 성수동, 뚝섬역, 서울숲" required></label>
+<label>업종<input id="type" type="text" placeholder="예: 브런치 카페, 국밥, 이자카야" required></label>
+<label>대표 메뉴 (쉼표로)<input id="menus" type="text" placeholder="예: 리코타 팬케이크, 수플레"></label>
+<p class="note" style="margin:0 0 6px">손님이 우리 가게를 찾는 상황</p><div class="sit" id="sit"></div>
+<button class="btn">검색어 만들기</button></form>
+
+<div id="out" hidden>
+<div class="group"><h2>플레이스 소개글 초안 <button class="btn line" type="button" data-copy="intro">복사</button></h2><p class="intro" id="intro"></p>
+<p class="note">그대로 쓰지 말고 우리 가게 말투로 한두 문장 더해 주세요. 같은 말만 반복하면 오히려 읽기 어렵습니다.</p></div>
+<div id="groups"></div>
+<div class="box" style="margin-top:16px"><h2 style="margin-top:0">어디에 쓰나요</h2><p class="note" style="margin:0">① 플레이스 소개글·메뉴 이름에 '동네 + 업종', '동네 + 메뉴' ② 네이버 플레이스 광고 검색어에 전부 넣고 2주 뒤 클릭·전화가 나온 것만 남기기 ③ 인스타그램 글 첫 줄과 해시태그에 '동네 + 상황'</p></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn line" type="button" id="copyAll">전부 복사</button><button class="btn line" type="button" id="csv">파일로 저장</button></div>
+</div>
+</section></div>
+<script type="module">
+import { SITUATIONS, keywords, intro } from './keyword.js';
+import { gate } from './gate.js';
+const $ = id => document.getElementById(id), KEY = 'mkt-keyword';
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const toast = t => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 1400); };
+const copy = t => navigator.clipboard.writeText(t).then(() => toast('복사했습니다'), () => toast('복사가 막혔습니다. 길게 눌러 복사하세요'));
+$('sit').innerHTML = SITUATIONS.map(s => `<label><input type="checkbox" value="${s}">${s}</label>`).join('');
+const read = () => ({ name: $('name').value, areas: $('areas').value, type: $('type').value, menus: $('menus').value, situations: [...document.querySelectorAll('#sit input:checked')].map(i => i.value) });
+let groups = [];
+function run() {
+  const v = read(); localStorage.setItem(KEY, JSON.stringify(v));
+  groups = keywords(v); $('intro').textContent = intro(v);
+  $('groups').innerHTML = groups.map(([t, w], i) => `<div class="group"><h2>${t} <small class="note">${w.length}개</small> <button class="btn line" type="button" data-g="${i}">복사</button></h2><div class="kw">${w.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>`).join('');
+  $('out').hidden = false;
+}
+gate(() => {
+  const v = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (v) { ['name', 'areas', 'type', 'menus'].forEach(k => $(k).value = v[k] || ''); document.querySelectorAll('#sit input').forEach(i => i.checked = v.situations.includes(i.value)); run(); }
+});
+$('f').onsubmit = e => { e.preventDefault(); run(); $('out').scrollIntoView({ behavior: 'smooth' }); };
+document.addEventListener('click', e => { const d = e.target.dataset;
+  if (d.k) copy(d.k);
+  if (d.g) copy(groups[+d.g][1].join('\n'));
+  if (d.copy) copy($('intro').textContent); });
+$('copyAll').onclick = () => copy(groups.map(([t, w]) => `[${t}]\n${w.join('\n')}`).join('\n\n'));
+$('csv').onclick = () => { const rows = [['묶음', '검색어'], ...groups.flatMap(([t, w]) => w.map(k => [t, k]))].map(r => r.map(c => `"${c.replace(/"/g, '""')}"`).join(','));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.join('\n')], { type: 'text/csv' })); a.download = '검색어.csv'; a.click(); };
+</script></body></html>
