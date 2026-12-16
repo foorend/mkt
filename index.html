@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="외식업 사장님을 위한 마케팅 기본기, 인플루언서 보는 법, 네이버 플레이스·메타 광고. FOOREND.">
+<title>MARKETING IN SEOUL · FOOREND</title><link rel="stylesheet" href="styles.css">
+<style>
+.sec{padding:34px 0 10px;border-top:2px solid var(--ink);margin-top:34px}
+.sec>header h2{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.05em;margin:8px 0 6px}
+.sec>header p{margin:0 0 18px;color:var(--sub);max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);padding:16px 18px;background:#fff}
+.card h3{font-size:1rem;margin:4px 0 6px;letter-spacing:-.02em}.card p{margin:0;font-size:.92rem;color:#333}
+.card label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.card input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:#111;flex:none}
+.card.done{background:var(--soft)}
+.score{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-weight:750}.score .meter{flex:1;height:6px;background:#e7e7e7}.score .meter span{display:block;height:100%;background:#111;transition:width .2s}
+.calc{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:12px}
+.calc .panel label{display:grid;gap:4px;margin:0 0 9px;font-size:.88rem;font-weight:650}
+.flags li{margin:0 0 6px}
+.lock{position:relative;border:1px dashed #999;padding:18px;margin-top:12px;background:repeating-linear-gradient(135deg,#fafafa 0 1px,#fff 1px 8px)}
+.lock .peek{filter:blur(3px);user-select:none;pointer-events:none;color:#444;font-size:.92rem}
+.lock .peek ul{margin:6px 0 0;padding-left:18px}
+.lock .open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:12px}
+.lock .open b{font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin:0 0 16px}
+.steps div{padding:14px 16px}.steps div+div{border-left:1px solid var(--line)}.steps b{display:block;font-size:.98rem;margin:4px 0}
+.agency{background:#101010;color:#fff;padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.agency .eyebrow,.agency .muted{color:#bbb}.agency h2{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.05em;margin:8px 0}
+.price{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.06em;line-height:1}
+.agency form{display:grid;gap:9px}.agency label{display:grid;gap:4px;font-size:.88rem;font-weight:650}
+.agency input,.agency select,.agency textarea{background:#fff;color:#111;border:0;border-radius:0;padding:9px 10px;font:inherit;font-size:16px}
+.agency .consent{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.82rem;color:#ccc}
+.agency .button{background:#fff;color:#111}
+@media (max-width:760px){.frame{width:calc(100% - 32px)}.calc,.agency{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(3){border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style></head><body>
+<header class="top"><div class="frame brand"><a href="#top" aria-label="FOOREND · MARKETING IN SEOUL"><img src="art/foorend-original.png" alt="FOOREND" width="88" height="44"></a><small>F&amp;B MARKETING / SEOUL</small></div>
+<nav class="frame" aria-label="주 메뉴"><a href="#basics">01 기본기</a><a href="#influencer">02 인플루언서</a><a href="#place">03 네이버 플레이스</a><a href="#meta">04 메타 광고</a><a href="#agency">플레이스 광고 대행</a></nav></header>
+<main class="frame" id="top">
+<div class="intro"><div class="eyebrow">F&amp;B MARKETING DASHBOARD</div><h1>MARKETING IN SEOUL<span class="dot">.</span></h1><p>광고비를 쓰기 전에, 손님이 우리 가게를 찾는 길부터 막힌 곳이 없는지 봅니다.</p></div>
+
+<section class="sec" id="basics"><header><span class="eyebrow">01 / BASICS FIRST</span><h2>광고 전에 끝내야 할 여덟 가지</h2><p>업종·동네와 상관없이 해두면 손해 볼 일이 없는 것들입니다. 체크하면 이 브라우저에 저장됩니다.</p></header>
+<div class="score"><span id="scoreText">0 / 8</span><div class="meter"><span id="scoreBar" style="width:0"></span></div></div>
+<div class="cards" id="basicCards"></div>
+<div class="lock"><div class="peek"><b>우리 가게 버전</b><ul><li>가게 이름·동네·업종을 넣으면 검색어 목록 20개</li><li>리뷰 유형별 답글 문안(칭찬·불만·사진 리뷰)</li><li>매주 같은 요일에 적는 플레이스 기록표</li></ul></div><div class="open"><b>내 가게에 맞춰 쓰기</b><span class="muted">기본기·인플루언서·플레이스·메타 템플릿 전체</span><button class="button" data-pro>100,000원으로 열기</button></div></div>
+</section>
+
+<section class="sec" id="influencer"><header><span class="eyebrow">02 / INFLUENCER CHECK</span><h2>인플루언서, 팔로워 말고 이걸 보세요</h2><p>협찬 제안을 받았거나 보낼 계정이 있다면 프로필에 보이는 숫자만으로 먼저 걸러 볼 수 있습니다.</p></header>
+<div class="calc"><div class="panel"><h2>계정 숫자 넣기</h2><p class="muted">최근 게시물 9~12개를 보고 평균을 넣으세요.</p>
+<label>팔로워 수<input id="iF" type="number" min="1" inputmode="numeric" value="12000"></label>
+<label>게시물 평균 좋아요<input id="iL" type="number" min="0" inputmode="numeric" value="420"></label>
+<label>게시물 평균 댓글<input id="iC" type="number" min="0" inputmode="numeric" value="35"></label>
+<label>릴스 조회수(가운데 값)<input id="iV" type="number" min="0" inputmode="numeric" value="6000"></label></div>
+<div class="report"><div class="metrics" id="iOut" aria-live="polite"></div>
+<div class="panel"><h2>숫자보다 먼저 거를 것</h2><ul class="flags">
+<li><b>댓글을 읽어 보기</b> — 이모지·외국어 한 줄 댓글만 반복되면 반응이 사람에게서 온 게 아닐 수 있습니다.</li>
+<li><b>팔로워 그래프</b> — 짧은 기간에 계단처럼 늘었다면 이유를 물어보세요.</li>
+<li><b>우리 동네 손님인지</b> — 서울 가게라면 서울 맛집·동네 글을 꾸준히 올리는 계정이 낫습니다.</li>
+<li><b>광고 표기</b> — 대가를 받은 글은 '광고'·'협찬'을 밝혀야 합니다(공정위 추천·보증 심사지침). 표기를 빼자는 계정은 피하세요.</li>
+<li><b>비교는 같은 체급끼리</b> — 비율은 계정 크기마다 다르니 같은 동네, 비슷한 팔로워 계정 3곳과 나란히 보세요.</li></ul></div></div></div>
+<div class="lock"><div class="peek"><b>내 후보 계정 비교표</b><ul><li>후보 계정 여러 개 저장하고 나란히 비교</li><li>협찬 제안 DM 문안·조건표</li><li>게시 후 방문·문의를 적는 기록표</li></ul></div><div class="open"><b>내 후보 계정으로 쓰기</b><button class="button" data-pro>100,000원으로 열기</button></div></div>
+</section>
+
+<section class="sec" id="place"><header><span class="eyebrow">03 / NAVER PLACE ADS</span><h2>네이버 플레이스 광고, 시작 전에 알 것</h2><p>'동네 + 업종'을 검색한 사람에게 지도·플레이스 영역에서 우리 가게를 먼저 보여주는 광고입니다. 클릭이 일어날 때 비용이 나갑니다.</p></header>
+<div class="cards">
+<div class="card"><span class="eyebrow">BEFORE</span><h3>플레이스부터 채우기</h3><p>사진·메뉴·가격·영업시간이 비어 있으면 클릭해 들어온 손님이 그냥 나갑니다. 01 기본기를 먼저 끝내세요.</p></div>
+<div class="card"><span class="eyebrow">KEYWORD</span><h3>손님이 치는 말로</h3><p>가게 이름보다 '역 이름 + 메뉴', '동네 + 상황(데이트·회식)'처럼 실제로 검색하는 말을 고릅니다.</p></div>
+<div class="card"><span class="eyebrow">BUDGET</span><h3>하루 한도를 정하고 시작</h3><p>처음 2주는 작게 걸고, 어떤 검색어에서 클릭과 전화·길찾기가 나오는지 봅니다.</p></div>
+<div class="card"><span class="eyebrow">CHECK</span><h3>클릭 말고 행동을 보기</h3><p>전화·길찾기·예약·저장이 늘었는지 매주 같은 요일에 적어야 광고가 일했는지 알 수 있습니다.</p></div></div>
+<div class="lock"><div class="peek"><b>우리 가게 플레이스 광고 설계표</b><ul><li>검색어 후보와 하루 예산 나누기</li><li>주간 성과 기록표(클릭·전화·길찾기)</li></ul></div><div class="open"><b>직접 운영할 설계표 열기</b><button class="button" data-pro>100,000원으로 열기</button><a class="link" href="#agency">직접 하기 어렵다면 대행 문의 ↓</a></div></div>
+</section>
+
+<section class="sec" id="meta"><header><span class="eyebrow">04 / META ADS</span><h2>인스타그램·페이스북 광고, 작게 시험하기</h2><p>메타 광고는 가게 주변 사람에게 보여 줄 수 있어서 동네 가게에 맞습니다. 큰돈 전에 작은 시험부터 하세요.</p></header>
+<div class="calc"><div class="panel"><h2>예산으로 노출 가늠하기</h2>
+<label>하루 예산(원)<input id="mB" type="number" min="0" step="1000" value="10000"></label>
+<label>기간(일)<input id="mD" type="number" min="1" value="14"></label>
+<label>1,000회 노출당 비용(CPM, 원)<input id="mC" type="number" min="1" value="5000"></label>
+<p class="muted">CPM은 예시값입니다. 광고 관리자에 나온 내 값으로 바꾸세요.</p></div>
+<div class="report"><div class="metrics" id="mOut" aria-live="polite"></div>
+<div class="panel"><h2>처음 캠페인 순서</h2><ol class="flags">
+<li><b>목표 하나</b> — 방문을 원하면 프로필 방문·메시지·길찾기 중 하나만 고릅니다.</li>
+<li><b>위치는 가게 반경</b> — 실제로 걸어오거나 차로 올 수 있는 거리까지만.</li>
+<li><b>세로 영상 2~3개 비교</b> — 같은 예산으로 소재만 바꿔 며칠 돌리고, 반응 좋은 하나에 예산을 옮깁니다.</li>
+<li><b>첫 3초에 메뉴</b> — 가게 외관보다 먹고 싶은 장면을 먼저 보여줍니다.</li></ol></div></div></div>
+<div class="lock"><div class="peek"><b>우리 가게 메타 캠페인 설계표</b><ul><li>목표·반경·예산 설정 순서표</li><li>영상 소재 문구 틀 10개</li><li>주간 성과 기록표</li></ul></div><div class="open"><b>내 캠페인으로 쓰기</b><button class="button" data-pro>100,000원으로 열기</button></div></div>
+</section>
+
+<section class="sec" id="agency"><header><span class="eyebrow">NAVER PLACE ADS / MANAGED</span><h2>네이버 플레이스 광고, 맡겨 주세요</h2><p>광고 계정 권한을 받아 저희가 직접 세팅하고 운영합니다.</p></header>
+<div class="steps"><div><span class="eyebrow">01</span><b>문의 남기기</b><span class="muted">아래 폼 작성</span></div><div><span class="eyebrow">02</span><b>2~3일 안에 연락</b><span class="muted">가게 상황 확인</span></div><div><span class="eyebrow">03</span><b>계정 받아 운영</b><span class="muted">검색어·예산 세팅</span></div><div><span class="eyebrow">04</span><b>결과보고서 전달</b><span class="muted">클릭·전화·길찾기</span></div></div>
+<div class="agency"><div><span class="eyebrow">MONTHLY</span><div class="price">월 200,000원</div><p>네이버 플레이스 광고 세팅·운영·결과보고서. 광고비는 가게 계정에서 직접 결제합니다.</p><p class="muted">100,000원 템플릿 열기 신청도 이 폼으로 받습니다.</p></div>
+<form id="ask"><label>문의 종류<select id="fType"><option>네이버 플레이스 광고 대행 (월 200,000원)</option><option>마케팅 템플릿 전체 열기 (100,000원)</option></select></label>
+<label>가게 이름<input id="fName" required></label><label>동네·업종<input id="fArea" placeholder="예: 성수동 카페" required></label>
+<label>연락처(전화 또는 이메일)<input id="fTel" required></label><label>하고 싶은 것<textarea id="fMsg" rows="3"></textarea></label>
+<label class="consent"><input type="checkbox" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
+<button class="button" type="submit">문의 보내기</button><p class="muted">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div>
+</section>
+</main>
+<footer class="frame methods"><span>FOOREND<span class="dot">.</span> MARKETING IN SEOUL</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
+<script>
+const BASICS=[
+['PLACE','플레이스 기본 정보 빈칸 0개','영업시간·휴무일·메뉴와 가격·주차·예약 여부. 손님이 전화로 물어볼 것을 미리 적어 둡니다.'],
+['PHOTO','대표 사진 다섯 장','대표 메뉴, 외관(찾아오는 길), 내부 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'],
+['SEARCH','손님이 검색하는 말 알기','가게 이름이 아니라 "성수 브런치"처럼 찾습니다. 소개글과 메뉴 이름에 그 말을 넣습니다.'],
+['REVIEW','리뷰에 모두 답하기','칭찬엔 짧게, 불만엔 사과와 바꾼 점을. 다음 손님이 답글을 같이 읽습니다.'],
+['MENU','대표 메뉴 하나로 기억되기','"거기 ○○ 맛있는 집" 한마디가 되도록 사진·소개·메뉴판 맨 위를 같은 메뉴로 맞춥니다.'],
+['RETURN','다시 오게 하는 장치','알림받기·쿠폰·스탬프 중 하나를 계산대에서 말로 권합니다.'],
+['SNS','인스타그램 프로필 정리','프로필에 동네·대표 메뉴·영업시간·예약 링크. 마지막 게시물이 너무 오래되지 않게.'],
+['RECORD','매주 같은 날 숫자 적기','플레이스 통계의 조회수·유입 검색어, 매출을 매주 같은 요일에. 무엇이 효과 있었는지 그래야 압니다.']];
+const KEY='mkt-basics',done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+const box=document.getElementById('basicCards');
+function drawBasics(){box.innerHTML=BASICS.map(([e,t,p],i)=>`<div class="card${done.has(i)?' done':''}"><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span><span class="eyebrow">${e}</span><h3>${t}</h3><p>${p}</p></span></label></div>`).join('');
+document.getElementById('scoreText').textContent=`${done.size} / ${BASICS.length}`;document.getElementById('scoreBar').style.width=done.size/BASICS.length*100+'%';}
+box.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?done.add(i):done.delete(i);localStorage.setItem(KEY,JSON.stringify([...done]));drawBasics();});
+drawBasics();
+const $=id=>+document.getElementById(id).value||0,won=n=>Math.round(n).toLocaleString('ko-KR');
+const metric=(l,v,s)=>`<div class="metric"><small>${l}</small><strong>${v}</strong><small>${s}</small></div>`;
+function inf(){const f=Math.max($('iF'),1),er=($('iL')+$('iC'))/f*100,vr=$('iV')/f*100,cl=$('iL')?$('iC')/$('iL')*100:0;
+document.getElementById('iOut').innerHTML=metric('반응률',er.toFixed(1)+'%','(좋아요+댓글) ÷ 팔로워')+metric('릴스 도달',vr.toFixed(0)+'%','조회수 ÷ 팔로워')+metric('댓글 비율',cl.toFixed(1)+'%','댓글 ÷ 좋아요');}
+function meta(){const t=$('mB')*$('mD'),imp=$('mC')?t/$('mC')*1000:0;
+document.getElementById('mOut').innerHTML=metric('총 예산',won(t)+'원',`${$('mD')}일`)+metric('예상 노출',won(imp)+'회','예산 ÷ CPM × 1,000')+metric('하루 노출',won(imp/Math.max($('mD'),1))+'회','같은 사람에게 반복 노출 포함');}
+document.querySelectorAll('#influencer input').forEach(x=>x.addEventListener('input',inf));
+document.querySelectorAll('#meta input').forEach(x=>x.addEventListener('input',meta));inf();meta();
+// ponytail: 결제 미연결 — 100,000원 버튼은 문의 폼으로 보냄. 결제·잠금 해제 연결 시 여기만 바꾸면 됨
+document.querySelectorAll('[data-pro]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('fType').selectedIndex=1;document.getElementById('agency').scrollIntoView({behavior:'smooth'});document.getElementById('fName').focus({preventScroll:true});}));
+document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),t=v('fType');
+const body=`문의 종류: ${t}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n\n${v('fMsg')}`;
+location.href=`mailto:alex@foodtrend.news?subject=${encodeURIComponent('[MARKETING IN SEOUL] '+t)}&body=${encodeURIComponent(body)}`;});
+</script></body></html>
