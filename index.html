@@ -42,7 +42,10 @@ svg{display:block;width:100%;height:auto}
 table.t{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:10px}
 .t th,.t td{padding:9px 6px;border-top:0;border-bottom:1px solid #edf0f6;text-align:right;white-space:nowrap}.t th{color:var(--sub);font-weight:600;background:#fafbfd}
 .t th:first-child,.t td:first-child,.t td.l{text-align:left}.t td.wrap{white-space:normal;min-width:180px}
-tr.blur td{filter:blur(4px);user-select:none}
+tr.blur td,.lk{filter:blur(4px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.cand.lk{cursor:default}.consent{display:flex!important;gap:8px;align-items:flex-start;font-weight:500!important;font-size:.82rem!important}.consent input{width:18px!important;height:18px;flex:none;margin-top:2px}
+.proform{display:grid;gap:9px;margin-top:10px}.proform .btn{width:100%}
+@media(max-width:480px){.lockline .btn{width:100%}.cand{grid-template-columns:1fr}}
 .lockline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f2f5ff;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:.86rem;color:#344788}
 .naver{color:var(--naver)}.meta{color:var(--meta)}.card.metacard{border-top:4px solid var(--meta)}.card.navercard{border-top:4px solid var(--naver)}
 .conn{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.conn span{font-size:.75rem;border:1px dashed #c4c9d6;border-radius:6px;padding:2px 7px;color:var(--sub)}
@@ -218,9 +221,18 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <ul><li>매일 매출·주문·광고비 입력과 기간 비교, 매출 CSV 불러오기·저장</li><li>인스타그램·유튜브 게시물 CSV로 바이럴 대시보드와 협찬 전후 비교</li><li>시딩 후보·제안 메시지·협찬 진행 상태 저장</li><li>주간·월간 성적표 PDF, 메타 광고 예시 표 전체</li>
 <li id="tool-record"><a class="link" href="tool/record.html">매출·재고 기록</a> · <a class="link" href="tool/keyword.html" id="tool-keyword">검색어 만들기</a> 도구</li></ul>
 <p class="note">결제 연결 전이라 신청을 받고 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 이용권은 이 기기 브라우저에 저장되고, 만료 전에 갱신 이용권을 넣으면 남은 기간 뒤로 한 달이 이어집니다. 만료돼도 입력한 기록은 지워지지 않습니다.</p>
-<div class="row-actions"><a class="btn pri" href="#agency" data-type="pro">PRO 월 구독 신청</a><button class="btn" type="button" data-open-code>이용권 넣기</button></div></div>
-<div class="card"><h3>내 구독 상태</h3><p id="subDetail" class="hint"></p>
+<div class="row-actions"><button class="btn" type="button" data-open-code>이용권 넣기</button></div>
+<h3 style="margin-top:14px">내 구독 상태</h3><p id="subDetail" class="hint"></p>
 <p class="note">입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.</p></div>
+<div class="card"><h3>PRO 월 구독 신청 <span class="tag">월 100,000원</span></h3><small>네이버 플레이스 광고 대행과 별개인 신청입니다.</small>
+<form class="form proform" id="proAsk">
+<label>가게 이름<input id="pName" required></label>
+<label>연락처(전화 또는 이메일)<input id="pTel" required></label>
+<label>동네·업종<input id="pArea" placeholder="예: 성수동 브런치 카페"></label>
+<label>궁금한 점<textarea id="pMsg" rows="2"></textarea></label>
+<label class="consent"><input type="checkbox" id="pAgree" required> 이용권 발송과 연락을 위해 가게 이름·연락처를 받고, 구독이 끝나면 지웁니다. 동의합니다.</label>
+<button class="btn pri" type="submit">PRO 구독 신청 보내기</button>
+<p class="note">보내기를 누르면 메일 앱이 열립니다. 메일 앱에서 한 번 더 보내기를 눌러야 접수됩니다 · alex@foodtrend.news</p></form></div>
 </div></section>
 
 <!-- 대행 문의 (기존 폼 유지) -->
@@ -228,13 +240,13 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <div class="shead"><div><h2>네이버 플레이스 광고, 맡겨 주세요</h2><p>광고 계정 권한을 받아 직접 세팅·운영하고 매주 결과를 보내 드립니다.</p></div></div>
 <div class="agency"><div><span class="note">네이버 플레이스 광고 대행</span><b class="big">월 200,000원</b><p>광고비 별도 · 가게 광고 계정에서 직접 결제</p>
 <p>신청을 남기시면 2~3일 안에 연락드립니다. 계정 권한을 확인한 뒤 검색어·예산을 세팅하고, 매주 조회·전화·길찾기를 포함한 결과 보고서를 드립니다.</p>
-<p class="note">PRO 월 구독(100,000원)도 이 폼으로 신청합니다.</p></div>
-<form id="ask"><label>신청 종류<select id="fType"><option value="place">네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)</option><option value="pro">PRO 월 구독 (월 100,000원)</option></select></label>
+<p class="note">PRO 월 구독은 <a class="link" href="#pro">PRO 신청</a>에서 따로 받습니다.</p></div>
+<form id="ask"><p style="margin:0"><b>신청: 네이버 플레이스 광고 대행</b><br><span class="note">월 200,000원 · 광고비 별도</span></p>
 <label>가게 이름<input id="fName" required></label><label>동네·업종<input id="fArea" placeholder="예: 성수동 브런치 카페" required></label>
 <label>연락처(전화 또는 이메일)<input id="fTel" required></label>
 <div class="two"><label>상담 희망일<input id="fDate" type="date"></label><label>시간대<select id="fTime"><option>오전</option><option>오후</option><option>영업 끝난 뒤</option></select></label></div>
 <label>하고 싶은 것<textarea id="fMsg" rows="2"></textarea></label>
-<label class="consent"><input type="checkbox" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
+<label class="consent"><input type="checkbox" id="fAgree" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
 <button class="btn" type="submit">신청 보내기</button><p class="note">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div></section>
 </main>
 <footer class="wrap ft"><span>FOOREND · MKT IN SEOUL</span><span>예시 매장·게시물·광고 수치는 설명용 가상 데이터입니다. 실제 성과가 아닙니다.</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
@@ -242,7 +254,7 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <dialog id="codeDlg"><h3 style="margin-top:0">PRO 이용권 넣기</h3><p class="hint" id="dlgStatus"></p>
 <form id="codeForm" method="dialog"><label class="note" for="codeIn">운영자에게 받은 이용권 문자열 전체</label><textarea id="codeIn" autocomplete="off" spellcheck="false"></textarea>
 <p class="note" id="codeMsg" role="alert"></p><p class="note" id="legacyNote" hidden>예전 PRO 코드는 월 구독으로 바뀌면서 더 이상 열리지 않습니다. 운영자에게 월 이용권을 요청해 주세요. 이 기기에 입력해 둔 기록은 그대로 있습니다.</p>
-<div class="row-actions"><button class="btn pri" type="submit" value="save">등록</button><button class="btn" type="button" id="dlgClose">닫기</button><a class="btn" href="#agency" data-type="pro" id="dlgApply">구독 신청</a></div></form></dialog>
+<div class="row-actions"><button class="btn pri" type="submit" value="save">등록</button><button class="btn" type="button" id="dlgClose">닫기</button><a class="btn" href="#pro" id="dlgApply">구독 신청</a></div></form></dialog>
 
 <div id="report"></div>
 
@@ -360,12 +372,17 @@ function drawChannels(cur, prev) {
 }
 
 // ---------- 광고 표 ----------
-const table = (head, rows, visible = rows.length) => `<table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr${i >= visible ? ' class="blur" aria-hidden="true"' : ''}>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// 잠긴 줄은 실제 값을 화면(DOM)에 넣지 않는다: 같은 길이의 가림 글자만 흐리게 보여 선택·복사·인쇄로 새지 않게 한다.
+const mask = c => String(c ?? '').replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, 'x').replace(/\d/g, '0').replace(/[^\s0.,%:/·()\-]/g, '가');
+const table = (head, rows, visible = rows.length) => `<table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => i >= visible ? `<tr class="blur" aria-hidden="true" inert>${r.map(c => `<td>${mask(c)}</td>`).join('')}</tr>` : `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const pro = () => sub.ok, vis = n => pro() ? n : Math.min(n, 1);
+const lockline = t => pro() ? '' : `<div class="lockline"><span>🔒 ${t}</span><a class="btn sm pri" href="#pro">PRO 월 구독 신청</a></div>`;
+const needPro = what => { if (pro()) return false; toast(`${what}은 PRO 월 구독에서 됩니다`); goPro(); return true; };
 function drawAds(s, cur) {
   if (s.mine) {
     $('naverSub').textContent = `이 기간 입력한 네이버 광고비 ${won(cur.naver)}원`;
     $('naverTable').innerHTML = '<p class="warnbox">네이버 검색광고 연결 안 됨. 캠페인별 노출·클릭·조회·전화·길찾기는 광고 계정 권한을 받은 대행 고객에게만 주간 보고서로 드립니다. 지어낸 숫자는 표시하지 않습니다.</p>';
-    $('naverFoot').innerHTML = '<div class="lockline"><span>캠페인별 성과표가 필요하면</span><a class="btn sm" href="#agency" data-type="place">플레이스 대행 문의</a></div>';
+    $('naverFoot').innerHTML = '<div class="lockline"><span>캠페인별 성과표가 필요하면</span><a class="btn sm" href="#agency">플레이스 대행 문의</a></div>';
     $('metaSub').textContent = `이 기간 입력한 메타 광고비 ${won(cur.meta)}원`;
     $('metaTable').innerHTML = '<p class="warnbox">메타 광고 계정 연결 안 됨. 소재별 노출·도달·클릭은 광고 관리자에서 확인해 주세요. 여기서는 직접 입력한 광고비만 씁니다.</p>';
     $('metaFoot').innerHTML = ''; return;
@@ -375,13 +392,13 @@ function drawAds(s, cur) {
   $('naverSub').textContent = `예시 · 광고비 ${won(cur.naver)}원 · 클릭 ${won(nvSum.clicks)}회 · 클릭당 ${won(nvSum.clicks ? cur.naver / nvSum.clicks : null)}원`;
   $('naverTable').innerHTML = table(['캠페인', '노출', '클릭', '클릭률', '클릭당 비용', '비용', '조회', '전화', '길찾기'],
     nv.map(r => [esc(r.name), won(r.imp), won(r.clicks), pct(r.ctr), won(r.cpc) + '원', won(r.cost) + '원', won(r.views), won(r.calls), won(r.routes)]), 1);
-  $('naverFoot').innerHTML = `<p class="hint">대행 전용 · 조회 ${won(nvSum.views)} · 전화 ${won(nvSum.calls)} · 길찾기 ${won(nvSum.routes)} (예시)<br>캠페인별로 나눌 근거가 없으면 매장 합계만 표시합니다.</p><div class="lockline"><span>🔒 나머지 캠페인과 조회·전화·길찾기는 대행 보고서로</span><a class="btn sm" href="#agency" data-type="place">월 20만원 대행 문의</a></div>`;
+  $('naverFoot').innerHTML = `<p class="hint">대행 전용 · 조회 ${won(nvSum.views)} · 전화 ${won(nvSum.calls)} · 길찾기 ${won(nvSum.routes)} (예시)<br>캠페인별로 나눌 근거가 없으면 매장 합계만 표시합니다.</p><div class="lockline"><span>🔒 나머지 캠페인과 조회·전화·길찾기는 대행 보고서로</span><a class="btn sm" href="#agency">월 20만원 대행 문의</a></div>`;
   $('metaSub').textContent = `예시 · 광고비 ${won(cur.meta)}원 · 링크 클릭 ${won(mt.reduce((a, r) => a + r.clicks, 0))}회`;
   $('metaTable').innerHTML = table(['소재', '노출', '도달', '클릭', '클릭률', 'CPM', '비용'],
-    mt.map(r => [esc(r.name), won(r.imp), won(r.reach), won(r.clicks), pct(r.ctr), won(r.cpm) + '원', won(r.cost) + '원']), sub.ok ? mt.length : 1);
+    mt.map(r => [esc(r.name), won(r.imp), won(r.reach), won(r.clicks), pct(r.ctr), won(r.cpm) + '원', won(r.cost) + '원']), vis(mt.length));
   const best = [...mt].sort((a, b) => b.clicks - a.clicks)[0], allC = mt.reduce((a, r) => a + r.clicks, 0);
   $('metaFoot').innerHTML = (sub.ok ? `<p class="hint">${esc(best.name)}에서 클릭의 ${pct(allC ? best.clicks / allC : null)}가 나왔습니다(예시). 같은 예산으로 소재를 바꿔 비교하세요.</p>`
-    : '<div class="lockline"><span>🔒 나머지 소재는 PRO에서 보입니다</span><a class="btn sm" href="#pro">PRO 월 구독</a></div>');
+    : lockline('나머지 소재는 PRO에서 보입니다'));
 }
 
 // ---------- 바이럴 ----------
@@ -401,19 +418,19 @@ function drawViral(s) {
     let yy = T + ih; const x = i * bw + bw * .2, parts = [['자연', 'var(--nat)'], ['협찬', 'var(--spo)'], ['미확인', 'var(--unk)']].map(([kk, c]) => { const h = w[kk] / mx * ih; yy -= h; return h ? `<rect x="${x}" y="${yy}" width="${bw * .6}" height="${h}" fill="${c}"><title>${w.start}~${w.end} ${kk} ${w[kk]}건</title></rect>` : ''; }).join('');
     return parts + `<text x="${x + bw * .3}" y="${yy - 4}" font-size="11" text-anchor="middle" fill="#181e32">${w.total}</text><text x="${x + bw * .3}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#77819a">${md(w.start)}</text>`; }).join('') + '</svg>';
   const recent = D.inWindow(posts, s.end, 56), tags = D.topTags(recent, 6), tmax = Math.max(1, ...tags.map(t => t[1]));
-  $('tagBars').innerHTML = tags.length ? tags.map(([t, c]) => `<div><span>${esc(t)}</span><span><i style="width:${c / tmax * 100}%"></i></span><span>${c}건</span></div>`).join('') : '<p class="note">해시태그 없음</p>';
+  $('tagBars').innerHTML = tags.length ? tags.map(([t, c], i) => i >= vis(tags.length) ? `<div class="lk" aria-hidden="true" inert><span>${mask(t)}</span><span><i style="width:${c / tmax * 100}%"></i></span><span>0건</span></div>` : `<div><span>${esc(t)}</span><span><i style="width:${c / tmax * 100}%"></i></span><span>${c}건</span></div>`).join('') + (tags.length > 1 ? lockline('나머지 해시태그 순위는 PRO에서 보입니다') : '') : '<p class="note">해시태그 없음</p>';
   const accs = D.topAccounts(recent, 5);
-  $('accTable').innerHTML = accs.length ? table(['계정', '채널', '게시물', '자연/협찬/미확인', '반응'], accs.map(a => [esc(a.account), a.channel, a.count, `${a.kinds['자연']}/${a.kinds['협찬']}/${a.kinds['미확인']}`, won(a.reactions)])) : '<p class="note">계정 없음</p>';
+  $('accTable').innerHTML = accs.length ? table(['계정', '채널', '게시물', '자연/협찬/미확인', '반응'], accs.map(a => [esc(a.account), a.channel, a.count, `${a.kinds['자연']}/${a.kinds['협찬']}/${a.kinds['미확인']}`, won(a.reactions)]), vis(accs.length)) + (accs.length > 1 ? lockline('나머지 계정은 PRO에서 보입니다') : '') : '<p class="note">계정 없음</p>';
   $('rankCards').innerHTML = ['자연','협찬'].map(kind => {
     const group = cur.filter(p=>p.kind===kind).sort((a,b)=>D.reaction(b)-D.reaction(a));
     const unique = new Set(group.map(p=>p.channel + ':' + p.account)).size;
     return `<div class="card"><h3 style="color:var(--${kind==='자연'?'nat':'spo'})">${kind} 인사이트</h3>
       <p>최근 ${N}일 · 작성자 ${unique}명 · 게시물 ${group.length}건 · 반응 ${won(react(group))}회</p>
-      <div class="scroll">${group.length ? table(['반응 순위','작성자','콘텐츠','반응'],group.slice(0,5).map((p,i)=>[i+1,esc(p.account),esc(p.title),won(D.reaction(p))])):'해당 기간 게시물이 없습니다.'}</div></div>`;
+      <div class="scroll">${group.length ? table(['반응 순위','작성자','콘텐츠','반응'],group.slice(0,5).map((p,i)=>[i+1,esc(p.account),esc(p.title),won(D.reaction(p))]), vis(5)) + (group.length > 1 ? lockline('나머지 순위는 PRO에서 보입니다') : '') : '해당 기간 게시물이 없습니다.'}</div></div>`;
   }).join('');
   // 협찬 전후
   const sp = D.sortLatest(posts.filter(p => p.kind === '협찬')), keep = $('sponsorPick').value;
-  $('sponsorPick').innerHTML = sp.length ? sp.map((p, i) => `<option value="${i}">${p.date} · ${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)}</option>`).join('') : '<option>협찬 게시물 없음</option>';
+  $('sponsorPick').innerHTML = sp.length ? sp.slice(0, vis(sp.length)).map((p, i) => `<option value="${i}">${p.date} · ${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)}</option>`).join('') + (sp.length > vis(sp.length) ? `<option disabled>🔒 협찬 게시물 ${sp.length - 1}건 더 · PRO</option>` : '') : '<option>협찬 게시물 없음</option>';
   if (keep && +keep < sp.length) $('sponsorPick').value = keep;
   const pick = sp[+$('sponsorPick').value || 0];
   if (!pick) $('sponsorTable').innerHTML = '<p class="note">협찬으로 분류된 게시물이 없습니다.</p>';
@@ -422,18 +439,19 @@ function drawViral(s) {
     const avg = x => x.recorded ? x.amount / x.recorded : null;
     $('sponsorTable').innerHTML = table(['', '자연 언급', '자연 반응', '매출 합', '기록한 날', '하루 평균 매출'],
       [[`전 ${md(b.from)}–${md(b.to)}`, b.natural + '건', won(b.reactions), won(b.amount) + '원', b.recorded + '일', won(avg(b)) + '원'],
-       [`후 ${md(a.from)}–${md(a.to)}`, a.natural + '건', won(a.reactions), won(a.amount) + '원', a.recorded + '일', won(avg(a)) + '원']])
-      + (a.recorded < 7 || b.recorded < 7 ? '<p class="note">매출 기록이 7일보다 적은 쪽이 있어 합계보다 하루 평균을 보세요.</p>' : '');
+       [`후 ${md(a.from)}–${md(a.to)}`, a.natural + '건', won(a.reactions), won(a.amount) + '원', a.recorded + '일', won(avg(a)) + '원']], vis(2))
+      + lockline('협찬 뒤 7일 비교와 다른 협찬 게시물은 PRO에서 보입니다') + (!pro() ? '' : a.recorded < 7 || b.recorded < 7 ? '<p class="note">매출 기록이 7일보다 적은 쪽이 있어 합계보다 하루 평균을 보세요.</p>' : '');
   }
   drawFeed(s);
 }
 function drawFeed(s) {
-  const list = D.filterPosts(s.posts, { channel: $('fChannel').value, kind: $('fKind').value }).slice(0, 100), vis = sub.ok ? list.length : 1;
+  const list = D.filterPosts(s.posts, { channel: $('fChannel').value, kind: $('fKind').value }).slice(0, 100);
+  ['fChannel', 'fKind'].forEach(id => { $(id).disabled = !pro(); $(id).title = pro() ? '' : 'PRO에서 거를 수 있습니다'; });
   $('feed').innerHTML = list.length ? table(['게시일', '채널', '작성자', '유형', '내용', '좋아요', '댓글', '조회수', '반응'], list.map(p => [p.date, p.channel, esc(p.account),
     `<span style="color:${{ 자연: 'var(--nat)', 협찬: 'var(--spo)', 미확인: 'var(--sub)' }[p.kind]}">${p.kind}</span>`,
     (p.url ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title) || '링크'}</a>` : esc(p.title)) + ' <span class="note">' + esc((p.tags || []).join(' ')) + '</span>',
-    won(p.likes), won(p.comments), p.views ? won(p.views) : '—', won(D.reaction(p))]), vis) :'<p class="note">조건에 맞는 게시물이 없습니다.</p>';
-  $('feedFoot').innerHTML = !sub.ok && list.length > 1 ? '<div class="lockline"><span>🔒 첫 줄 외 목록은 PRO에서 보입니다</span><a class="btn sm" href="#pro">PRO 월 구독</a></div>' : '';
+    won(p.likes), won(p.comments), p.views ? won(p.views) : '—', won(D.reaction(p))]), vis(list.length)) :'<p class="note">조건에 맞는 게시물이 없습니다.</p>';
+  $('feedFoot').innerHTML = list.length > 1 ? lockline('첫 줄 외 목록은 PRO에서 보입니다') : '';
 }
 $('fChannel').onchange = $('fKind').onchange = () => drawFeed(src());
 $('sponsorPick').onchange = () => drawViral(src());
@@ -442,7 +460,7 @@ $('sponsorPick').onchange = () => drawViral(src());
 let seedCands = [], seedSel = 0;
 function drawSeeding(s) {
   const nat = s.posts.filter(p => p.kind === '자연').sort((a, b) => D.reaction(b) - D.reaction(a)).slice(0, 12), keep = $('seedSource').value;
-  $('seedSource').innerHTML = nat.length ? nat.map((p, i) => `<option value="${i}">${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)} · 반응 ${won(D.reaction(p))}</option>`).join('') : '<option>자연 게시물 없음</option>';
+  $('seedSource').innerHTML = nat.length ? nat.slice(0, vis(nat.length)).map((p, i) => `<option value="${i}">${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)} · 반응 ${won(D.reaction(p))}</option>`).join('') + (nat.length > vis(nat.length) ? `<option disabled>🔒 자연 게시물 ${nat.length - 1}건 더 · PRO</option>` : '') : '<option>자연 게시물 없음</option>';
   if (keep && +keep < nat.length) $('seedSource').value = keep;
   const src0 = nat[+$('seedSource').value || 0];
   if (!src0) { seedCands = []; $('seedReason').textContent = '자연으로 분류된 게시물이 있어야 후보를 찾을 수 있습니다.'; $('cands').innerHTML = ''; $('dm').value = ''; drawSeedTable(s); return; }
@@ -450,11 +468,11 @@ function drawSeeding(s) {
   const own = s.posts.filter(p => p.account === src0.account);
   seedCands = [{ account: src0.account, channel: src0.channel, author: true, posts: own.length, median: D.median(own.map(D.reaction)), shared: src0.tags || [], sponsored: own.filter(p => p.kind === '협찬').length },
     ...D.similarAccounts(s.posts, src0, 4)];
-  if (seedSel >= seedCands.length) seedSel = 0;
-  $('cands').innerHTML = seedCands.map((c, i) => `<div class="cand" role="button" tabindex="0" data-i="${i}" aria-pressed="${i === seedSel}"><div><b>${esc(c.account)}</b> <small>${c.author ? '기존 작성자' : '유사 후보'} · ${esc(c.channel)}</small><br>
+  if (seedSel >= vis(seedCands.length)) seedSel = 0;
+  $('cands').innerHTML = seedCands.map((c, i) => i >= vis(seedCands.length) ? `<div class="cand lk" aria-hidden="true" inert><div><b>${mask(c.account)}</b> <small>유사 후보 · ${mask(c.channel)}</small><br><small>게시물 0건 · 반응 중앙값 000 · 공통 태그 ${mask(c.shared.join(' '))}</small></div></div>` : `<div class="cand" role="button" tabindex="0" data-i="${i}" aria-pressed="${i === seedSel}"><div><b>${esc(c.account)}</b> <small>${c.author ? '기존 작성자' : '유사 후보'} · ${esc(c.channel)}</small><br>
     <small>게시물 ${c.posts}건 · 반응 중앙값 ${won(c.median)}${c.author ? '' : ' · 공통 태그 ' + esc(c.shared.join(' '))}${c.sponsored ? ` · 협찬 ${c.sponsored}건` : ''}</small></div>
     <select data-acc="${esc(c.account)}" aria-label="${esc(c.account)} 진행 상태">${['', ...D.SEED_STATUS].map(o => `<option${(s.seeding[c.account]?.status || '') === o ? ' selected' : ''} value="${o}">${o || '상태'}</option>`).join('')}</select></div>`).join('')
-    + (seedCands.length === 1 ? '<p class="note">같은 채널·같은 해시태그로 쓴 다른 계정이 아직 없습니다.</p>' : '');
+    + (seedCands.length === 1 ? '<p class="note">같은 채널·같은 해시태그로 쓴 다른 계정이 아직 없습니다.</p>' : lockline('나머지 시딩 후보는 PRO에서 보입니다'));
   $('seedSaveNote').textContent = s.mine ? '상태는 이 기기에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
   $('cands').dataset.source = JSON.stringify({ title: src0.title, channel: src0.channel });
   writeDm(); drawSeedTable(s);
@@ -466,13 +484,14 @@ function writeDm() {
 }
 function drawSeedTable(s) {
   const rows = Object.entries(s.seeding).filter(([, v]) => v.status).sort((a, b) => a[1].at < b[1].at ? 1 : -1);
-  $('seedTable').innerHTML = rows.length ? table(['계정', '상태', '바꾼 날'], rows.map(([a, v]) => [esc(a), esc(v.status), esc(v.at.slice(0, 10))])) : '<p class="note">아직 저장한 진행 상태가 없습니다. 후보 옆에서 상태를 고르세요.</p>';
+  $('seedTable').innerHTML = rows.length ? table(['계정', '상태', '바꾼 날'], rows.map(([a, v]) => [esc(a), esc(v.status), esc(v.at.slice(0, 10))]), vis(rows.length)) + (rows.length > 1 ? lockline('나머지 진행 상태는 PRO에서 보입니다') : '') : '<p class="note">아직 저장한 진행 상태가 없습니다. 후보 옆에서 상태를 고르세요.</p>';
 }
 $('seedSource').onchange = () => { seedSel = 0; drawSeeding(src()); };
-$('cands').addEventListener('click', e => { if (e.target.closest('select')) return; const c = e.target.closest('.cand'); if (!c) return; seedSel = +c.dataset.i; $('cands').querySelectorAll('.cand').forEach(x => x.setAttribute('aria-pressed', String(x === c))); writeDm(); });
+$('cands').addEventListener('click', e => { if (e.target.closest('select')) return; const c = e.target.closest('.cand'); if (!c || c.classList.contains('lk')) return; seedSel = +c.dataset.i; $('cands').querySelectorAll('.cand').forEach(x => x.setAttribute('aria-pressed', String(x === c))); writeDm(); });
 $('cands').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cand')) { e.preventDefault(); e.target.click(); } });
 $('cands').addEventListener('change', e => {
   const sel = e.target.closest('select'); if (!sel) return; const s = src();
+  if (!pro() && sel.closest('.cand')?.dataset.i !== '0') { drawSeeding(s); return; }
   if (sel.value) s.seeding[sel.dataset.acc] = { status: sel.value, at: new Date().toISOString() }; else delete s.seeding[sel.dataset.acc];
   if (s.mine) localStorage.setItem(SEED, JSON.stringify(s.seeding));
   drawSeedTable(s); toast(s.mine ? '상태를 저장했습니다' : '예시라 저장하지 않았습니다');
@@ -498,8 +517,8 @@ function drawReport(s) {
     ['매출 기록한 날', `${cur.recorded}/${repN}일`, `${prev.recorded}/${repN}일`, '']];
   const title = `${store} ${repN === 7 ? '주간' : '월간'} 마케팅 성적표`, range = `${from} – ${s.end} · 직전 ${repN}일 대비${s.mine ? '' : ' · 예시 데이터'}`;
   $('repTitle').innerHTML = `${esc(title)} <small class="note">${range}</small>`;
-  const tbl = table(['항목', `이번 ${repN}일`, `직전 ${repN}일`, '변화'], rows);
-  $('repTable').innerHTML = tbl;
+  const tbl = table(['항목', `이번 ${repN}일`, `직전 ${repN}일`, '변화'], rows, vis(rows.length));
+  $('repTable').innerHTML = tbl + lockline('주문·객단가·광고비·언급 비교와 PDF 저장은 PRO에서 됩니다');
   const notes = [];
   if (!cur.recorded) notes.push('이 기간 매출 기록이 없어 비교하지 않았습니다.');
   else {
@@ -508,6 +527,7 @@ function drawReport(s) {
     if (c != null) notes.push(`매출은 직전 ${repN}일보다 ${pct(Math.abs(c))} ${c >= 0 ? '늘었고' : '줄었고'}, 매출 대비 광고비는 ${r == null ? '비교할 수 없습니다' : `${Math.abs(r).toFixed(2)}%p ${r > 0 ? '올랐습니다' : r < 0 ? '내렸습니다' : '같습니다'}`}.`);
     if (cur.ratio != null && prev.ratio != null && cur.ratio > prev.ratio && cur.amount <= prev.amount) notes.push('광고비 비중은 오르고 매출은 늘지 않았습니다. 광고비를 더 늘리기 전에 검색어·소재를 점검하세요.');
   }
+  if (!pro()) notes.length = 0;
   $('repNotes').innerHTML = notes.map(n => `<p class="hint">${esc(n)}</p>`).join('');
   lastRep = { title, range, tbl, notes, s, cur };
   if (document.activeElement?.id !== 'beSpend') $('beSpend').value = Math.round(cur.spend);
@@ -526,7 +546,7 @@ function drawBE() {
 $('repStore').oninput = () => { const r = readJSON(REPORT, {}); r.store = $('repStore').value; localStorage.setItem(REPORT, JSON.stringify(r)); drawReport(src()); };
 $('repLogo').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 2e6) { toast('2MB 이하 이미지만 넣을 수 있습니다'); e.target.value = ''; return; } const fr = new FileReader(); fr.onload = () => { logo = fr.result; toast('로고를 넣었습니다'); }; fr.readAsDataURL(f); };
 $('printBtn').onclick = () => {
-  if (!lastRep) return;
+  if (!lastRep || needPro('성적표 PDF 저장·인쇄')) return;
   const be = drawBE();
   $('report').innerHTML = `<header><div><h1 style="margin:0;font-size:22px">${esc(lastRep.title)}</h1><small>${esc(lastRep.range)}</small></div>${logo ? `<img src="${logo}" alt="로고">` : ''}</header>`
     + lastRep.tbl + lastRep.notes.map(n => `<p>${esc(n)}</p>`).join('') + (be ? `<h3>광고비 손익분기</h3><p>${esc(be)} (광고비 ${won(+$('beSpend').value)}원 · 객단가 ${won(+$('beTicket').value)}원 · 변동비율 ${esc($('beVar').value)}%)</p>` : '')
@@ -574,7 +594,7 @@ $('postFile').onchange = async e => {
   $('postMsg').textContent = msg + (errors.length ? ' (' + errors.slice(0, 2).join(' ') + ')' : ''); render();
 };
 const postsCSV = posts => D.toCSV([D.POSTS_HEAD, ...D.sortLatest(posts).map(p => [p.date, p.channel, p.account, p.kind, p.title, (p.tags || []).join(' '), p.likes, p.comments, p.views, p.url])]);
-$('postExport').onclick = () => { const s = src(); if (!s.posts.length) return toast('저장할 게시물이 없습니다'); download(`게시물_${s.mine ? today() : '예시'}.csv`, postsCSV(s.posts)); };
+$('postExport').onclick = () => { if (needPro('게시물 CSV 저장')) return; const s = src(); if (!s.posts.length) return toast('저장할 게시물이 없습니다'); download(`게시물_${s.mine ? today() : '예시'}.csv`, postsCSV(s.posts)); };
 $('postTemplate').onclick = () => download('게시물_양식.csv', D.toCSV([D.POSTS_HEAD, ['2026-12-01', 'Instagram', '@계정이름', '', '팬케이크 단면 릴스', '#성수맛집 #성수브런치', '120', '8', '3400', 'https://www.instagram.com/p/…']]));
 
 // ---------- 화면 전체 ----------
@@ -590,12 +610,21 @@ function render() {
   drawChart(s, cur); drawChannels(cur, prev); drawAds(s, cur); drawViral(s); drawSeeding(s); drawReport(s);
 }
 
-// 신청 버튼이 신청 종류를 고르게(기존 기능)
-document.addEventListener('click', e => { const a = e.target.closest('[data-type]'); if (a) $('fType').value = a.dataset.type; });
+// 신청 폼 두 개는 따로 보낸다: 하단 #ask = 네이버 플레이스 대행만, #pro 안 #proAsk = PRO 월 구독만.
+const mail = (subject, body) => { location.href = `mailto:alex@foodtrend.news?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
+const PLACE = '네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)', PRO_PLAN = 'PRO 월 구독 (월 100,000원)';
+function goPro() { $('proAsk').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('pName').focus({ preventScroll: true }), 350); if (location.hash !== '#pro') history.replaceState(null, '', '#pro'); }
+// 상단 구독 신청·잠금 CTA·이용권 창의 신청 버튼은 모두 PRO 신청 폼으로 바로 간다(nav의 PRO 메뉴는 구역 맨 위로).
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#pro"]'); if (!a || a.closest('nav')) return; e.preventDefault(); goPro(); });
 $('ask').addEventListener('submit', e => {
-  e.preventDefault(); const v = id => $(id).value.trim(), t = $('fType').options[$('fType').selectedIndex].text;
-  const body = `신청 종류: ${t}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate') || '아무 때나'} ${v('fTime')}\n\n${v('fMsg')}`;
-  location.href = `mailto:alex@foodtrend.news?subject=${encodeURIComponent('[MKT IN SEOUL] ' + t)}&body=${encodeURIComponent(body)}`;
+  e.preventDefault(); const v = id => $(id).value.trim();
+  mail('[MKT IN SEOUL] ' + PLACE, `신청 종류: ${PLACE}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate') || '아무 때나'} ${v('fTime')}\n개인정보 수집 동의: 예\n\n${v('fMsg')}`);
+  toast('메일 앱에서 보내기를 눌러 주세요');
+});
+$('proAsk').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $(id).value.trim();
+  mail('[MKT IN SEOUL] ' + PRO_PLAN, `신청 종류: ${PRO_PLAN}\n가게 이름: ${v('pName')}\n동네·업종: ${v('pArea') || '-'}\n연락처: ${v('pTel')}\n개인정보 수집 동의: 예\n\n${v('pMsg')}`);
+  toast('메일 앱에서 보내기를 눌러 주세요');
 });
 
 // 기본기 체크리스트(기존 저장 키 mkt-basics 유지)
