@@ -1,220 +1,613 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="외식업 마케팅 대시보드. 기본기, 매출·광고, 네이버 플레이스, 메타 광고, 리뷰·검색어, 인플루언서, 재고. FOOREND.">
+<meta name="description" content="외식업 마케팅 대시보드. 주간 매출·주문·객단가·광고비율, 네이버·메타 광고, 인스타그램·유튜브 바이럴, 시딩 후보, 주간·월간 성적표. FOOREND.">
 <title>MKT IN SEOUL · FOOREND</title><link rel="stylesheet" href="styles.css">
 <style>
-.top nav{gap:26px}
-.sec{padding:34px 0 10px;border-top:2px solid var(--ink);margin-top:34px;scroll-margin-top:10px}
-.sec>header h2{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.05em;margin:8px 0 6px}
-.sec>header p{margin:0 0 18px;color:var(--sub);max-width:72ch}
-h3{font-size:1.02rem;margin:22px 0 8px;letter-spacing:-.02em}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{border:1px solid var(--line);padding:16px 18px;background:#fff}
-.card h4{font-size:1rem;margin:4px 0 6px;letter-spacing:-.02em}.card p{margin:0;font-size:.92rem;color:#333}
-.card label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.card input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:#111;flex:none}.card.done{background:var(--soft)}
-.score{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-weight:750}.score .meter{flex:1;height:6px;background:#e7e7e7}.score .meter span{display:block;height:100%;background:#111;transition:width .2s}
-.guide{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 0 6px}.guide div{padding:12px 14px;font-size:.88rem}.guide div+div{border-left:1px solid var(--line)}.guide b{display:block;font-size:.8rem;font-family:ui-monospace,monospace;letter-spacing:.1em}
-.store{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);padding:10px 14px;font-size:.88rem;margin:0 0 12px}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}
-.kpi div{padding:14px 16px;border-bottom:1px solid var(--line)}.kpi div:not(:nth-child(4n)){border-right:1px solid var(--line)}.kpi div:nth-last-child(-n+4){border-bottom:0}
-.kpi small{display:block;font-size:.8rem;color:var(--sub)}.kpi strong{display:block;font-size:clamp(1.15rem,2.4vw,1.7rem);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:3px 0}
-.up{color:#111;font-weight:750;font-size:.82rem}.down{color:#c2410c;font-weight:750;font-size:.82rem}
-.fig{border:1px solid var(--line);background:#fff;padding:12px}.fig svg{width:100%;height:auto;display:block}
-.key{display:flex;gap:16px;justify-content:flex-end;font-size:.82rem;color:var(--sub);margin-top:6px;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
-.calc{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:12px}
-.calc .panel label{display:grid;gap:4px;margin:0 0 9px;font-size:.88rem;font-weight:650}
-.flags{padding-left:18px}.flags li{margin:0 0 7px}
-.blur{filter:blur(4px);user-select:none;pointer-events:none}
-.lockbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed #888;padding:12px 16px;margin-top:10px;background:repeating-linear-gradient(135deg,#fafafa 0 1px,#fff 1px 8px)}
-.lockbar b::before{content:"🔒 "}
-.ex{font:700 .72rem/1 ui-monospace,monospace;letter-spacing:.1em;background:#111;color:#fff;padding:3px 7px;margin-left:8px;vertical-align:3px}
-td:first-child{text-align:left}td.l{text-align:left;white-space:normal}
-.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border:1px solid var(--line);background:#fff;margin:0}
-.terms div{padding:14px 16px;border-bottom:1px solid var(--line)}.terms dt{font-weight:800}.terms dd{margin:4px 0 0;font-size:.9rem;color:#333}.terms code{font:700 .85rem ui-monospace,monospace;background:var(--soft);padding:1px 5px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 0 16px}
-.steps div{padding:14px 16px}.steps div+div{border-left:1px solid var(--line)}.steps b{display:block;font-size:.98rem;margin:4px 0}
-.agency{background:#101010;color:#fff;padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.agency .eyebrow,.agency .muted{color:#bbb}.agency .plan{border-top:1px solid #444;padding:12px 0}.agency .plan b{font-size:1.6rem;letter-spacing:-.05em;display:block}
-.agency form{display:grid;gap:9px}.agency label{display:grid;gap:4px;font-size:.88rem;font-weight:650}
-.agency input,.agency select,.agency textarea{background:#fff;color:#111;border:0;border-radius:0;padding:9px 10px;font:inherit;font-size:16px}
-.agency .consent{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.82rem;color:#ccc}
-.agency .button{background:#fff;color:#111}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.prolist{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:860px){.frame{width:calc(100% - 32px)}.calc,.agency{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.kpi div{border-right:0!important;border-bottom:1px solid var(--line)!important}.kpi div:nth-child(odd){border-right:1px solid var(--line)!important}
-.guide,.steps,.prolist{grid-template-columns:1fr 1fr}.guide div:nth-child(3),.steps div:nth-child(3){border-left:0}.guide div:nth-child(n+3),.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
+:root{--bg:#f5f6fa;--card:#fff;--ink:#181e32;--sub:#67718a;--ln:#e5e7ef;--sales:#2f3d6b;--spend:#e07a1f;--naver:#03a659;--meta:#0866ff;--nat:#1f9e89;--spo:#8063eb;--unk:#b4bac8;--good:#00856b;--bad:#c2410c}
+body{background:var(--bg);color:var(--ink);letter-spacing:-.2px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.hd{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.hd .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.hd .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.05em;font-size:1.15rem}
+.hd nav{flex:1;gap:20px;min-width:0}.hd nav a{padding:18px 0 15px;font-size:.88rem}
+.acct{display:flex;gap:8px;align-items:center;margin-left:auto}
+.pill{font-size:.78rem;font-weight:750;border-radius:99px;padding:4px 10px;background:#eef0f6;color:var(--sub);white-space:nowrap}
+.pill.on{background:#e3f6ef;color:var(--good)}.pill.warn{background:#fff3e0;color:#a55a00}.pill.bad{background:#fde8e1;color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d9dce6;background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:.9rem;text-decoration:none;min-height:40px;cursor:pointer}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.sm{min-height:32px;padding:4px 10px;font-size:.82rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{background:#172345;color:#fff;border-radius:16px;padding:20px 24px;margin:20px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 4px;letter-spacing:-.04em}.hero p{margin:0;color:#cbd4f2;font-size:.92rem}
+.seg{display:inline-flex;background:#eef0f6;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 13px;font-weight:700;font-size:.88rem;color:var(--sub);min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.hero .seg{background:#ffffff1f}.hero .seg button{color:#dfe5fb}.hero .seg button[aria-pressed=true]{background:#fff;color:#172345}
+.sec{padding-top:26px;scroll-margin-top:70px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.shead h2{font-size:clamp(1.25rem,2.6vw,1.6rem);margin:0;letter-spacing:-.04em}.shead p{margin:2px 0 0;color:var(--sub);font-size:.88rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:6px;background:#eef0f6;color:var(--sub);vertical-align:3px;margin-left:6px;letter-spacing:0}
+.tag.ex{background:#172345;color:#fff}.tag.mine{background:#e3f6ef;color:var(--good)}.tag.lock{background:#fff3e0;color:#a55a00}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px;min-width:0}
+.card h3{font-size:1rem;margin:0 0 4px;letter-spacing:-.02em}.card>small,.note{color:var(--sub);font-size:.8rem}
+.kpi small{display:block;color:var(--sub);font-size:.82rem;font-weight:650}.kpi b{display:block;font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.04em;margin:4px 0;font-variant-numeric:tabular-nums}
+.good{color:var(--good)!important;font-weight:700}.bad{color:var(--bad)!important;font-weight:700}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--sub)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hint{background:#f2f5ff;color:#344788;border-radius:9px;padding:10px 12px;font-size:.86rem;margin:10px 0 0}
+.warnbox{background:#fff6ec;color:#8a4b00;border-radius:9px;padding:10px 12px;font-size:.86rem;margin:10px 0 0}
+svg{display:block;width:100%;height:auto}
+.donut{display:flex;align-items:center;gap:18px;margin:14px 0}
+.donut .ring{width:130px;flex:none;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.donut .ring span{width:72%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;text-align:center}
+.donut ul{list-style:none;padding:0;margin:0;flex:1;display:grid;gap:8px;font-size:.9rem}.donut li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ln);padding-bottom:6px}
+table.t{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:10px}
+.t th,.t td{padding:9px 6px;border-top:0;border-bottom:1px solid #edf0f6;text-align:right;white-space:nowrap}.t th{color:var(--sub);font-weight:600;background:#fafbfd}
+.t th:first-child,.t td:first-child,.t td.l{text-align:left}.t td.wrap{white-space:normal;min-width:180px}
+tr.blur td{filter:blur(4px);user-select:none}
+.lockline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f2f5ff;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:.86rem;color:#344788}
+.naver{color:var(--naver)}.meta{color:var(--meta)}.card.metacard{border-top:4px solid var(--meta)}.card.navercard{border-top:4px solid var(--naver)}
+.conn{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.conn span{font-size:.75rem;border:1px dashed #c4c9d6;border-radius:6px;padding:2px 7px;color:var(--sub)}
+.form label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--sub)}
+.form input,.form select,.form textarea,.card select,.card textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid #d9dce6;border-radius:8px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.feed{max-height:430px;overflow:auto}.feed thead th{position:sticky;top:0;z-index:1}
+.bars{display:grid;gap:8px;margin-top:10px}.bars div{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 44px;align-items:center;gap:8px;font-size:.85rem}
+.bars i{display:block;height:8px;border-radius:6px;background:var(--sales)}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cands{display:grid;gap:8px;margin:10px 0}.cand{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:#fff;text-align:left;cursor:pointer}
+.cand[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.cand small{color:var(--sub)}.cand select{width:auto;font-size:.85rem;padding:4px 6px}
+textarea.dm{min-height:170px;margin-top:6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.88rem}
+.checks label.done{background:#eef7f3}.checks input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}.checks b{display:block;font-size:.95rem}
+.meter{height:6px;background:#e7e9f0;border-radius:6px;flex:1}.meter span{display:block;height:100%;background:var(--ink);border-radius:6px;transition:width .2s}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0}
+.terms div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.terms dt{font-weight:800}.terms dd{margin:4px 0 0;font-size:.86rem;color:#3c4357}.terms code{font-size:.8rem;background:#f2f4f8;padding:1px 5px;border-radius:4px}
+.price b{font-size:2rem;letter-spacing:-.05em}.price ul{padding-left:18px;margin:8px 0;font-size:.9rem}.price li{margin:3px 0}
+.agency{background:#101626;color:#fff;border-radius:16px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.agency .note,.agency p{color:#b9c1d9}.agency b.big{font-size:1.8rem;display:block;letter-spacing:-.04em}
+.agency form{display:grid;gap:9px}.agency label{display:grid;gap:4px;font-size:.85rem;font-weight:650}
+.agency input,.agency select,.agency textarea{font:inherit;font-size:16px;border:0;border-radius:8px;padding:9px 10px;color:#111;background:#fff}
+.agency .consent{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.82rem;color:#ccd}.agency .btn{background:#fff;color:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(480px,94vw)}dialog::backdrop{background:#10183266}
+dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;border:1px solid #d9dce6;border-radius:8px;padding:8px;word-break:break-all}
+.ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:.82rem;padding:26px 0 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:9px;font-weight:700;font-size:.9rem;z-index:20}
+#report{display:none}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g2,.agency{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .btn{grid-column:1/-1}.hd nav{order:3;flex-basis:100%}.hd nav a{padding:8px 0 10px}}
+@media (max-width:480px){.wrap{width:calc(100% - 20px)}.card{padding:14px;border-radius:12px}.hero{padding:16px}.kpi b{font-size:1.25rem}.donut .ring{width:104px}.acct .pill,.hd .logo img{display:none}.two{grid-template-columns:1fr}.agency{padding:16px}.shead .seg{width:100%}.shead .seg button{flex:1}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff}body>*:not(#report){display:none!important}#report{display:block!important;color:#111}
+ #report .card{break-inside:avoid;border:1px solid #ccc}#report .g4{grid-template-columns:repeat(4,1fr)}#report .g2{grid-template-columns:1fr 1fr}
+ #report header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+ #report img{max-height:56px;max-width:180px}
+}
+@media(max-width:700px){.agency{grid-template-columns:minmax(0,1fr);max-width:100%}.agency>* ,#ask,#ask label,#ask select,#ask input,#ask textarea{min-width:0;max-width:100%;box-sizing:border-box}.hd nav{max-width:100%;overflow-x:auto}}
 </style></head><body>
-<header class="top"><div class="frame brand"><a href="#top" aria-label="FOOREND · MKT IN SEOUL"><img src="art/foorend-original.png" alt="FOOREND" width="88" height="44"></a><small>F&amp;B MARKETING / SEOUL</small></div>
-<nav class="frame" aria-label="주 메뉴"><a href="#basics">기본기</a><a href="#summary">요약</a><a href="#trend">매출·광고</a><a href="#place">네이버 플레이스</a><a href="#meta">메타 광고</a><a href="#review">리뷰·검색어</a><a href="#buzz">인플루언서</a><a href="#stock">재고</a><a href="#terms">용어</a><a href="#pro">PRO</a><a href="#agency">맡기기</a></nav></header>
-<main class="frame" id="top">
-<div class="intro"><div class="eyebrow">F&amp;B MARKETING DASHBOARD</div><h1>MKT IN SEOUL<span class="dot">.</span></h1><p>광고비를 쓰기 전에, 손님이 우리 가게를 찾는 길부터 막힌 곳이 없는지 봅니다.</p></div>
-<div class="guide"><div><b>01</b>맨 위 기본기 여덟 가지부터 체크</div><div><b>02</b>예시 매장 숫자로 대시보드 읽는 법 익히기</div><div><b>03</b>🔒 표시는 PRO 100,000원 · 내 가게 숫자로</div><div><b>04</b>광고를 맡기면 매주 이 대시보드로 보고</div></div>
+<header class="hd"><div class="wrap">
+<a class="logo" href="#top"><img src="art/foorend-original.png" alt="FOOREND" width="64" height="32">MKT IN SEOUL</a>
+<nav aria-label="주 메뉴"><a href="#summary">주간 요약</a><a href="#ads">광고</a><a href="#viral">바이럴</a><a href="#seeding">시딩</a><a href="#report-card">성적표</a><a href="#basics">기본기</a><a href="#pro">PRO</a><a href="#agency">대행</a></nav>
+<div class="acct"><span class="pill" id="subPill">확인 중</span><button class="btn sm" id="openCode" type="button">PRO 코드 열기</button><a class="btn sm pri" href="#pro">구독 신청</a></div>
+</div></header>
 
-<section class="sec" id="basics"><header><span class="eyebrow">01 / BASICS FIRST</span><h2>광고 전에 끝내야 할 여덟 가지</h2><p>업종·동네와 상관없이 해두면 손해 볼 일이 없는 것들입니다. 체크하면 이 브라우저에 저장됩니다. ★는 PRO 도구가 대신해 줍니다.</p></header>
-<div class="score"><span id="scoreText">0 / 8</span><div class="meter"><span id="scoreBar" style="width:0"></span></div></div>
-<div class="cards" id="basicCards"></div></section>
+<main class="wrap" id="top">
+<div class="hero"><div><h1>내 가게 매출과 광고, 바이럴을 한 화면에서</h1><p>무료로 예시 매장을 둘러보고, PRO 월 100,000원 구독으로 내 가게 숫자를 넣어 씁니다. 네이버 플레이스 광고 대행은 별도입니다.</p></div>
+<div class="seg" id="mode" role="group" aria-label="데이터 선택"><button type="button" data-m="example" aria-pressed="true">예시 매장</button><button type="button" data-m="mine" aria-pressed="false">내 가게 · PRO</button></div></div>
+<p class="warnbox" id="modeNote" hidden></p>
 
-<section class="sec" id="summary"><header><span class="eyebrow">02 / OVERVIEW</span><h2>이번 주 우리 가게<span class="ex">예시</span></h2><p>매출, 광고, 플레이스를 한 화면에. 기간을 바꾸면 직전 같은 기간과 비교합니다.</p></header>
-<div class="store"><span><b>예시 매장</b> · 성수동 브런치 카페 · 2026.9.17~12.15 · 가상 데이터</span><div class="switch" id="period"><button data-d="7" aria-pressed="true">최근 7일</button><button data-d="14" aria-pressed="false">14일</button><button data-d="30" aria-pressed="false">30일</button></div></div>
-<div class="kpi" id="kpi"></div>
-<div class="lockbar"><span><b>내 가게 숫자로 보기</b> 매일 매출, 매주 재고만 입력하면 내 가게 숫자로 정리됩니다.</span><a class="button" href="tool/record.html">PRO 코드로 열기</a></div></section>
+<!-- 주간 요약 -->
+<section class="sec" id="summary">
+<div class="shead"><div><h2>이번 주 우리 가게<span class="tag ex" id="srcTag">예시</span></h2><p id="rangeText"></p></div>
+<div class="seg" id="period" role="group" aria-label="비교 기간"><button type="button" data-n="7" aria-pressed="true">최근 7일</button><button type="button" data-n="14" aria-pressed="false">14일</button><button type="button" data-n="30" aria-pressed="false">30일</button></div></div>
+<div class="grid g4" id="kpi"></div>
 
-<section class="sec" id="trend"><header><span class="eyebrow">03 / SALES · ADS</span><h2>매출과 광고, 같이 보기<span class="ex">예시</span></h2><p>막대는 하루 매출, 검은 막대는 광고를 켠 날입니다. 점선은 그날 쓴 광고비입니다.</p></header>
-<div class="fig" id="trendFig"></div><div class="key"><span><i style="background:#c9c9c9"></i>광고 안 한 날 매출</span><span><i style="background:#111"></i>광고 켠 날 매출</span><span><i style="border-top:2px dashed #c2410c;height:0"></i>광고비</span></div>
-<p class="muted" id="trendNote"></p></section>
+<div class="card" style="margin-top:14px">
+<h3>일 매출 입력 <span class="tag" id="entryTag">체험 · 저장 안 됨</span></h3>
+<form class="form fields" id="entry">
+<label>날짜<input id="eDate" type="date" required></label>
+<label>매출(원)<input id="eAmt" type="number" inputmode="numeric" min="0" step="1" required></label>
+<label>주문 수(건)<input id="eOrd" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>네이버 광고비(원)<input id="eNav" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>메타 광고비(원)<input id="eMeta" type="number" inputmode="numeric" min="0" step="1"></label>
+<button class="btn pri" type="submit">저장</button></form>
+<p class="note" id="entryNote">같은 날짜를 다시 저장하면 새 값으로 바뀝니다. 광고비는 광고 관리자에 나온 그날 금액을 적습니다.</p>
+<div class="row-actions" id="csvRow">
+<span class="btn sm filebtn">매출 CSV 불러오기<input type="file" id="salesFile" accept=".csv,text/csv"></span>
+<button class="btn sm" type="button" id="salesExport">매출 CSV 저장</button>
+<button class="btn sm" type="button" id="salesTemplate">CSV 양식 받기</button>
+<span class="note" id="csvMsg" role="status"></span></div></div>
 
-<section class="sec" id="place"><header><span class="eyebrow">04 / NAVER PLACE ADS</span><h2>네이버 플레이스 광고 성과<span class="ex">예시</span></h2><p>'동네 + 업종'을 검색한 사람에게 지도·플레이스 영역에서 먼저 보이는 광고입니다. 클릭이 일어날 때 비용이 나갑니다. 아래는 대행 고객이 매주 받는 검색어별 성과표입니다.</p></header>
-<div class="scroll"><table id="placeTable"></table></div>
-<div class="lockbar"><span><b>검색어별 성과표 전체</b> 광고 계정을 받아 저희가 운영하고 매주 보내 드립니다.</span><a class="button" href="#agency" data-type="place">월 200,000원 대행 신청</a></div>
-<h3>직접 해 보신다면</h3>
-<div class="cards">
-<div class="card"><span class="eyebrow">BEFORE</span><h4>플레이스부터 채우기</h4><p>사진·메뉴·가격·영업시간이 비어 있으면 클릭해 들어온 손님이 그냥 나갑니다.</p></div>
-<div class="card"><span class="eyebrow">KEYWORD</span><h4>손님이 치는 말로</h4><p>'역 이름 + 메뉴', '동네 + 상황(데이트·회식)'처럼 실제로 검색하는 말을 고릅니다.</p></div>
-<div class="card"><span class="eyebrow">BUDGET</span><h4>하루 한도를 정하고 시작</h4><p>처음 2주는 작게 걸고, 어떤 검색어에서 전화·길찾기가 나오는지 봅니다.</p></div>
-<div class="card"><span class="eyebrow">CHECK</span><h4>클릭 말고 행동을 보기</h4><p>전화·길찾기·예약·저장이 늘었는지 매주 같은 요일에 적어야 광고가 일했는지 압니다.</p></div></div></section>
+<div class="grid g21" style="margin-top:14px">
+<div class="card"><div class="row" style="flex-wrap:wrap"><h3>매출과 광고비 <small class="note">같은 축 · 만원</small></h3>
+<div class="legend"><span><i style="background:var(--sales)"></i>매출</span><span><i style="background:var(--spend)"></i>광고비</span><span><i style="background:#fff;border:1px dashed #b4bac8"></i>기록 없는 날</span></div></div>
+<div id="chart"></div><p class="hint" id="insight"></p></div>
+<div class="card"><h3>광고비를 어디에 썼나요?</h3><small>채널별 집행액 · 직접 입력한 광고비 기준</small>
+<div class="donut"><div class="ring" id="ring"><span id="ringTotal"></span></div><ul id="chList"></ul></div>
+<p class="hint" id="ratioNote"></p></div></div>
+</section>
 
-<section class="sec" id="meta"><header><span class="eyebrow">05 / META ADS</span><h2>인스타그램·페이스북 광고 성과<span class="ex">예시</span></h2><p>가게 주변 사람에게 보여 줄 수 있어서 동네 가게에 맞습니다. 같은 예산으로 소재만 바꿔 비교한 결과입니다.</p></header>
-<div class="scroll"><table id="metaTable"></table></div>
-<div class="lockbar"><span><b>소재별 성과표 전체</b> 캠페인 세팅부터 운영·보고까지 맡기실 수 있습니다.</span><a class="button" href="#agency" data-type="meta">메타 광고 대행 상담</a></div>
-<h3>예산으로 노출 가늠하기</h3>
-<div class="calc"><div class="panel">
-<label>하루 예산(원)<input id="mB" type="number" min="0" step="1000" value="10000"></label>
-<label>기간(일)<input id="mD" type="number" min="1" value="14"></label>
-<label>1,000회 노출당 비용(CPM, 원)<input id="mC" type="number" min="1" value="5000"></label>
-<p class="muted">CPM은 예시값입니다. 광고 관리자에 나온 내 값으로 바꾸세요.</p></div>
-<div class="report"><div class="metrics" id="mOut" aria-live="polite"></div>
-<div class="panel"><h2>처음 캠페인 순서</h2><ol class="flags">
-<li><b>목표 하나</b> — 프로필 방문·메시지·길찾기 중 하나만.</li>
-<li><b>위치는 가게 반경</b> — 실제로 걸어오거나 차로 올 수 있는 거리까지만.</li>
-<li><b>세로 영상 2~3개 비교</b> — 같은 예산으로 며칠 돌리고 반응 좋은 하나에 예산을 옮깁니다.</li>
-<li><b>첫 3초에 메뉴</b> — 외관보다 먹고 싶은 장면을 먼저.</li></ol></div></div></div></section>
+<!-- 광고 성과 -->
+<section class="sec" id="ads">
+<div class="shead"><div><h2>광고 성과</h2><p>네이버 캠페인과 메타 소재별로 비용과 클릭을 비교하세요.</p></div></div>
+<div class="grid g2">
+<div class="card navercard"><h3><span class="naver">네이버</span> 플레이스 광고 <span class="tag lock">대행 전용</span></h3><small id="naverSub"></small>
+<div class="scroll" id="naverTable"></div><div id="naverFoot"></div></div>
+<div class="card metacard"><h3><span class="meta">메타</span> (인스타그램, 페이스북) 광고</h3><small id="metaSub"></small>
+<div class="scroll" id="metaTable"></div><div id="metaFoot"></div></div>
+</div></section>
 
-<section class="sec" id="review"><header><span class="eyebrow">06 / REVIEWS · SEARCH</span><h2>리뷰와 검색어<span class="ex">예시</span></h2><p>손님은 가게 이름이 아니라 "성수 브런치"처럼 찾고, 들어와서는 리뷰와 답글을 읽습니다.</p></header>
-<div class="kpi" id="reviewKpi"></div>
-<h3>손님이 검색할 말 <small class="muted">· PRO 검색어 만들기</small></h3>
-<div id="kwList"></div>
-<div class="lockbar"><span><b>우리 가게 검색어 전부</b> 가게 이름·동네·업종·메뉴를 넣으면 다섯 묶음과 플레이스 소개글 초안이 나옵니다.</span><a class="button" href="tool/keyword.html">PRO 코드로 열기</a></div>
-<h3>리뷰 답글 <small class="muted">· PRO 리뷰 답글</small></h3>
-<div class="scroll"><table><tr><th>리뷰</th><th>유형</th><th>답글 초안</th></tr>
-<tr><td class="l">"팬케이크 진짜 폭신해요. 또 올게요!"</td><td>칭찬</td><td class="l">폭신함 알아봐 주셔서 감사해요. 다음엔 시즌 과일 올린 것도 드셔 보세요.</td></tr>
-<tr><td class="l">"주말에 40분 기다렸는데 안내가 없었어요."</td><td>불만</td><td class="l">오래 기다리시게 해 죄송합니다. 이번 주부터 주말엔 입구에 대기 순서와 예상 시간을 적어 두겠습니다.</td></tr>
-<tr class="blur"><td class="l">"창가 자리 햇살 최고"</td><td>사진</td><td class="l">창가 자리는 오전이 가장 밝아요...</td></tr></table></div>
-<p class="muted">예시 리뷰는 설명을 위해 지어낸 글입니다. 불만 리뷰 답글은 사장님이 확인한 뒤에 올리게 둡니다.</p></section>
+<!-- 바이럴 -->
+<section class="sec" id="viral">
+<div class="shead"><div><h2>바이럴 대시보드<span class="tag ex" data-src>예시</span></h2><p>Instagram · YouTube 게시물을 자연·협찬·미확인으로 나눠 봅니다. 공개 반응 = 좋아요 + 댓글.</p></div></div>
+<div class="conn" id="viralConn"></div>
+<div class="grid g4" id="viralKpi" style="margin-top:10px"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><div class="row" style="flex-wrap:wrap"><h3>주별 언급 수 <small class="note">최근 8주</small></h3>
+<div class="legend"><span><i style="background:var(--nat)"></i>자연</span><span><i style="background:var(--spo)"></i>협찬</span><span><i style="background:var(--unk)"></i>미확인</span></div></div><div id="mentionChart"></div></div>
+<div class="card"><h3>많이 쓰인 해시태그 <small class="note">최근 8주</small></h3><div class="bars" id="tagBars"></div>
+<h3 style="margin-top:16px">많이 언급한 계정</h3><div class="scroll" id="accTable"></div></div></div>
 
-<section class="sec" id="buzz"><header><span class="eyebrow">07 / MENTIONS · INFLUENCERS</span><h2>언급과 인플루언서<span class="ex">예시</span></h2><p>우리 가게를 태그한 글과, 협찬을 맡길 후보 계정을 같은 기준으로 봅니다.</p></header>
-<div class="kpi"><div><small>최근 30일 언급</small><strong>23</strong><span class="muted">인스타 19 · 유튜브 2 · 틱톡 2</span></div><div><small>언급한 계정</small><strong>18</strong><span class="muted">처음 6 · 다시 12</span></div><div><small>조회수 합</small><strong>41,200</strong><span class="muted">릴스·영상</span></div><div><small>협찬 / 자연</small><strong>4 / 19</strong><span class="muted">자연 비중 83%</span></div></div>
-<h3>후보 계정 비교 <small class="muted">· PRO 인플루언서 분석</small></h3>
-<div class="calc"><div class="panel"><div class="switch" id="plat" style="margin-bottom:10px"><button aria-pressed="true" data-p="ig">인스타그램</button><button aria-pressed="false" data-p="tt">틱톡</button><button aria-pressed="false" data-p="yt">유튜브</button></div>
-<label>후보 계정 주소 (한 줄에 하나)<textarea id="urls" rows="3" style="border:1px solid #aaa;padding:8px;font-size:16px;border-radius:0"></textarea></label>
-<button class="ghost" id="analyze" type="button">예시 결과 보기</button></div>
-<div><div class="scroll"><table id="infTable"></table></div><p class="muted" id="infNote"></p>
-<div class="lockbar"><span><b>내 후보 계정 분석</b> 주소를 보내 주시면 같은 기준으로 비교표를 만들어 드립니다.</span><a class="button" href="#agency" data-type="pro">PRO 신청</a></div></div></div>
-<h3>숫자보다 먼저 거를 것</h3>
-<div class="cards">
-<div class="card"><h4>댓글을 읽어 보기</h4><p>이모지·외국어 한 줄 댓글만 반복되면 반응이 사람에게서 온 게 아닐 수 있습니다.</p></div>
-<div class="card"><h4>팔로워 그래프</h4><p>짧은 기간에 계단처럼 늘었다면 이유를 물어보세요.</p></div>
-<div class="card"><h4>우리 동네 손님인지</h4><p>서울 가게라면 서울 맛집·동네 글을 꾸준히 올리는 계정이 낫습니다.</p></div>
-<div class="card"><h4>광고 표기</h4><p>대가를 받은 글은 '광고'·'협찬'을 밝혀야 합니다(공정위 추천·보증 심사지침). 표기를 빼자는 계정은 피하세요.</p></div>
-<div class="card"><h4>비교는 같은 체급끼리</h4><p>비율은 계정 크기마다 다르니 같은 동네, 비슷한 팔로워 계정 3곳과 나란히 보세요.</p></div></div></section>
+<div class="grid g2" style="margin-top:14px" id="rankCards"></div>
+<div class="card" style="margin-top:14px"><h3>협찬 전후 비교</h3><small>협찬 게시일 앞 7일과 그날부터 7일. 같은 기간의 자연 언급과 매출을 나란히 놓은 것이며, 협찬 때문에 바뀌었다는 뜻은 아닙니다.</small>
+<div class="form" style="margin-top:10px;max-width:520px"><label>협찬 게시물<select id="sponsorPick"></select></label></div><div class="scroll" id="sponsorTable"></div></div>
 
-<section class="sec" id="stock"><header><span class="eyebrow">08 / INVENTORY</span><h2>재고 현황<span class="ex">예시</span></h2><p>매주 남은 양과 들어온 양만 적으면 주 사용량과 떨어질 날이 계산됩니다. 광고로 손님이 늘면 재료가 먼저 떨어집니다.</p></header>
-<div class="scroll"><table><tr><th>품목</th><th>남은 양</th><th>지난주 대비</th><th>주 사용량</th><th>소진 예상</th></tr>
-<tr><td>리코타 치즈</td><td>3 kg</td><td>−2 kg</td><td>4.5 kg</td><td class="down">4일</td></tr>
-<tr><td>원두</td><td>6 kg</td><td>−1 kg</td><td>5 kg</td><td>8일</td></tr>
-<tr><td>우유</td><td>24 L</td><td>+4 L</td><td>30 L</td><td class="down">5일</td></tr>
-<tr><td>달걀</td><td>180 개</td><td>+30 개</td><td>150 개</td><td>8일</td></tr></table></div>
-<div class="lockbar"><span><b>내 가게 재고로 보기</b> 휴대폰으로 현장에서 입력, 기록은 그 기기에만 저장됩니다.</span><a class="button" href="tool/record.html">PRO 코드로 열기</a></div></section>
+<div class="card" style="margin-top:14px"><div class="row" style="flex-wrap:wrap"><h3>콘텐츠 목록 <small class="note">최신순</small></h3>
+<div class="row-actions" style="margin:0"><select id="fChannel" aria-label="채널"><option value="">전체 채널</option><option>Instagram</option><option>YouTube</option></select>
+<select id="fKind" aria-label="유형"><option value="">전체 유형</option><option>자연</option><option>협찬</option><option>미확인</option></select></div></div>
+<div class="feed" id="feed"></div><div id="feedFoot"></div>
+<div class="row-actions" id="postCsvRow"><span class="btn sm filebtn">게시물 CSV 불러오기<input type="file" id="postFile" accept=".csv,text/csv"></span>
+<button class="btn sm" type="button" id="postExport">게시물 CSV 저장</button><button class="btn sm" type="button" id="postTemplate">CSV 양식 받기</button><span class="note" id="postMsg" role="status"></span></div>
+<p class="note">유형 칸이 비어 있으면 본문의 #광고·#협찬 같은 표기만 보고 협찬으로 잡습니다. 표기가 없다고 자연으로 단정하지 않고 '미확인'으로 둡니다.</p></div>
+</section>
 
-<section class="sec" id="terms"><header><span class="eyebrow">09 / TERMS</span><h2>용어와 계산 기준</h2><p>광고 관리자와 보고서에서 매번 나오는 말입니다. 위 숫자도 모두 이 기준으로 계산했습니다.</p></header>
+<!-- 시딩 -->
+<section class="sec" id="seeding">
+<div class="shead"><div><h2>시딩 후보 찾기<span class="tag ex" data-src>예시</span></h2><p>반응 좋았던 자연 게시물에서 출발해, 그 작성자와 같은 해시태그로 우리 가게를 쓴 다른 계정을 봅니다. 가진 게시물 밖의 계정은 추천하지 않습니다.</p></div></div>
+<div class="grid g2">
+<div class="card"><h3>01 반응 좋았던 자연 게시물</h3><div class="form"><select id="seedSource" aria-label="자연 게시물"></select></div><p class="hint" id="seedReason"></p>
+<h3 style="margin-top:14px">02 기존 작성자와 비슷한 후보</h3><div class="cands" id="cands"></div><p class="note" id="seedSaveNote"></p></div>
+<div class="card form"><h3>03 협찬 제안 메시지</h3>
+<div class="two"><label>가게 이름<input id="dmStore" placeholder="예: 성수식탁"></label><label>제공 조건<input id="dmOffer" value="2인 식사 제공"></label></div>
+<label style="margin-top:8px">메시지 (고쳐 쓸 수 있음)<textarea class="dm" id="dm"></textarea></label>
+<div class="row-actions"><button class="btn pri" type="button" id="copyDm">메시지 복사</button><span class="note" id="dmNote">자동으로 보내지 않습니다. 복사해서 직접 보내세요.</span></div>
+<h3 style="margin-top:16px">협찬 진행 상태</h3><div class="scroll" id="seedTable"></div></div>
+</div></section>
+
+<!-- 성적표 -->
+<section class="sec" id="report-card">
+<div class="shead"><div><h2>마케팅 성적표<span class="tag ex" data-src>예시</span></h2><p>기간 숫자를 직전 같은 기간과 나란히 놓습니다. PDF로 저장해 사장님·직원과 나눠 보세요.</p></div>
+<div class="seg" id="repSpan" role="group" aria-label="성적표 기간"><button type="button" data-n="7" aria-pressed="true">주간</button><button type="button" data-n="30" aria-pressed="false">월간</button></div></div>
+<div class="grid g21">
+<div class="card"><h3 id="repTitle"></h3><div class="scroll" id="repTable"></div><div id="repNotes"></div>
+<div class="form two" style="margin-top:12px"><label>보고서 매장명<input id="repStore" placeholder="예: 성수식탁"></label><label>로고(PNG·JPG)<input id="repLogo" type="file" accept="image/png,image/jpeg"></label></div>
+<div class="row-actions"><button class="btn pri" type="button" id="printBtn">PDF로 저장 · 인쇄</button><span class="note">인쇄 창에서 'PDF로 저장'을 고르세요.</span></div></div>
+<div class="card form"><h3>광고비 손익분기</h3><small>광고비를 메우려면 주문이 몇 건 더 필요한지 계산합니다.</small>
+<label style="margin-top:10px">광고비(원)<input id="beSpend" type="number" min="0" step="1"></label>
+<label style="margin-top:8px">객단가(원)<input id="beTicket" type="number" min="0" step="1"></label>
+<label style="margin-top:8px">변동비율(%) · 원가·수수료 등<input id="beVar" type="number" min="0" max="99" step="1" value="40"></label>
+<p class="hint" id="beOut" aria-live="polite"></p><p class="note">추가 주문 하나가 객단가만큼 매출을 내고 그중 변동비를 뺀 만큼 남는다고 가정합니다.</p></div>
+</div></section>
+
+<!-- 기본기 (기존 기능 유지) -->
+<section class="sec" id="basics">
+<div class="shead"><div><h2>광고 전에 끝낼 여덟 가지</h2><p>체크하면 이 브라우저에 저장됩니다. ★는 PRO 도구가 도와줍니다.</p></div></div>
+<div class="row" style="margin:0 0 10px"><b id="scoreText">0 / 8</b><div class="meter" style="margin-left:12px"><span id="scoreBar" style="width:0"></span></div></div>
+<div class="checks" id="basicCards"></div></section>
+
+<!-- 용어 -->
+<section class="sec" id="terms">
+<div class="shead"><div><h2>용어와 계산 기준</h2><p>위 숫자는 모두 이 기준으로 계산합니다.</p></div></div>
 <dl class="terms">
-<div><dt>노출</dt><dd>광고가 화면에 보인 횟수. 같은 사람이 세 번 보면 3입니다.</dd></div>
-<div><dt>도달</dt><dd>광고를 한 번이라도 본 사람 수. 노출 ÷ 도달 = 한 사람이 평균 본 횟수(빈도).</dd></div>
-<div><dt>CTR (클릭률)</dt><dd><code>클릭 ÷ 노출 × 100</code> 소재가 먹히는지 봅니다. 노출 10,000에 클릭 150이면 1.5%.</dd></div>
-<div><dt>CPC (클릭당 비용)</dt><dd><code>광고비 ÷ 클릭</code> 네이버 플레이스 광고는 클릭할 때 비용이 나갑니다.</dd></div>
-<div><dt>CPM (1,000회 노출당 비용)</dt><dd><code>광고비 ÷ 노출 × 1,000</code> 메타 광고 예산을 가늠할 때 씁니다.</dd></div>
-<div><dt>전환</dt><dd>광고를 보고 한 행동. 가게라면 전화·길찾기·예약·저장·메시지.</dd></div>
-<div><dt>ROAS (광고비 대비 매출)</dt><dd><code>광고로 생긴 매출 ÷ 광고비 × 100</code> 100%는 쓴 만큼 벌었다는 뜻이지 남았다는 뜻이 아닙니다.</dd></div>
-<div><dt>손익분기 ROAS</dt><dd><code>1 ÷ (1 − 원가율) × 100</code> 원가율 35%면 약 154%를 넘어야 재료비와 광고비가 나옵니다.</dd></div>
-<div><dt>객단가</dt><dd><code>매출 ÷ 주문 수</code> 광고로 손님이 늘었는데 객단가가 떨어지면 할인 손님만 온 것일 수 있습니다.</dd></div>
-<div><dt>비교 기간</dt><dd>최근 N일과 그 직전 N일. 요일 구성이 같아야 공정해서 7일 단위로 봅니다.</dd></div>
-<div><dt>자연 / 협찬</dt><dd>대가 없이 올라온 글과 대가를 주고 받은 글. 협찬 뒤에 자연 언급이 늘었는지가 진짜 효과입니다.</dd></div>
-<div><dt>광고 매출</dt><dd>광고 관리자가 잡은 전환 매출. 실제 주문 매출과 다를 수 있어서 가게 장부와 같이 봅니다.</dd></div></dl></section>
+<div><dt>객단가</dt><dd><code>매출 ÷ 주문 수</code> 주문 수를 적은 날만으로 계산합니다.</dd></div>
+<div><dt>광고비율</dt><dd><code>광고비 ÷ 매출 × 100</code> 전체 매출 기준이라 광고가 만든 매출만 뜻하지는 않습니다. 직전 기간과의 차이는 %p로 표시합니다.</dd></div>
+<div><dt>비교 기간</dt><dd>최근 N일과 바로 앞 N일. 7일, 14일, 30일 중 선택하세요. 기록이 없는 날은 0으로 치지 않고 비워 둡니다.</dd></div>
+<div><dt>클릭률 · 클릭당 비용</dt><dd><code>클릭 ÷ 노출 × 100</code> · <code>광고비 ÷ 클릭</code></dd></div>
+<div><dt>CPM</dt><dd><code>광고비 ÷ 노출 × 1,000</code> 메타 광고 비용을 가늠할 때 씁니다.</dd></div>
+<div><dt>조회·전화·길찾기</dt><dd>네이버 플레이스 통계의 행동 수. 대행 고객 보고서에서만 캠페인별로 나눠 보여 주며, 실제 방문 수와는 다릅니다.</dd></div>
+<div><dt>자연 / 협찬 / 미확인</dt><dd>대가 없이 올라온 글, 대가를 받은 글, 판단할 근거가 없는 글. 협찬 뒤 자연 언급이 늘었는지 함께 봅니다.</dd></div>
+<div><dt>손익분기 주문 수</dt><dd><code>광고비 ÷ (객단가 × (1 − 변동비율))</code> 올림.</dd></div>
+</dl></section>
 
-<section class="sec" id="pro"><header><span class="eyebrow">PRO / ₩100,000</span><h2>내 가게 숫자로 쓰는 마케팅 도구</h2><p>위 🔒 칸을 내 가게 숫자로 바꿔 주는 도구입니다. 신청하시면 코드를 보내 드립니다.</p></header>
-<div class="prolist"><div class="card"><span class="eyebrow">TOOL 1</span><h4>검색어 만들기</h4><p>플레이스 소개글·메뉴 이름·광고 검색어</p><p><a class="link" href="tool/keyword.html">열기</a></p></div>
-<div class="card"><span class="eyebrow">TOOL 2</span><h4>매출·재고 기록</h4><p>매일 매출, 매주 재고 입력 → 한눈에 정리</p><p><a class="link" href="tool/record.html">열기</a></p></div>
-<div class="card"><span class="eyebrow">TOOL 3</span><h4>리뷰 답글</h4><p>유형별 답글 초안, 우리 가게 말투</p></div>
-<div class="card"><span class="eyebrow">TOOL 4</span><h4>인플루언서 분석</h4><p>인스타그램·틱톡·유튜브 후보 비교표</p></div></div>
-<div class="lockbar"><span><b>PRO 신청</b> 결제 연결 전이라 신청을 먼저 받고 연락드립니다.</span><a class="button" href="#agency" data-type="pro">100,000원 PRO 신청</a></div></section>
+<!-- PRO 구독 -->
+<section class="sec" id="pro">
+<div class="shead"><div><h2>PRO 월 구독</h2><p>예시 화면은 무료입니다. 내 가게 숫자를 넣어 쓰려면 PRO가 필요합니다.</p></div></div>
+<div class="grid g21">
+<div class="card price"><span class="tag">PRO</span><div style="margin:8px 0"><b>월 100,000원</b> <span class="note">1개월 이용권</span></div>
+<ul><li>매일 매출·주문·광고비 입력과 기간 비교, 매출 CSV 불러오기·저장</li><li>인스타그램·유튜브 게시물 CSV로 바이럴 대시보드와 협찬 전후 비교</li><li>시딩 후보·제안 메시지·협찬 진행 상태 저장</li><li>주간·월간 성적표 PDF, 메타 광고 예시 표 전체</li>
+<li id="tool-record"><a class="link" href="tool/record.html">매출·재고 기록</a> · <a class="link" href="tool/keyword.html" id="tool-keyword">검색어 만들기</a> 도구</li></ul>
+<p class="note">결제 연결 전이라 신청을 받고 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 이용권은 이 기기 브라우저에 저장되고, 만료 전에 갱신 이용권을 넣으면 남은 기간 뒤로 한 달이 이어집니다. 만료돼도 입력한 기록은 지워지지 않습니다.</p>
+<div class="row-actions"><a class="btn pri" href="#agency" data-type="pro">PRO 월 구독 신청</a><button class="btn" type="button" data-open-code>이용권 넣기</button></div></div>
+<div class="card"><h3>내 구독 상태</h3><p id="subDetail" class="hint"></p>
+<p class="note">입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.</p></div>
+</div></section>
 
-<section class="sec" id="agency"><header><span class="eyebrow">MANAGED ADS</span><h2>광고, 맡겨 주세요</h2><p>광고 계정 권한을 받아 저희가 직접 세팅하고 운영합니다.</p></header>
-<div class="steps"><div><span class="eyebrow">01</span><b>신청 남기기</b><span class="muted">아래 폼 작성</span></div><div><span class="eyebrow">02</span><b>2~3일 안에 연락</b><span class="muted">가게 상황 확인</span></div><div><span class="eyebrow">03</span><b>계정 받아 운영</b><span class="muted">검색어·예산 세팅</span></div><div><span class="eyebrow">04</span><b>결과보고서 전달</b><span class="muted">매주 이 대시보드로</span></div></div>
-<div class="agency"><div><span class="eyebrow">PLANS</span>
-<div class="plan"><span class="muted">네이버 플레이스 광고 대행</span><b>월 200,000원</b><span class="muted">광고비는 가게 계정에서 직접 결제</span></div>
-<div class="plan"><span class="muted">메타 광고 대행</span><b>상담 후 안내</b></div>
-<div class="plan"><span class="muted">PRO 마케팅 도구</span><b>100,000원</b></div></div>
-<form id="ask"><label>신청 종류<select id="fType"><option value="place">네이버 플레이스 광고 대행 (월 200,000원)</option><option value="meta">메타 광고 대행 상담</option><option value="pro">PRO 마케팅 도구 (100,000원)</option></select></label>
+<!-- 대행 문의 (기존 폼 유지) -->
+<section class="sec" id="agency">
+<div class="shead"><div><h2>네이버 플레이스 광고, 맡겨 주세요</h2><p>광고 계정 권한을 받아 직접 세팅·운영하고 매주 결과를 보내 드립니다.</p></div></div>
+<div class="agency"><div><span class="note">네이버 플레이스 광고 대행</span><b class="big">월 200,000원</b><p>광고비 별도 · 가게 광고 계정에서 직접 결제</p>
+<p>신청을 남기시면 2~3일 안에 연락드립니다. 계정 권한을 확인한 뒤 검색어·예산을 세팅하고, 매주 조회·전화·길찾기를 포함한 결과 보고서를 드립니다.</p>
+<p class="note">PRO 월 구독(100,000원)도 이 폼으로 신청합니다.</p></div>
+<form id="ask"><label>신청 종류<select id="fType"><option value="place">네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)</option><option value="pro">PRO 월 구독 (월 100,000원)</option></select></label>
 <label>가게 이름<input id="fName" required></label><label>동네·업종<input id="fArea" placeholder="예: 성수동 브런치 카페" required></label>
 <label>연락처(전화 또는 이메일)<input id="fTel" required></label>
-<div class="row2"><label>상담 희망일<input id="fDate" type="date"></label><label>시간대<select id="fTime"><option>오전</option><option>오후</option><option>영업 끝난 뒤</option></select></label></div>
+<div class="two"><label>상담 희망일<input id="fDate" type="date"></label><label>시간대<select id="fTime"><option>오전</option><option>오후</option><option>영업 끝난 뒤</option></select></label></div>
 <label>하고 싶은 것<textarea id="fMsg" rows="2"></textarea></label>
 <label class="consent"><input type="checkbox" required> 연락을 위해 가게 이름·연락처를 받고, 상담이 끝나면 지웁니다. 동의합니다.</label>
-<button class="button" type="submit">신청 보내기</button><p class="muted">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div></section>
+<button class="btn" type="submit">신청 보내기</button><p class="note">메일 앱이 열리면 보내기를 눌러 주세요 · alex@foodtrend.news</p></form></div></section>
 </main>
-<footer class="frame methods"><span>FOOREND<span class="dot">.</span> MKT IN SEOUL</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
-<script>
-const $=id=>document.getElementById(id),won=n=>Math.round(n).toLocaleString('ko-KR');
-const BASICS=[['PLACE','플레이스 기본 정보 빈칸 0개','영업시간·휴무일·메뉴와 가격·주차·예약 여부. 손님이 전화로 물어볼 것을 미리 적어 둡니다.'],['PHOTO','대표 사진 다섯 장','대표 메뉴, 외관(찾아오는 길), 내부 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'],['SEARCH ★','손님이 검색하는 말 알기','가게 이름이 아니라 "성수 브런치"처럼 찾습니다. 소개글과 메뉴 이름에 그 말을 넣습니다.'],['REVIEW ★','리뷰에 모두 답하기','칭찬엔 짧게, 불만엔 사과와 바꾼 점을. 다음 손님이 답글을 같이 읽습니다.'],['MENU','대표 메뉴 하나로 기억되기','"거기 ○○ 맛있는 집" 한마디가 되도록 사진·소개·메뉴판 맨 위를 같은 메뉴로.'],['RETURN','다시 오게 하는 장치','알림받기·쿠폰·스탬프 중 하나를 계산대에서 말로 권합니다.'],['SNS','인스타그램 프로필 정리','동네·대표 메뉴·영업시간·예약 링크. 마지막 게시물이 너무 오래되지 않게.'],['RECORD ★','매주 같은 날 숫자 적기','매출·재고·플레이스 조회수를 매주 같은 요일에. 무엇이 효과 있었는지 그래야 압니다.']];
-const KEY='mkt-basics',done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
-function drawBasics(){$('basicCards').innerHTML=BASICS.map(([e,t,p],i)=>`<div class="card${done.has(i)?' done':''}"><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span><span class="eyebrow">${e}</span><h4>${t}</h4><p>${p}</p></span></label></div>`).join('');
-$('scoreText').textContent=`${done.size} / 8`;$('scoreBar').style.width=done.size/8*100+'%';}
-$('basicCards').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?done.add(i):done.delete(i);localStorage.setItem(KEY,JSON.stringify([...done]));drawBasics();});drawBasics();
+<footer class="wrap ft"><span>FOOREND · MKT IN SEOUL</span><span>예시 매장·게시물·광고 수치는 설명용 가상 데이터입니다. 실제 성과가 아닙니다.</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
 
-// 예시 매장 90일 가상 데이터 (고정 시드라 매번 같음). 광고는 최근 6주 목~일
-function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const R=rng(20261216),END=Date.UTC(2026,11,15),DOW=[1.3,.8,.8,.85,.95,1.15,1.45];
-const D=Array.from({length:90},(_,i)=>{const dt=new Date(END-(89-i)*864e5),w=dt.getUTCDay(),ad=i>=48&&[0,4,5,6].includes(w);
-const sales=Math.round(1050000*DOW[w]*(.9+.2*R())*(ad?1.12:1)/1000)*1000,ticket=17500*(.95+.1*R()),nav=ad?15000:0,meta=ad?10000:0,views=Math.round(120*DOW[w]*(ad?1.6:1)*(.85+.3*R()));
-return{date:dt.toISOString().slice(0,10),md:`${dt.getUTCMonth()+1}/${dt.getUTCDate()}`,ad,sales,orders:Math.round(sales/ticket),spend:nav+meta,adRev:ad?Math.round((nav*3.6+meta*2.4)*(.85+.3*R())/100)*100:0,views,acts:Math.round(views*.06*(.8+.4*R())),reviews:R()<.45*DOW[w]?(R()<.25?2:1):0,rating:4.4+R()*.6}});
-const sum=(a,k)=>a.reduce((x,d)=>x+d[k],0),pct=(a,b)=>b?(a-b)/b:null;
-const delta=(a,b)=>{const p=pct(a,b);return p==null?'<span class="muted">직전 기간 없음</span>':`<span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p*100).toFixed(0)}%</span> <span class="muted">직전 대비</span>`};
-let N=7;
-function drawSummary(){const c=D.slice(-N),p=D.slice(-2*N,-N),v=a=>({s:sum(a,'sales'),o:sum(a,'orders'),sp:sum(a,'spend'),ar:sum(a,'adRev'),vw:sum(a,'views'),ac:sum(a,'acts')}),A=v(c),B=v(p);
-const roas=x=>x.sp?x.ar/x.sp*100:null,tk=x=>x.o?x.s/x.o:null;
-const cells=[['매출',won(A.s)+'원',delta(A.s,B.s)],['주문 수',won(A.o),delta(A.o,B.o)],['객단가',won(tk(A))+'원',delta(tk(A),tk(B))],['광고비',won(A.sp)+'원',delta(A.sp,B.sp)],
-['광고 매출',won(A.ar)+'원',delta(A.ar,B.ar)],['ROAS',roas(A)==null?'—':Math.round(roas(A))+'%',roas(B)==null?'<span class="muted">직전 기간 광고 없음</span>':delta(roas(A),roas(B))],['플레이스 조회',won(A.vw),delta(A.vw,B.vw)],['전화·길찾기',won(A.ac),delta(A.ac,B.ac)]];
-$('kpi').innerHTML=cells.map(([l,s,d])=>`<div><small>${l}</small><strong>${s}</strong>${d}</div>`).join('');
-const rc=sum(c,'reviews'),avg=rc?c.reduce((x,d)=>x+d.rating*d.reviews,0)/rc:null;
-$('reviewKpi').innerHTML=`<div><small>기간 리뷰</small><strong>${rc}</strong>${delta(rc,sum(p,'reviews'))}</div><div><small>평균 별점</small><strong>${avg?avg.toFixed(2):'—'}</strong><span class="muted">4.5 미만이면 리뷰 확인</span></div><div><small>답글 안 단 리뷰</small><strong>${Math.min(3,rc)}</strong><span class="muted">48시간 안에</span></div><div><small>많이 나온 말</small><strong style="font-size:1.05rem">폭신 · 웨이팅 · 창가</strong><span class="muted">리뷰 본문 기준</span></div>`;}
-function drawTrend(){const c=D.slice(-Math.max(N,30)),W=900,H=240,P=40,m=Math.max(...c.map(d=>d.sales)),ms=Math.max(1,...c.map(d=>d.spend)),bw=(W-P-8)/c.length;
-let s=[0,.5,1].map(f=>`<line x1="${P}" x2="${W}" y1="${H-24-f*(H-44)}" y2="${H-24-f*(H-44)}" stroke="#eee"/><text x="${P-6}" y="${H-20-f*(H-44)}" font-size="11" text-anchor="end" fill="#777">${Math.round(m*f/10000)}만</text>`).join('');
-s+=c.map((d,i)=>{const h=d.sales/m*(H-44),x=P+i*bw;return `<rect x="${x+bw*.15}" y="${H-24-h}" width="${bw*.7}" height="${h}" fill="${d.ad?'#111':'#c9c9c9'}"><title>${d.date} 매출 ${won(d.sales)}원${d.ad?' · 광고비 '+won(d.spend)+'원':''}</title></rect>`+(i%Math.ceil(c.length/10)===0?`<text x="${x+bw/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="#777">${d.md}</text>`:'');}).join('');
-s+=`<polyline fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3" points="${c.map((d,i)=>`${P+i*bw+bw/2},${H-24-d.spend/ms*(H-44)*.35}`).join(' ')}"/>`;
-$('trendFig').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 매출과 광고비">${s}</svg>`;
-const ad=c.filter(d=>d.ad),no=c.filter(d=>!d.ad),avg=a=>a.length?sum(a,'sales')/a.length:0;
-$('trendNote').textContent=`최근 ${c.length}일 · 광고 켠 날 일평균 ${won(avg(ad))}원, 안 한 날 ${won(avg(no))}원. 광고를 목~일에만 켜서 주말 효과가 섞여 있습니다. 같은 요일끼리 비교해야 정확합니다.`;}
-$('period').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.d;$('period').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSummary();drawTrend();});
-drawSummary();drawTrend();
+<dialog id="codeDlg"><h3 style="margin-top:0">PRO 이용권 넣기</h3><p class="hint" id="dlgStatus"></p>
+<form id="codeForm" method="dialog"><label class="note" for="codeIn">운영자에게 받은 이용권 문자열 전체</label><textarea id="codeIn" autocomplete="off" spellcheck="false"></textarea>
+<p class="note" id="codeMsg" role="alert"></p><p class="note" id="legacyNote" hidden>예전 PRO 코드는 월 구독으로 바뀌면서 더 이상 열리지 않습니다. 운영자에게 월 이용권을 요청해 주세요. 이 기기에 입력해 둔 기록은 그대로 있습니다.</p>
+<div class="row-actions"><button class="btn pri" type="submit" value="save">등록</button><button class="btn" type="button" id="dlgClose">닫기</button><a class="btn" href="#agency" data-type="pro" id="dlgApply">구독 신청</a></div></form></dialog>
 
-const tbl=(h,rows,vis)=>`<tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>`+rows.map((r,i)=>`<tr${i>=vis?' class="blur"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-const P=[['성수 브런치',8200,310,52800,24],['성수동 브런치 카페',3900,170,30600,15],['서울숲 브런치',2600,88,15800,6],['성수 팬케이크',1400,61,9100,7],['뚝섬역 카페',5100,120,21600,5],['성수 데이트 카페',2300,74,13300,4]];
-$('placeTable').innerHTML=tbl(['검색어','노출','클릭','CTR','CPC','비용','전화·길찾기'],P.map(([k,i,c,s,a])=>[k,won(i),won(c),(c/i*100).toFixed(1)+'%',won(s/c)+'원',won(s)+'원',a]),2);
-const M=[['팬케이크 굽는 릴스 15초',52000,31000,780,98000,96],['창가 자리 사진',21000,15500,190,70000,22],['메뉴판 카드 3장',18000,13000,150,62000,15]];
-$('metaTable').innerHTML=tbl(['소재','노출','도달','클릭','CTR','CPM','비용','프로필 방문'],M.map(([k,i,r,c,s,v])=>[k,won(i),won(r),won(c),(c/i*100).toFixed(1)+'%',won(s/i*1000)+'원',won(s)+'원',v]),1);
-function meta(){const v=id=>+$(id).value||0,t=v('mB')*v('mD'),imp=v('mC')?t/v('mC')*1000:0;
-$('mOut').innerHTML=[['총 예산',won(t)+'원',v('mD')+'일'],['예상 노출',won(imp)+'회','예산 ÷ CPM × 1,000'],['하루 노출',won(imp/Math.max(v('mD'),1))+'회','같은 사람 반복 포함']].map(([l,s,n])=>`<div class="metric"><small>${l}</small><strong>${s}</strong><small>${n}</small></div>`).join('');}
-['mB','mD','mC'].forEach(id=>$(id).addEventListener('input',meta));meta();
+<div id="report"></div>
 
-const KW=[['동네 + 업종',['성수 브런치','성수동 브런치 카페','서울숲 브런치','뚝섬역 카페']],['동네 + 메뉴',['성수 팬케이크','서울숲 리코타','성수 수플레']],['동네 + 상황',['성수 데이트 카페','성수 주말 브런치','서울숲 산책 카페']]];
-$('kwList').innerHTML=KW.map(([t,w],i)=>`<p${i===2?' class="blur"':''} style="margin:4px 0"><b>${t}</b> · ${w.join(' · ')}</p>`).join('');
+<script type="module">
+import * as D from './tool/dash.js';
+import { access, register, statusInfo, LEGACY_KEY } from './subscription/access.js';
 
-const INF={ig:{h:['계정','팔로워','반응률','릴스 도달','댓글 비율','판단'],r:[['@seongsu_eats','12,000','3.8%','50%','8.3%','후보'],['@seoul_brunch_log','48,000','0.6%','9%','1.1%','댓글 확인'],['@ttukseom_daily','6,500','5.2%','72%','10.4%','후보']],n:'반응률 = (좋아요+댓글) ÷ 팔로워 · 릴스 도달 = 조회수 가운데 값 ÷ 팔로워 · 댓글 비율 = 댓글 ÷ 좋아요',ph:'https://www.instagram.com/계정이름'},
-tt:{h:['계정','팔로워','조회 비율','참여율','공유 비율','판단'],r:[['@seongsu.bites','30,000','85%','6.1%','0.9%','후보'],['@seoulfoodie_kr','210,000','12%','1.4%','0.1%','지역 확인']],n:'조회 비율 = 영상 조회수 가운데 값 ÷ 팔로워 · 참여율 = (좋아요+댓글+공유) ÷ 조회수',ph:'https://www.tiktok.com/@계정이름'},
-yt:{h:['채널','구독자','조회 비율','댓글 비율','좋아요 비율','판단'],r:[['@성수먹방일기','18,000','41%','0.7%','3.9%','후보'],['@서울맛집탐방','120,000','6%','0.1%','1.2%','최근 영상 확인']],n:'조회 비율 = 최근 영상 조회수 가운데 값 ÷ 구독자 · 댓글·좋아요 비율 = 각각 ÷ 조회수',ph:'https://www.youtube.com/@채널이름'}};
-let plat='ig';const drawInf=()=>{const d=INF[plat];$('infTable').innerHTML=tbl(d.h,d.r,9);$('infNote').textContent=d.n+' · 계정 이름과 숫자는 예시입니다.';$('urls').placeholder=d.ph;};
-$('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.dataset.p;$('plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawInf();});
-$('analyze').onclick=drawInf;drawInf();
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const won = n => n == null || !Number.isFinite(n) ? '—' : Math.round(n).toLocaleString('ko-KR');
+const pct = (v, d = 1) => v == null ? '—' : (v * 100).toFixed(d) + '%';
+const md = s => `${+s.slice(5, 7)}.${+s.slice(8, 10)}`;
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const toast = t => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 1800); };
+const download = (name, text, type = 'text/csv;charset=utf-8') => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
-document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{$('fType').value=a.dataset.type;}));
-$('ask').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),t=$('fType').options[$('fType').selectedIndex].text;
-const body=`신청 종류: ${t}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate')||'아무 때나'} ${v('fTime')}\n\n${v('fMsg')}`;
-location.href=`mailto:alex@foodtrend.news?subject=${encodeURIComponent('[MKT IN SEOUL] '+t)}&body=${encodeURIComponent(body)}`;});
+// ---------- 데이터 출처: 예시(메모리) / 내 가게(이 기기 저장소) ----------
+const EX_END = '2026-12-13';
+const EX = { days: D.exampleDays(EX_END), posts: D.examplePosts(EX_END), seeding: {} };
+const REC = 'mkt-record', POSTS = 'mkt-posts', SEED = 'mkt-seeding', REPORT = 'mkt-report';
+const readRec = () => { const r = readJSON(REC, null); return r && Array.isArray(r.sales) ? r : { items: [], counts: [], ...(r || {}), sales: [] }; };
+const writeSales = sales => { const r = readRec(); r.sales = sales; localStorage.setItem(REC, JSON.stringify(r)); }; // 재고(items·counts)는 그대로 둔다
+
+let sub = { ok: false, status: 'none' }, mode = 'example', N = 7, repN = 7, logo = '';
+const mine = () => mode === 'mine' && sub.ok;
+function src() {
+  return mine() ? { days: readRec().sales, posts: readJSON(POSTS, []), seeding: readJSON(SEED, {}), end: today(), mine: true }
+    : { days: EX.days, posts: EX.posts, seeding: EX.seeding, end: EX_END, mine: false };
+}
+
+// ---------- 구독 ----------
+async function checkSub() {
+  sub = await access(localStorage);
+  const info = statusInfo(sub);
+  $('subPill').textContent = info.label; $('subPill').className = 'pill ' + info.tone;
+  $('subDetail').textContent = info.detail; $('dlgStatus').textContent = info.detail;
+  $('legacyNote').hidden = !(localStorage.getItem(LEGACY_KEY) && !sub.ok);
+  $('codeIn').disabled = sub.status === 'unconfigured';
+  $('codeForm').querySelector('[type=submit]').disabled = sub.status === 'unconfigured';
+  if (mode === 'mine' && !sub.ok) showModeNote();
+  render();
+}
+function showModeNote() {
+  const n = $('modeNote');
+  if (mode !== 'mine' || sub.ok) { n.hidden = true; return; }
+  const info = statusInfo(sub);
+  n.hidden = false;
+  n.textContent = sub.status === 'expired' ? `PRO 구독이 만료되어 내 가게 화면을 잠갔습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`
+    : `내 가게 화면은 PRO 월 구독 이용자만 열 수 있습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`;
+}
+const openDlg = () => { $('codeMsg').textContent = ''; $('codeDlg').showModal(); };
+$('openCode').onclick = openDlg;
+document.querySelectorAll('[data-open-code]').forEach(b => b.onclick = openDlg);
+$('dlgClose').onclick = () => $('codeDlg').close();
+$('dlgApply').addEventListener('click', () => $('codeDlg').close());
+$('codeForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await register($('codeIn').value, localStorage);
+  if (r.renewed) { $('codeIn').value = ''; $('codeDlg').close(); toast('이용권을 등록했습니다'); mode = 'mine'; setPressed('mode', 'm', 'mine'); await checkSub(); return; }
+  const why = { '고객 불일치': '이미 다른 가게의 이용권이 이 기기에 등록돼 있습니다. 운영자에게 문의해 주세요.', '기존보다 짧은 기간': '지금 등록된 이용권보다 기간이 짧아 바꾸지 않았습니다.' }[r.reason];
+  $('codeMsg').textContent = why || statusInfo(r).detail;
+});
+
+function setPressed(id, key, val) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[key] === String(val)))); }
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; setPressed('mode', 'm', mode); showModeNote(); render(); });
+$('period').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; N = +b.dataset.n; setPressed('period', 'n', N); render(); });
+$('repSpan').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; repN = +b.dataset.n; setPressed('repSpan', 'n', repN); drawReport(src()); });
+
+// ---------- 주간 요약 ----------
+function delta(a, b, { pp = false, invert = false, n = N } = {}) {
+  const v = pp ? D.pointDiff(a, b) : D.change(a, b);
+  if (v == null) return `<small class="note">직전 ${n}일과 비교할 기록 없음</small>`;
+  if (Math.abs(v) < 1e-9) return `<small class="note">직전 ${n}일과 같음</small>`;
+  const up = v > 0, good = invert ? !up : up, t = pp ? Math.abs(v).toFixed(2) + '%p' : Math.abs(v * 100).toFixed(1) + '%';
+  return `<small class="${good ? 'good' : 'bad'}">${up ? '▲' : '▼'} ${t}</small> <small class="note">직전 ${n}일 대비</small>`;
+}
+function drawKpi(s) {
+  const { cur, prev } = D.comparePeriods(s.days, s.end, N);
+  const none = !cur.recorded;
+  const cell = (label, val, d) => `<div class="card kpi"><small>${label}</small><b>${none ? '—' : val}</b>${none ? '<small class="note">이 기간 기록 없음</small>' : d}</div>`;
+  $('kpi').innerHTML = cell('매출', won(cur.amount) + '원', delta(cur.amount, prev.amount))
+    + cell('주문 수', won(cur.orders) + '건', cur.orders ? delta(cur.orders, prev.orders) : '<small class="note">주문 수 미입력</small>')
+    + cell('객단가', cur.ticket == null ? '—' : won(cur.ticket) + '원', cur.ticket == null ? '<small class="note">주문 수를 적은 날이 없음</small>' : delta(cur.ticket, prev.ticket))
+    + cell('매출 대비 광고비', cur.ratio == null ? '—' : pct(cur.ratio, 2), delta(cur.ratio, prev.ratio, { pp: true, invert: true }));
+  const from = D.fromDay(D.toDay(s.end) - N + 1);
+  $('rangeText').textContent = `${s.mine ? '내 가게 · 이 기기 기록' : '성수식탁(가상 매장) · 가상 데이터'} · ${md(from)} – ${md(s.end)} · 기록 ${cur.recorded}/${N}일 · 직전 ${N}일 대비`;
+  return { cur, prev };
+}
+function drawChart(s, cur) {
+  const ser = D.series(s.days, s.end, N), W = 720, H = 260, L = 46, R = 8, T = 12, B = 28, ih = H - T - B, bw = (W - L - R) / ser.length;
+  const max = D.niceMax(Math.max(0, ...ser.map(d => Math.max(d.amount ?? 0, d.spend ?? 0))));
+  const y = v => T + ih - v / max * ih, step = Math.ceil(ser.length / 10);
+  let g = [0, .25, .5, .75, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#e8ebf4"/><text x="${L - 6}" y="${y(max * f) + 4}" font-size="11" text-anchor="end" fill="#77819a">${won(max * f / 10000)}</text>`).join('');
+  g += ser.map((d, i) => { const x = L + i * bw;
+    const lab = i % step === 0 || i === ser.length - 1 ? `<text x="${x + bw / 2}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#77819a">${md(d.date)}</text>` : '';
+    if (d.amount == null) return `<rect x="${x + bw * .2}" y="${T + ih - 14}" width="${bw * .6}" height="14" fill="none" stroke="#b4bac8" stroke-dasharray="3 2"><title>${d.date} 기록 없음</title></rect>` + lab;
+    return `<rect x="${x + bw * .2}" y="${y(d.amount)}" width="${bw * .6}" height="${T + ih - y(d.amount)}" rx="3" fill="var(--sales)"><title>${d.date} 매출 ${won(d.amount)}원 · 광고비 ${won(d.spend)}원</title></rect>` + lab; }).join('');
+  let path = '', open = false;
+  ser.forEach((d, i) => { if (d.spend == null) { open = false; return; } path += `${open ? 'L' : 'M'}${L + i * bw + bw / 2},${y(d.spend)} `; open = true; });
+  g += `<path d="${path}" fill="none" stroke="var(--spend)" stroke-width="2.5"/>` + ser.map((d, i) => d.spend == null ? '' : `<circle cx="${L + i * bw + bw / 2}" cy="${y(d.spend)}" r="3" fill="var(--spend)"/>`).join('');
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 매출과 광고비, 같은 축(만원)">${g}</svg>`;
+  const spendDays = ser.filter(d => d.spend > 0).map(d => d.spend);
+  const range = spendDays.length ? `광고비를 쓴 날 ${spendDays.length}일, 하루 ${won(Math.min(...spendDays) / 10000)}~${won(Math.max(...spendDays) / 10000)}만원.` : '이 기간 광고비 기록은 없습니다.';
+  $('insight').textContent = !cur.recorded ? '이 기간에 입력된 매출이 없습니다. 위에서 하루씩 입력하거나 CSV를 불러오세요.'
+    : `광고비와 매출을 같은 눈금(만원)에 놓았습니다. ${range}` + (cur.adNoSpend ? ` '광고 켬'으로만 표시하고 광고비를 안 적은 날이 ${cur.adNoSpend}일 있습니다.` : '');
+}
+function drawChannels(cur, prev) {
+  const t = cur.spend, nv = t ? cur.naver / t * 100 : 0;
+  $('ring').style.background = t ? `conic-gradient(var(--naver) 0 ${nv}%, var(--meta) ${nv}% 100%)` : '#eef0f6';
+  $('ringTotal').textContent = t ? won(t / 10000) + '만원' : '입력 없음';
+  $('chList').innerHTML = `<li><span class="naver">● 네이버</span><b>${won(cur.naver)}원</b></li><li><span class="meta">● 메타</span><b>${won(cur.meta)}원</b></li>`;
+  $('ratioNote').textContent = !t ? '이 기간에 입력한 광고비가 없습니다.'
+    : `매출 1만원당 광고비 ${cur.ratio == null ? '—' : won(cur.ratio * 10000)}원 · 직전 ${N}일 광고비 ${won(prev.spend)}원${D.change(t, prev.spend) == null ? '' : ` (${D.change(t, prev.spend) >= 0 ? '+' : ''}${pct(D.change(t, prev.spend))})`}`;
+}
+
+// ---------- 광고 표 ----------
+const table = (head, rows, visible = rows.length) => `<table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr${i >= visible ? ' class="blur" aria-hidden="true"' : ''}>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function drawAds(s, cur) {
+  if (s.mine) {
+    $('naverSub').textContent = `이 기간 입력한 네이버 광고비 ${won(cur.naver)}원`;
+    $('naverTable').innerHTML = '<p class="warnbox">네이버 검색광고 연결 안 됨. 캠페인별 노출·클릭·조회·전화·길찾기는 광고 계정 권한을 받은 대행 고객에게만 주간 보고서로 드립니다. 지어낸 숫자는 표시하지 않습니다.</p>';
+    $('naverFoot').innerHTML = '<div class="lockline"><span>캠페인별 성과표가 필요하면</span><a class="btn sm" href="#agency" data-type="place">플레이스 대행 문의</a></div>';
+    $('metaSub').textContent = `이 기간 입력한 메타 광고비 ${won(cur.meta)}원`;
+    $('metaTable').innerHTML = '<p class="warnbox">메타 광고 계정 연결 안 됨. 소재별 노출·도달·클릭은 광고 관리자에서 확인해 주세요. 여기서는 직접 입력한 광고비만 씁니다.</p>';
+    $('metaFoot').innerHTML = ''; return;
+  }
+  const nv = D.exampleNaver(cur.naver), mt = D.exampleMeta(cur.meta);
+  const nvSum = nv.reduce((a, r) => ({ views: a.views + r.views, calls: a.calls + r.calls, routes: a.routes + r.routes, clicks: a.clicks + r.clicks }), { views: 0, calls: 0, routes: 0, clicks: 0 });
+  $('naverSub').textContent = `예시 · 광고비 ${won(cur.naver)}원 · 클릭 ${won(nvSum.clicks)}회 · 클릭당 ${won(nvSum.clicks ? cur.naver / nvSum.clicks : null)}원`;
+  $('naverTable').innerHTML = table(['캠페인', '노출', '클릭', '클릭률', '클릭당 비용', '비용', '조회', '전화', '길찾기'],
+    nv.map(r => [esc(r.name), won(r.imp), won(r.clicks), pct(r.ctr), won(r.cpc) + '원', won(r.cost) + '원', won(r.views), won(r.calls), won(r.routes)]), 1);
+  $('naverFoot').innerHTML = `<p class="hint">대행 전용 · 조회 ${won(nvSum.views)} · 전화 ${won(nvSum.calls)} · 길찾기 ${won(nvSum.routes)} (예시)<br>캠페인별로 나눌 근거가 없으면 매장 합계만 표시합니다.</p><div class="lockline"><span>🔒 나머지 캠페인과 조회·전화·길찾기는 대행 보고서로</span><a class="btn sm" href="#agency" data-type="place">월 20만원 대행 문의</a></div>`;
+  $('metaSub').textContent = `예시 · 광고비 ${won(cur.meta)}원 · 링크 클릭 ${won(mt.reduce((a, r) => a + r.clicks, 0))}회`;
+  $('metaTable').innerHTML = table(['소재', '노출', '도달', '클릭', '클릭률', 'CPM', '비용'],
+    mt.map(r => [esc(r.name), won(r.imp), won(r.reach), won(r.clicks), pct(r.ctr), won(r.cpm) + '원', won(r.cost) + '원']), sub.ok ? mt.length : 1);
+  const best = [...mt].sort((a, b) => b.clicks - a.clicks)[0], allC = mt.reduce((a, r) => a + r.clicks, 0);
+  $('metaFoot').innerHTML = (sub.ok ? `<p class="hint">${esc(best.name)}에서 클릭의 ${pct(allC ? best.clicks / allC : null)}가 나왔습니다(예시). 같은 예산으로 소재를 바꿔 비교하세요.</p>`
+    : '<div class="lockline"><span>🔒 나머지 소재는 PRO에서 보입니다</span><a class="btn sm" href="#pro">PRO 월 구독</a></div>');
+}
+
+// ---------- 바이럴 ----------
+function drawViral(s) {
+  const posts = s.posts, cur = D.inWindow(posts, s.end, N), prev = D.inWindow(posts, s.end, N, N);
+  const k = D.countKinds(cur), kp = D.countKinds(prev), react = l => l.reduce((a, p) => a + D.reaction(p), 0);
+  const sales = D.comparePeriods(s.days, s.end, N);
+  $('viralConn').innerHTML = s.mine ? '<span>Instagram API 연결 안 됨</span><span>YouTube API 연결 안 됨</span><span>게시물은 CSV로 불러옵니다</span>'
+    : '<span>예시 · 가상 계정과 게시물</span><span>Instagram·YouTube API 연결 안 됨</span>';
+  const cell = (label, val, d) => `<div class="card kpi"><small>${label}</small><b>${val}</b>${d}</div>`;
+  $('viralKpi').innerHTML = !posts.length ? `<div class="card" style="grid-column:1/-1"><p class="note" style="margin:0">아직 불러온 게시물이 없습니다. 아래 '게시물 CSV 불러오기'로 Instagram·YouTube 게시물 목록을 올리세요.</p></div>`
+    : cell('자연 언급', k['자연'] + '건', delta(k['자연'], kp['자연'])) + cell('협찬 언급', k['협찬'] + '건', `<small class="note">직전 ${kp['협찬']}건 · 미확인 ${k['미확인']}건</small>`)
+    + cell('공개 반응', won(react(cur)) + '회', delta(react(cur), react(prev))) + cell('같은 기간 매출', sales.cur.recorded ? won(sales.cur.amount) + '원' : '—', sales.cur.recorded ? delta(sales.cur.amount, sales.prev.amount) : '<small class="note">매출 기록 없음</small>');
+  // 주별 언급
+  const tr = D.mentionTrend(posts, s.end, 8), W = 480, H = 200, T = 18, B = 26, ih = H - T - B, mx = Math.max(1, ...tr.map(w => w.total)), bw = W / tr.length;
+  $('mentionChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="주별 언급 수">` + tr.map((w, i) => {
+    let yy = T + ih; const x = i * bw + bw * .2, parts = [['자연', 'var(--nat)'], ['협찬', 'var(--spo)'], ['미확인', 'var(--unk)']].map(([kk, c]) => { const h = w[kk] / mx * ih; yy -= h; return h ? `<rect x="${x}" y="${yy}" width="${bw * .6}" height="${h}" fill="${c}"><title>${w.start}~${w.end} ${kk} ${w[kk]}건</title></rect>` : ''; }).join('');
+    return parts + `<text x="${x + bw * .3}" y="${yy - 4}" font-size="11" text-anchor="middle" fill="#181e32">${w.total}</text><text x="${x + bw * .3}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#77819a">${md(w.start)}</text>`; }).join('') + '</svg>';
+  const recent = D.inWindow(posts, s.end, 56), tags = D.topTags(recent, 6), tmax = Math.max(1, ...tags.map(t => t[1]));
+  $('tagBars').innerHTML = tags.length ? tags.map(([t, c]) => `<div><span>${esc(t)}</span><span><i style="width:${c / tmax * 100}%"></i></span><span>${c}건</span></div>`).join('') : '<p class="note">해시태그 없음</p>';
+  const accs = D.topAccounts(recent, 5);
+  $('accTable').innerHTML = accs.length ? table(['계정', '채널', '게시물', '자연/협찬/미확인', '반응'], accs.map(a => [esc(a.account), a.channel, a.count, `${a.kinds['자연']}/${a.kinds['협찬']}/${a.kinds['미확인']}`, won(a.reactions)])) : '<p class="note">계정 없음</p>';
+  $('rankCards').innerHTML = ['자연','협찬'].map(kind => {
+    const group = cur.filter(p=>p.kind===kind).sort((a,b)=>D.reaction(b)-D.reaction(a));
+    const unique = new Set(group.map(p=>p.channel + ':' + p.account)).size;
+    return `<div class="card"><h3 style="color:var(--${kind==='자연'?'nat':'spo'})">${kind} 인사이트</h3>
+      <p>최근 ${N}일 · 작성자 ${unique}명 · 게시물 ${group.length}건 · 반응 ${won(react(group))}회</p>
+      <div class="scroll">${group.length ? table(['반응 순위','작성자','콘텐츠','반응'],group.slice(0,5).map((p,i)=>[i+1,esc(p.account),esc(p.title),won(D.reaction(p))])):'해당 기간 게시물이 없습니다.'}</div></div>`;
+  }).join('');
+  // 협찬 전후
+  const sp = D.sortLatest(posts.filter(p => p.kind === '협찬')), keep = $('sponsorPick').value;
+  $('sponsorPick').innerHTML = sp.length ? sp.map((p, i) => `<option value="${i}">${p.date} · ${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)}</option>`).join('') : '<option>협찬 게시물 없음</option>';
+  if (keep && +keep < sp.length) $('sponsorPick').value = keep;
+  const pick = sp[+$('sponsorPick').value || 0];
+  if (!pick) $('sponsorTable').innerHTML = '<p class="note">협찬으로 분류된 게시물이 없습니다.</p>';
+  else {
+    const e = D.sponsorEffect(posts, s.days, pick.date, 7), b = e.before, a = e.after;
+    const avg = x => x.recorded ? x.amount / x.recorded : null;
+    $('sponsorTable').innerHTML = table(['', '자연 언급', '자연 반응', '매출 합', '기록한 날', '하루 평균 매출'],
+      [[`전 ${md(b.from)}–${md(b.to)}`, b.natural + '건', won(b.reactions), won(b.amount) + '원', b.recorded + '일', won(avg(b)) + '원'],
+       [`후 ${md(a.from)}–${md(a.to)}`, a.natural + '건', won(a.reactions), won(a.amount) + '원', a.recorded + '일', won(avg(a)) + '원']])
+      + (a.recorded < 7 || b.recorded < 7 ? '<p class="note">매출 기록이 7일보다 적은 쪽이 있어 합계보다 하루 평균을 보세요.</p>' : '');
+  }
+  drawFeed(s);
+}
+function drawFeed(s) {
+  const list = D.filterPosts(s.posts, { channel: $('fChannel').value, kind: $('fKind').value }).slice(0, 100), vis = sub.ok ? list.length : 1;
+  $('feed').innerHTML = list.length ? table(['게시일', '채널', '작성자', '유형', '내용', '좋아요', '댓글', '조회수', '반응'], list.map(p => [p.date, p.channel, esc(p.account),
+    `<span style="color:${{ 자연: 'var(--nat)', 협찬: 'var(--spo)', 미확인: 'var(--sub)' }[p.kind]}">${p.kind}</span>`,
+    (p.url ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title) || '링크'}</a>` : esc(p.title)) + ' <span class="note">' + esc((p.tags || []).join(' ')) + '</span>',
+    won(p.likes), won(p.comments), p.views ? won(p.views) : '—', won(D.reaction(p))]), vis) :'<p class="note">조건에 맞는 게시물이 없습니다.</p>';
+  $('feedFoot').innerHTML = !sub.ok && list.length > 1 ? '<div class="lockline"><span>🔒 첫 줄 외 목록은 PRO에서 보입니다</span><a class="btn sm" href="#pro">PRO 월 구독</a></div>' : '';
+}
+$('fChannel').onchange = $('fKind').onchange = () => drawFeed(src());
+$('sponsorPick').onchange = () => drawViral(src());
+
+// ---------- 시딩 ----------
+let seedCands = [], seedSel = 0;
+function drawSeeding(s) {
+  const nat = s.posts.filter(p => p.kind === '자연').sort((a, b) => D.reaction(b) - D.reaction(a)).slice(0, 12), keep = $('seedSource').value;
+  $('seedSource').innerHTML = nat.length ? nat.map((p, i) => `<option value="${i}">${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)} · 반응 ${won(D.reaction(p))}</option>`).join('') : '<option>자연 게시물 없음</option>';
+  if (keep && +keep < nat.length) $('seedSource').value = keep;
+  const src0 = nat[+$('seedSource').value || 0];
+  if (!src0) { seedCands = []; $('seedReason').textContent = '자연으로 분류된 게시물이 있어야 후보를 찾을 수 있습니다.'; $('cands').innerHTML = ''; $('dm').value = ''; drawSeedTable(s); return; }
+  $('seedReason').textContent = `${src0.date} · ${(src0.tags || []).join(' ')} · 좋아요 ${won(src0.likes)} + 댓글 ${won(src0.comments)}`;
+  const own = s.posts.filter(p => p.account === src0.account);
+  seedCands = [{ account: src0.account, channel: src0.channel, author: true, posts: own.length, median: D.median(own.map(D.reaction)), shared: src0.tags || [], sponsored: own.filter(p => p.kind === '협찬').length },
+    ...D.similarAccounts(s.posts, src0, 4)];
+  if (seedSel >= seedCands.length) seedSel = 0;
+  $('cands').innerHTML = seedCands.map((c, i) => `<div class="cand" role="button" tabindex="0" data-i="${i}" aria-pressed="${i === seedSel}"><div><b>${esc(c.account)}</b> <small>${c.author ? '기존 작성자' : '유사 후보'} · ${esc(c.channel)}</small><br>
+    <small>게시물 ${c.posts}건 · 반응 중앙값 ${won(c.median)}${c.author ? '' : ' · 공통 태그 ' + esc(c.shared.join(' '))}${c.sponsored ? ` · 협찬 ${c.sponsored}건` : ''}</small></div>
+    <select data-acc="${esc(c.account)}" aria-label="${esc(c.account)} 진행 상태">${['', ...D.SEED_STATUS].map(o => `<option${(s.seeding[c.account]?.status || '') === o ? ' selected' : ''} value="${o}">${o || '상태'}</option>`).join('')}</select></div>`).join('')
+    + (seedCands.length === 1 ? '<p class="note">같은 채널·같은 해시태그로 쓴 다른 계정이 아직 없습니다.</p>' : '');
+  $('seedSaveNote').textContent = s.mine ? '상태는 이 기기에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
+  $('cands').dataset.source = JSON.stringify({ title: src0.title, channel: src0.channel });
+  writeDm(); drawSeedTable(s);
+}
+function writeDm() {
+  const c = seedCands[seedSel]; if (!c) return;
+  const so = JSON.parse($('cands').dataset.source || '{}');
+  $('dm').value = D.dmText({ store: $('dmStore').value.trim(), account: c.account, isAuthor: c.author, title: so.title, channel: so.channel, offer: $('dmOffer').value.trim() });
+}
+function drawSeedTable(s) {
+  const rows = Object.entries(s.seeding).filter(([, v]) => v.status).sort((a, b) => a[1].at < b[1].at ? 1 : -1);
+  $('seedTable').innerHTML = rows.length ? table(['계정', '상태', '바꾼 날'], rows.map(([a, v]) => [esc(a), esc(v.status), esc(v.at.slice(0, 10))])) : '<p class="note">아직 저장한 진행 상태가 없습니다. 후보 옆에서 상태를 고르세요.</p>';
+}
+$('seedSource').onchange = () => { seedSel = 0; drawSeeding(src()); };
+$('cands').addEventListener('click', e => { if (e.target.closest('select')) return; const c = e.target.closest('.cand'); if (!c) return; seedSel = +c.dataset.i; $('cands').querySelectorAll('.cand').forEach(x => x.setAttribute('aria-pressed', String(x === c))); writeDm(); });
+$('cands').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cand')) { e.preventDefault(); e.target.click(); } });
+$('cands').addEventListener('change', e => {
+  const sel = e.target.closest('select'); if (!sel) return; const s = src();
+  if (sel.value) s.seeding[sel.dataset.acc] = { status: sel.value, at: new Date().toISOString() }; else delete s.seeding[sel.dataset.acc];
+  if (s.mine) localStorage.setItem(SEED, JSON.stringify(s.seeding));
+  drawSeedTable(s); toast(s.mine ? '상태를 저장했습니다' : '예시라 저장하지 않았습니다');
+});
+$('dmStore').oninput = () => { writeDm(); const r = readJSON(REPORT, {}); r.store = $('dmStore').value; localStorage.setItem(REPORT, JSON.stringify(r)); if (!$('repStore').value) drawReport(src()); };
+$('dmOffer').oninput = writeDm;
+$('copyDm').onclick = async () => { try { await navigator.clipboard.writeText($('dm').value); $('dmNote').textContent = '복사했습니다. 자동으로 보내지 않습니다.'; } catch { $('dm').select(); $('dmNote').textContent = '선택한 문구를 ⌘C 또는 Ctrl+C로 복사하세요.'; } };
+
+// ---------- 성적표·손익분기 ----------
+let lastRep = null;
+function drawReport(s) {
+  const { cur, prev } = D.comparePeriods(s.days, s.end, repN), pc = D.inWindow(s.posts, s.end, repN), pp = D.inWindow(s.posts, s.end, repN, repN);
+  const kc = D.countKinds(pc), kp = D.countKinds(pp), from = D.fromDay(D.toDay(s.end) - repN + 1), store = $('repStore').value.trim() || $('dmStore').value.trim() || (s.mine ? '우리 가게' : '성수식탁(가상)');
+  const ch = (a, b, o) => { const h = delta(a, b, { ...o, n: repN }); return h.replace(/ <small class="note">직전 \d+일 대비<\/small>/, ''); };
+  const rows = [
+    ['매출', cur.recorded ? won(cur.amount) + '원' : '—', prev.recorded ? won(prev.amount) + '원' : '—', ch(cur.amount, prev.amount)],
+    ['주문 수', cur.orders ? won(cur.orders) + '건' : '—', prev.orders ? won(prev.orders) + '건' : '—', ch(cur.orders || null, prev.orders || null)],
+    ['객단가', cur.ticket == null ? '—' : won(cur.ticket) + '원', prev.ticket == null ? '—' : won(prev.ticket) + '원', ch(cur.ticket, prev.ticket)],
+    ['광고비', won(cur.spend) + '원', won(prev.spend) + '원', ch(cur.spend, prev.spend, { invert: true })],
+    ['매출 대비 광고비', pct(cur.ratio, 2), pct(prev.ratio, 2), ch(cur.ratio, prev.ratio, { pp: true, invert: true })],
+    ['자연 언급', kc['자연'] + '건', kp['자연'] + '건', ch(kc['자연'], kp['자연'])],
+    ['협찬 언급', kc['협찬'] + '건', kp['협찬'] + '건', ch(kc['협찬'], kp['협찬'])],
+    ['매출 기록한 날', `${cur.recorded}/${repN}일`, `${prev.recorded}/${repN}일`, '']];
+  const title = `${store} ${repN === 7 ? '주간' : '월간'} 마케팅 성적표`, range = `${from} – ${s.end} · 직전 ${repN}일 대비${s.mine ? '' : ' · 예시 데이터'}`;
+  $('repTitle').innerHTML = `${esc(title)} <small class="note">${range}</small>`;
+  const tbl = table(['항목', `이번 ${repN}일`, `직전 ${repN}일`, '변화'], rows);
+  $('repTable').innerHTML = tbl;
+  const notes = [];
+  if (!cur.recorded) notes.push('이 기간 매출 기록이 없어 비교하지 않았습니다.');
+  else {
+    if (cur.recorded < repN) notes.push(`기록하지 않은 날이 ${repN - cur.recorded}일 있어 합계가 실제보다 작을 수 있습니다.`);
+    const c = D.change(cur.amount, prev.amount), r = D.pointDiff(cur.ratio, prev.ratio);
+    if (c != null) notes.push(`매출은 직전 ${repN}일보다 ${pct(Math.abs(c))} ${c >= 0 ? '늘었고' : '줄었고'}, 매출 대비 광고비는 ${r == null ? '비교할 수 없습니다' : `${Math.abs(r).toFixed(2)}%p ${r > 0 ? '올랐습니다' : r < 0 ? '내렸습니다' : '같습니다'}`}.`);
+    if (cur.ratio != null && prev.ratio != null && cur.ratio > prev.ratio && cur.amount <= prev.amount) notes.push('광고비 비중은 오르고 매출은 늘지 않았습니다. 광고비를 더 늘리기 전에 검색어·소재를 점검하세요.');
+  }
+  $('repNotes').innerHTML = notes.map(n => `<p class="hint">${esc(n)}</p>`).join('');
+  lastRep = { title, range, tbl, notes, s, cur };
+  if (document.activeElement?.id !== 'beSpend') $('beSpend').value = Math.round(cur.spend);
+  if (document.activeElement?.id !== 'beTicket') $('beTicket').value = cur.ticket == null ? '' : Math.round(cur.ticket);
+  drawBE();
+}
+function drawBE() {
+  const r = D.breakEven({ spend: +$('beSpend').value, ticket: +$('beTicket').value, variable: +$('beVar').value });
+  const ok = ['beSpend', 'beTicket', 'beVar'].every(id => $(id).value !== '' && $(id).validity.valid);
+  $('beOut').textContent = !ok || !r ? '광고비, 객단가(0보다 큼), 변동비율(0~99%)을 확인하세요.'
+    : `주문 1건이 남기는 돈 ${won(r.margin)}원 · 광고비를 메우려면 추가 주문 ${won(r.orders)}건(매출 ${won(r.sales)}원)이 필요합니다.`
+      + (lastRep?.cur.orders ? ` 이 기간 전체 주문은 ${won(lastRep.cur.orders)}건이었습니다.` : '');
+  return r && ok ? $('beOut').textContent : '';
+}
+['beSpend', 'beTicket', 'beVar'].forEach(id => $(id).addEventListener('input', drawBE));
+$('repStore').oninput = () => { const r = readJSON(REPORT, {}); r.store = $('repStore').value; localStorage.setItem(REPORT, JSON.stringify(r)); drawReport(src()); };
+$('repLogo').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 2e6) { toast('2MB 이하 이미지만 넣을 수 있습니다'); e.target.value = ''; return; } const fr = new FileReader(); fr.onload = () => { logo = fr.result; toast('로고를 넣었습니다'); }; fr.readAsDataURL(f); };
+$('printBtn').onclick = () => {
+  if (!lastRep) return;
+  const be = drawBE();
+  $('report').innerHTML = `<header><div><h1 style="margin:0;font-size:22px">${esc(lastRep.title)}</h1><small>${esc(lastRep.range)}</small></div>${logo ? `<img src="${logo}" alt="로고">` : ''}</header>`
+    + lastRep.tbl + lastRep.notes.map(n => `<p>${esc(n)}</p>`).join('') + (be ? `<h3>광고비 손익분기</h3><p>${esc(be)} (광고비 ${won(+$('beSpend').value)}원 · 객단가 ${won(+$('beTicket').value)}원 · 변동비율 ${esc($('beVar').value)}%)</p>` : '')
+    + `<p style="font-size:11px;color:#555;margin-top:18px">MKT IN SEOUL · ${lastRep.s.mine ? '이 기기에 입력한 기록 기준' : '가상 예시 데이터 · 실제 성과 아님'} · 광고비율은 전체 매출 기준이며 광고가 만든 매출을 뜻하지 않습니다.</p>`;
+  window.print();
+};
+
+// ---------- 입력·CSV ----------
+$('entry').addEventListener('submit', e => {
+  e.preventDefault();
+  const date = D.normDate($('eDate').value), v = id => $(id).value === '' ? 0 : +$(id).value;
+  if (!date || !$('entry').checkValidity()) return toast('날짜와 매출을 확인하세요');
+  if (mode === 'mine' && !sub.ok) return toast('내 가게 기록은 PRO에서 저장됩니다');
+  const s = src(), old = s.days.find(d => d.date === date);
+  const row = { date, amount: v('eAmt'), orders: v('eOrd'), adNaver: v('eNav'), adMeta: v('eMeta') };
+  row.ad = row.adNaver + row.adMeta > 0 || !!old?.ad;
+  if (s.mine) writeSales(D.mergeSales(s.days, [row])); else EX.days = D.mergeSales(EX.days, [row]);
+  toast(s.mine ? (old ? '같은 날짜 기록을 바꿨습니다' : '저장했습니다') : '체험용으로 반영했습니다(저장 안 됨)');
+  ['eAmt', 'eOrd', 'eNav', 'eMeta'].forEach(id => $(id).value = '');
+  render();
+});
+$('eDate').addEventListener('change', () => { const d = src().days.find(x => x.date === $('eDate').value); $('eAmt').value = d?.amount ?? ''; $('eOrd').value = d?.orders || ''; $('eNav').value = d?.adNaver || ''; $('eMeta').value = d?.adMeta || ''; });
+$('salesFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!mine()) return toast('CSV 불러오기는 PRO 내 가게 화면에서 씁니다');
+  const { rows, errors } = D.salesFromCSV(await f.text()), old = readRec().sales, have = new Set(old.map(d => d.date));
+  const seen = new Set(), dupIn = rows.filter(r => seen.has(r.date) || !seen.add(r.date)).length, overlap = [...seen].filter(d => have.has(d)).length;
+  if (!rows.length) { $('csvMsg').textContent = errors.slice(0, 3).join(' ') || '읽을 줄이 없습니다.'; return; }
+  const msg = `${seen.size}일 읽음${overlap ? ` · 이미 있는 날짜 ${overlap}일은 새 값으로 바뀜` : ''}${dupIn ? ` · 파일 안 같은 날짜 ${dupIn}줄은 아래 줄 값 사용` : ''}${errors.length ? ` · 못 읽은 줄 ${errors.length}개` : ''}`;
+  if (!confirm(msg + '\n\n불러올까요?')) { $('csvMsg').textContent = '불러오기를 취소했습니다.'; return; }
+  writeSales(D.mergeSales(old, rows.map(r => ({ ...r, ad: r.ad || !!old.find(o => o.date === r.date)?.ad }))));
+  $('csvMsg').textContent = msg + (errors.length ? ' (' + errors.slice(0, 2).join(' ') + ')' : ''); render();
+};
+$('salesExport').onclick = () => { const s = src(); if (!s.days.length) return toast('저장할 기록이 없습니다'); download(`매출_${s.mine ? today() : '예시'}.csv`, D.salesToCSV(s.days)); };
+$('salesTemplate').onclick = () => download('매출_양식.csv', D.toCSV([D.SALES_HEAD, ['2026-12-01', '1250000', '98', '60000', '40000']]));
+$('postFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!mine()) return toast('게시물 CSV는 PRO 내 가게 화면에서 불러옵니다');
+  const { rows, errors } = D.postsFromCSV(await f.text()), old = readJSON(POSTS, []), have = new Set(old.map(D.postKey));
+  if (!rows.length) { $('postMsg').textContent = errors.slice(0, 3).join(' ') || '읽을 줄이 없습니다.'; return; }
+  const keys = new Set(rows.map(D.postKey)), overlap = [...keys].filter(k => have.has(k)).length, dupIn = rows.length - keys.size;
+  const msg = `게시물 ${keys.size}건 읽음${overlap ? ` · 이미 있는 게시물 ${overlap}건은 새 값으로 바뀜` : ''}${dupIn ? ` · 파일 안 중복 ${dupIn}줄 합침` : ''}${errors.length ? ` · 못 읽은 줄 ${errors.length}개` : ''}`;
+  if (!confirm(msg + '\n\n불러올까요?')) { $('postMsg').textContent = '불러오기를 취소했습니다.'; return; }
+  localStorage.setItem(POSTS, JSON.stringify(D.mergePosts(old, rows)));
+  $('postMsg').textContent = msg + (errors.length ? ' (' + errors.slice(0, 2).join(' ') + ')' : ''); render();
+};
+const postsCSV = posts => D.toCSV([D.POSTS_HEAD, ...D.sortLatest(posts).map(p => [p.date, p.channel, p.account, p.kind, p.title, (p.tags || []).join(' '), p.likes, p.comments, p.views, p.url])]);
+$('postExport').onclick = () => { const s = src(); if (!s.posts.length) return toast('저장할 게시물이 없습니다'); download(`게시물_${s.mine ? today() : '예시'}.csv`, postsCSV(s.posts)); };
+$('postTemplate').onclick = () => download('게시물_양식.csv', D.toCSV([D.POSTS_HEAD, ['2026-12-01', 'Instagram', '@계정이름', '', '팬케이크 단면 릴스', '#성수맛집 #성수브런치', '120', '8', '3400', 'https://www.instagram.com/p/…']]));
+
+// ---------- 화면 전체 ----------
+let lastSrc = null;
+function render() {
+  const s = src();
+  document.querySelectorAll('[data-src], #srcTag').forEach(t => { t.textContent = s.mine ? '내 가게' : '예시'; t.className = 'tag ' + (s.mine ? 'mine' : 'ex'); });
+  $('entryTag').textContent = s.mine ? '이 기기에 저장' : '체험 · 저장 안 됨'; $('entryTag').className = 'tag ' + (s.mine ? 'mine' : '');
+  ['salesFile', 'postFile'].forEach(id => { $(id).disabled = !s.mine; $(id).parentElement.title = s.mine ? '' : 'PRO 내 가게 화면에서 씁니다'; $(id).parentElement.style.opacity = s.mine ? 1 : .5; });
+  if (!$('eDate').value || lastSrc !== s.mine) $('eDate').value = s.end;
+  lastSrc = s.mine;
+  const { cur, prev } = drawKpi(s);
+  drawChart(s, cur); drawChannels(cur, prev); drawAds(s, cur); drawViral(s); drawSeeding(s); drawReport(s);
+}
+
+// 신청 버튼이 신청 종류를 고르게(기존 기능)
+document.addEventListener('click', e => { const a = e.target.closest('[data-type]'); if (a) $('fType').value = a.dataset.type; });
+$('ask').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $(id).value.trim(), t = $('fType').options[$('fType').selectedIndex].text;
+  const body = `신청 종류: ${t}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate') || '아무 때나'} ${v('fTime')}\n\n${v('fMsg')}`;
+  location.href = `mailto:alex@foodtrend.news?subject=${encodeURIComponent('[MKT IN SEOUL] ' + t)}&body=${encodeURIComponent(body)}`;
+});
+
+// 기본기 체크리스트(기존 저장 키 mkt-basics 유지)
+const BASICS = [['PLACE', '플레이스 기본 정보 빈칸 0개', '영업시간·휴무일·메뉴와 가격·주차·예약 여부.'], ['PHOTO', '대표 사진 다섯 장', '대표 메뉴, 외관, 내부 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'], ['SEARCH ★', '손님이 검색하는 말 알기', '"성수 브런치"처럼 찾는 말을 소개글과 메뉴 이름에.'], ['REVIEW', '리뷰에 모두 답하기', '칭찬엔 짧게, 불만엔 사과와 바꾼 점을.'], ['MENU', '대표 메뉴 하나로 기억되기', '사진·소개·메뉴판 맨 위를 같은 메뉴로.'], ['RETURN', '다시 오게 하는 장치', '알림받기·쿠폰·스탬프 중 하나를 계산대에서 권하기.'], ['SNS', '인스타그램 프로필 정리', '동네·대표 메뉴·영업시간·예약 링크.'], ['RECORD ★', '매일 매출, 매주 같은 날 숫자 적기', '매출·광고비·재고를 적어야 무엇이 효과 있었는지 압니다.']];
+const done = new Set(readJSON('mkt-basics', []));
+function drawBasics() {
+  $('basicCards').innerHTML = BASICS.map(([e, t, p], i) => `<label class="${done.has(i) ? 'done' : ''}"><input type="checkbox" data-i="${i}"${done.has(i) ? ' checked' : ''}><span><small class="note">${e}</small><b>${t}</b>${p}</span></label>`).join('');
+  $('scoreText').textContent = `${done.size} / 8`; $('scoreBar').style.width = done.size / 8 * 100 + '%';
+}
+$('basicCards').addEventListener('change', e => { const i = +e.target.dataset.i; e.target.checked ? done.add(i) : done.delete(i); localStorage.setItem('mkt-basics', JSON.stringify([...done])); drawBasics(); });
+drawBasics();
+
+const saved = readJSON(REPORT, {}); if (saved.store) { $('dmStore').value = saved.store; $('repStore').value = saved.store; }
+render(); checkSub();
 </script></body></html>

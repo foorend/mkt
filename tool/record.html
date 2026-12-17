@@ -5,9 +5,11 @@
 <link rel="stylesheet" href="tool.css"></head><body><div class="wrap">
 <header><a href="../#tool-record">← MKT IN SEOUL</a><small>PRO · 매출·재고 기록</small></header>
 
-<section id="gate" class="gate" hidden><h1>PRO 코드를 넣어 주세요</h1><p class="note">PRO 신청 후 받은 코드입니다. 한 번 넣으면 이 기기에서는 다시 묻지 않습니다.</p>
-<form id="gateForm"><label>코드<input id="code" type="password" autocomplete="off" required></label><button class="btn">열기</button><p id="gateMsg" class="warn" role="alert"></p></form>
-<p class="note"><a href="../#book">코드가 없다면 PRO 신청</a></p></section>
+<section id="gate" class="gate" hidden><h1>PRO 이용권을 넣어 주세요</h1><p class="note">PRO 월 구독(100,000원)을 신청하면 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 만료되면 갱신 이용권을 넣어 주세요.</p>
+<form id="gateForm"><label>이용권<input id="code" type="text" autocomplete="off" spellcheck="false" required></label><button class="btn">열기</button><p id="gateMsg" class="warn" role="alert"></p></form>
+<p class="note"><a href="../#pro">이용권이 없다면 PRO 월 구독 신청</a></p>
+<p class="note">잠겨 있어도 이 기기에 입력해 둔 기록은 지워지지 않습니다. <button class="del" id="gateBackup" type="button">기록 백업 파일 저장</button></p></section>
+<p class="note" id="subNote"></p>
 
 <section id="app" hidden>
 <div class="tabs" role="tablist"><button data-t="sales" aria-pressed="true">매출 입력</button><button data-t="stock" aria-pressed="false">재고 입력</button><button data-t="dash" aria-pressed="false">한눈에</button></div>
@@ -48,7 +50,7 @@ document.querySelector('.tabs').onclick = e => { const b = e.target.closest('but
 $('sDate').value = $('kDate').value = today();
 $('salesForm').onsubmit = e => { e.preventDefault();
   const r = { date: $('sDate').value, amount: +$('sAmt').value, orders: +$('sOrd').value || 0, ad: $('sAd').checked };
-  db.sales = db.sales.filter(s => s.date !== r.date).concat(r).sort((a, b) => a.date < b.date ? 1 : -1); save();
+  db.sales = db.sales.filter(s => s.date !== r.date).concat({ ...db.sales.find(s => s.date === r.date), ...r }) // 대시보드에서 넣은 광고비(adNaver·adMeta) 유지.sort((a, b) => a.date < b.date ? 1 : -1); save();
   $('sAmt').value = $('sOrd').value = ''; $('sAd').checked = false; toast('저장했습니다'); draw(); };
 $('itemForm').onsubmit = e => { e.preventDefault(); const n = $('iName').value.trim();
   if (db.items.some(i => i.name === n)) return toast('이미 있는 품목입니다');
@@ -76,7 +78,7 @@ function draw() {
   $('stockTable').innerHTML = '<tr><th>품목</th><th>남은 양</th><th>주 사용량</th><th>소진 예상</th><th></th></tr>' + (st.map(s =>
     `<tr><td>${esc(s.name)}</td><td>${s.left ?? '—'} ${esc(s.unit)}</td><td>${s.weekly == null ? '—' : +s.weekly.toFixed(1) + ' ' + esc(s.unit)}</td><td class="${s.daysLeft != null && s.daysLeft <= 7 ? 'warn' : ''}">${s.daysLeft == null ? '—' : Math.floor(s.daysLeft) + '일'}</td><td><button class="del" data-del-item="${esc(s.name)}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">재고 품목이 없습니다.</td></tr>');
 }
-$('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' })); a.download = `매출재고_${today()}.json`; a.click(); };
+$('gateBackup').onclick = $('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' })); a.download = `매출재고_${today()}.json`; a.click(); };
 $('imp').onchange = async e => { try { const v = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(v.sales) || !Array.isArray(v.items) || !Array.isArray(v.counts)) throw 0;
   if (confirm('지금 기록을 백업 파일 내용으로 바꿀까요?')) { db = v; save(); draw(); toast('불러왔습니다'); } } catch { toast('백업 파일이 아닙니다'); } e.target.value = ''; };
 </script></body></html>
