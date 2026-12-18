@@ -45,6 +45,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeri
 tr.blur td,.lk{filter:blur(4px);user-select:none;-webkit-user-select:none;pointer-events:none}
 .cand.lk{cursor:default}.consent{display:flex!important;gap:8px;align-items:flex-start;font-weight:500!important;font-size:.82rem!important}.consent input{width:18px!important;height:18px;flex:none;margin-top:2px}
 .proform{display:grid;gap:9px;margin-top:10px}.proform .btn{width:100%}
+.choice{display:grid;gap:8px;margin-top:10px}.choice>div{border:1px solid #dde1ea;border-radius:10px;padding:10px 12px;font-size:.9rem}.choice .btn{margin-top:6px}
 @media(max-width:480px){.lockline .btn{width:100%}.cand{grid-template-columns:1fr}}
 .lockline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f2f5ff;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:.86rem;color:#344788}
 .naver{color:var(--naver)}.meta{color:var(--meta)}.card.metacard{border-top:4px solid var(--meta)}.card.navercard{border-top:4px solid var(--naver)}
@@ -78,6 +79,11 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 .ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:.82rem;padding:26px 0 40px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:9px;font-weight:700;font-size:.9rem;z-index:20}
 #report{display:none}
+[hidden]{display:none!important}
+.who{display:inline-flex;gap:6px;align-items:center;min-width:0}.who b{max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}
+button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:750}
+#authTabs{margin-bottom:8px}#authTabs button{flex:1}#authTabs{display:flex}
+@media(max-width:480px){#savePill.bad{display:inline-block}.who b{max-width:7em}.acct{gap:6px}#collect .row-actions{width:100%}#collect .row-actions .btn{flex:1}}
 @media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g2,.agency{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .btn{grid-column:1/-1}.hd nav{order:3;flex-basis:100%}.hd nav a{padding:8px 0 10px}}
 @media (max-width:480px){.wrap{width:calc(100% - 20px)}.card{padding:14px;border-radius:12px}.hero{padding:16px}.kpi b{font-size:1.25rem}.donut .ring{width:104px}.acct .pill,.hd .logo img{display:none}.two{grid-template-columns:1fr}.agency{padding:16px}.shead .seg{width:100%}.shead .seg button{flex:1}}
 @media print{
@@ -92,11 +98,11 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <header class="hd"><div class="wrap">
 <a class="logo" href="#top"><img src="art/foorend-original.png" alt="FOOREND" width="64" height="32">MKT IN SEOUL</a>
 <nav aria-label="주 메뉴"><a href="#summary">주간 요약</a><a href="#ads">광고</a><a href="#viral">바이럴</a><a href="#seeding">시딩</a><a href="#report-card">성적표</a><a href="#basics">기본기</a><a href="#pro">PRO</a><a href="#agency">대행</a></nav>
-<div class="acct"><span class="pill" id="subPill">확인 중</span><button class="btn sm" id="openCode" type="button">PRO 코드 열기</button><a class="btn sm pri" href="#pro">구독 신청</a></div>
+<div class="acct"><span id="authBox" class="who" hidden><button class="btn sm" id="loginBtn" type="button">로그인</button><span class="who" id="whoBox" hidden><b id="whoName"></b><button class="pill" id="savePill" type="button" hidden></button><button class="btn sm" id="logoutBtn" type="button">로그아웃</button></span></span><span class="pill" id="subPill">확인 중</span><button class="btn sm" id="openCode" type="button">PRO 코드 열기</button><a class="btn sm pri" href="#pro">구독 신청</a></div>
 </div></header>
 
 <main class="wrap" id="top">
-<div class="hero"><div><h1>내 가게 매출과 광고, 바이럴을 한 화면에서</h1><p>무료로 예시 매장을 둘러보고, PRO 월 100,000원 구독으로 내 가게 숫자를 넣어 씁니다. 네이버 플레이스 광고 대행은 별도입니다.</p></div>
+<div class="hero"><div><h1>내 가게 매출과 광고, 바이럴을 한 화면에서</h1><p>무료로 예시 매장을 둘러보고, PRO 월 200,000원 구독으로 내 가게 숫자를 넣어 씁니다. 네이버 플레이스 광고 대행은 별도입니다.</p></div>
 <div class="seg" id="mode" role="group" aria-label="데이터 선택"><button type="button" data-m="example" aria-pressed="true">예시 매장</button><button type="button" data-m="mine" aria-pressed="false">내 가게 · PRO</button></div></div>
 <p class="warnbox" id="modeNote" hidden></p>
 
@@ -145,6 +151,10 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <section class="sec" id="viral">
 <div class="shead"><div><h2>바이럴 대시보드<span class="tag ex" data-src>예시</span></h2><p>Instagram · YouTube 게시물을 자연·협찬·미확인으로 나눠 봅니다. 공개 반응 = 좋아요 + 댓글.</p></div></div>
 <div class="conn" id="viralConn"></div>
+<div class="card" id="collect" style="margin-top:10px" hidden><div class="row" style="flex-wrap:wrap"><h3>자동 수집 결과 <span class="tag mine">내 계정</span></h3>
+<div class="row-actions" style="margin:0"><button class="btn sm" type="button" id="igBtn">인스타그램 연결</button><button class="btn sm" type="button" id="collectRefresh">새로 고침</button></div></div>
+<p class="note" id="collectStatus" role="status"></p><div class="feed" id="collectList"></div>
+<p class="note">로그인한 계정 본인의 수집 목록이라 PRO가 아니어도 전부 보입니다. 바이럴·시딩·성적표 분석에 넣어 보는 것은 PRO 내 가게 화면에서 됩니다. 이름이 같은 다른 가게 글이 섞일 수 있으니 링크를 열어 확인하세요.</p></div>
 <div class="grid g4" id="viralKpi" style="margin-top:10px"></div>
 <div class="grid g2" style="margin-top:14px">
 <div class="card"><div class="row" style="flex-wrap:wrap"><h3>주별 언급 수 <small class="note">최근 8주</small></h3>
@@ -217,14 +227,21 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <section class="sec" id="pro">
 <div class="shead"><div><h2>PRO 월 구독</h2><p>예시 화면은 무료입니다. 내 가게 숫자를 넣어 쓰려면 PRO가 필요합니다.</p></div></div>
 <div class="grid g21">
-<div class="card price"><span class="tag">PRO</span><div style="margin:8px 0"><b>월 100,000원</b> <span class="note">1개월 이용권</span></div>
+<div class="card price"><span class="tag">PRO</span><div style="margin:8px 0"><b>월 200,000원</b> <span class="note">1개월 이용권</span></div>
+<p class="note" style="margin:0">출시 알림을 사전 신청한 분은 첫 달만 100,000원(50%)이고, 2개월차부터 월 200,000원입니다. <a class="link" href="#early">사전 신청</a></p>
 <ul><li>매일 매출·주문·광고비 입력과 기간 비교, 매출 CSV 불러오기·저장</li><li>인스타그램·유튜브 게시물 CSV로 바이럴 대시보드와 협찬 전후 비교</li><li>시딩 후보·제안 메시지·협찬 진행 상태 저장</li><li>주간·월간 성적표 PDF, 메타 광고 예시 표 전체</li>
 <li id="tool-record"><a class="link" href="tool/record.html">매출·재고 기록</a> · <a class="link" href="tool/keyword.html" id="tool-keyword">검색어 만들기</a> 도구</li></ul>
 <p class="note">결제 연결 전이라 신청을 받고 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 이용권은 이 기기 브라우저에 저장되고, 만료 전에 갱신 이용권을 넣으면 남은 기간 뒤로 한 달이 이어집니다. 만료돼도 입력한 기록은 지워지지 않습니다.</p>
 <div class="row-actions"><button class="btn" type="button" data-open-code>이용권 넣기</button></div>
 <h3 style="margin-top:14px">내 구독 상태</h3><p id="subDetail" class="hint"></p>
-<p class="note">입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.</p></div>
-<div class="card"><h3>PRO 월 구독 신청 <span class="tag">월 100,000원</span></h3><small>네이버 플레이스 광고 대행과 별개인 신청입니다.</small>
+<div id="billBox" hidden><h3 style="margin-top:14px">카드 자동결제 <span class="tag">테스트</span></h3><p class="hint" id="billState"></p>
+<div class="row-actions"><button class="btn pri" type="button" id="billStart">카드 등록하고 월 200,000원 자동결제</button><button class="btn" type="button" id="billCancel" hidden>자동결제 해지</button></div>
+<p class="note">토스페이먼츠 테스트 결제라 실제 돈이 나가지 않습니다. 결제가 확인되면 이 계정의 PRO가 30일 열리고, 끝나기 하루 전에 다음 달을 결제합니다. 해지하면 이미 결제한 기간까지 쓰고 그 뒤로는 결제하지 않습니다. 오른쪽 신청 폼도 그대로 쓸 수 있습니다.</p></div>
+<p class="note" id="storeNote">입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.</p></div>
+<div class="card"><h3>PRO 월 구독 신청</h3><small>네이버 플레이스 광고 대행과 별개인 신청입니다. 신청 방법을 골라 주세요.</small>
+<div class="choice" role="group" aria-label="PRO 신청 방법">
+<div><b>1. 일반 구독 신청</b> · 월 200,000원<br><span class="note">아래 폼으로 보내면 운영자가 확인한 뒤 이용권을 보내 드립니다.</span></div>
+<div><b>2. 출시 알림 사전 신청</b> · 첫 달 100,000원, 2개월차부터 월 200,000원<br><span class="note">이메일만 받는 별도 폼입니다. 신청만으로 결제되거나 구독이 시작되지 않습니다.</span><br><a class="btn sm" href="#early" id="toEarly">사전 신청 폼 열기</a></div></div>
 <form class="form proform" id="proAsk">
 <label>가게 이름<input id="pName" required></label>
 <label>연락처(전화 또는 이메일)<input id="pTel" required></label>
@@ -234,6 +251,20 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <button class="btn pri" type="submit">PRO 구독 신청 보내기</button>
 <p class="note">보내기를 누르면 메일 앱이 열립니다. 메일 앱에서 한 번 더 보내기를 눌러야 접수됩니다 · alex@foodtrend.news</p></form></div>
 </div></section>
+
+<!-- 출시 알림 사전 신청: #early 주소로 열린다. 이메일만 받는다 -->
+<section class="sec" id="early" hidden>
+<div class="shead"><div><h2>PRO 출시 알림 사전 신청</h2><p>PRO 결제가 열리면 이메일로 알려 드립니다. 사전 신청한 분은 첫 달 100,000원(50%)이고, 2개월차부터 월 200,000원입니다.</p></div></div>
+<div class="card" style="max-width:560px">
+<form class="form proform" id="earlyForm" novalidate>
+<label>이메일<input id="eEmail" type="email" autocomplete="email" inputmode="email" required></label>
+<div class="note" id="earlyPolicy"><b>[선택] 개인정보 수집·이용 동의</b><br>· 받는 항목: 이메일 주소 하나<br>· 이용하는 곳과 목적: 푸렌드(FOOREND)가 PRO 출시 안내와 첫 달 할인 신청 확인에만 씁니다.<br>· 보관 기간: 신청일부터 90일 안에 파기합니다.<br>· 철회: alex@foodtrend.news로 요청하면 바로 지웁니다.<br>동의하지 않아도 무료 예시와 일반 구독 신청은 그대로 쓸 수 있습니다. 다만 이 사전 신청은 동의해야 접수됩니다.</div>
+<label class="consent"><input type="checkbox" id="eAgree"> 위 내용을 읽고 이메일 수집·이용에 동의합니다.</label>
+<p class="note">신청만으로 결제되거나 자동 구독이 시작되지 않습니다. 할인 첫 달도 결제가 열린 뒤 직접 결제해야 시작됩니다.</p>
+<button class="btn pri" type="submit" id="earlySend">사전 신청 보내기</button>
+<p class="note" id="earlyMsg" role="status"></p>
+<div id="earlyMail" hidden><p class="note">온라인 접수가 되지 않았습니다. 메일로 신청하려면 아래 버튼을 눌러 메일 앱을 열고, 메일 앱에서 보내기를 눌러 주세요.</p><button class="btn" type="button" id="earlyMailBtn">메일로 직접 신청하기</button></div>
+</form></div></section>
 
 <!-- 대행 문의 (기존 폼 유지) -->
 <section class="sec" id="agency">
@@ -256,11 +287,26 @@ dialog textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;
 <p class="note" id="codeMsg" role="alert"></p><p class="note" id="legacyNote" hidden>예전 PRO 코드는 월 구독으로 바뀌면서 더 이상 열리지 않습니다. 운영자에게 월 이용권을 요청해 주세요. 이 기기에 입력해 둔 기록은 그대로 있습니다.</p>
 <div class="row-actions"><button class="btn pri" type="submit" value="save">등록</button><button class="btn" type="button" id="dlgClose">닫기</button><a class="btn" href="#pro" id="dlgApply">구독 신청</a></div></form></dialog>
 
+<dialog id="authDlg"><h3 style="margin-top:0">MKT IN SEOUL 계정</h3>
+<div class="seg" id="authTabs" role="group" aria-label="로그인 또는 회원가입"><button type="button" data-t="login" aria-pressed="true">로그인</button><button type="button" data-t="signup" aria-pressed="false">회원가입</button></div>
+<form class="form proform" id="authForm" novalidate>
+<label>이메일<input id="aEmail" type="email" autocomplete="email" inputmode="email" required></label>
+<label>비밀번호 (8자 이상)<input id="aPass" type="password" minlength="8" autocomplete="current-password" required></label>
+<div id="signupOnly" class="proform" style="margin:0" hidden>
+<label>매장 이름<input id="aStore" maxlength="40" placeholder="예: 유미분김밥 당산 본점"></label>
+<label>수집 검색어<input id="aQuery" maxlength="60" placeholder="예: 유미분김밥 당산"></label>
+<p class="note" style="margin:0">계정 하나에 매장 하나입니다. 유튜브는 이 검색어로 공개 영상을 모읍니다. 다른 매장은 다른 계정으로 가입하세요.</p>
+<label class="consent"><input type="checkbox" id="aAgree"> 로그인과 수집 결과 저장을 위해 이메일·매장 이름·검색어를 받습니다. 삭제는 alex@foodtrend.news로 요청할 수 있습니다. 동의합니다.</label></div>
+<p class="note" id="authMsg" role="alert"></p>
+<div class="row-actions"><button class="btn pri" type="submit" id="authSubmit">로그인</button><button class="btn" type="button" id="authClose">닫기</button></div>
+<p class="note" style="margin:0">공용 기기에서는 다 쓴 뒤 꼭 로그아웃하세요. 로그인한 매장 기록은 이 기기에 남기지 않습니다.</p></form></dialog>
+
 <div id="report"></div>
 
 <script type="module">
 import * as D from './tool/dash.js';
-import { access, register, statusInfo, LEGACY_KEY } from './subscription/access.js';
+import { access, register, statusInfo, LEGACY_KEY, PRICE, EARLY_PRICE } from './subscription/access.js';
+import * as C from './tool/cloud.js';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -277,34 +323,57 @@ const EX_END = '2026-12-13';
 const EX = { days: D.exampleDays(EX_END), posts: D.examplePosts(EX_END), seeding: {} };
 const REC = 'mkt-record', POSTS = 'mkt-posts', SEED = 'mkt-seeding', REPORT = 'mkt-report';
 const readRec = () => { const r = readJSON(REC, null); return r && Array.isArray(r.sales) ? r : { items: [], counts: [], ...(r || {}), sales: [] }; };
-const writeSales = sales => { const r = readRec(); r.sales = sales; localStorage.setItem(REC, JSON.stringify(r)); }; // 재고(items·counts)는 그대로 둔다
+// 로그인(서버 있는 배포만)하면 매장 데이터는 계정(sync.data)에만 쓰고 이 기기 저장소는 건드리지 않는다.
+const api = C.client();
+let auth = { available: false, user: null }, sync = null, collected = [], conns = null;
+const cloudOn = () => !!(auth.user && sync);
+const writeSales = sales => { if (cloudOn()) return sync.change(d => { d.sales = sales; }); const r = readRec(); r.sales = sales; localStorage.setItem(REC, JSON.stringify(r)); }; // 재고(items·counts)는 그대로 둔다
+const writePosts = posts => cloudOn() ? sync.change(d => { d.posts = posts; }) : localStorage.setItem(POSTS, JSON.stringify(posts));
+const saveStore = v => { if (cloudOn()) return sync.change(d => { d.store = v; }); const r = readJSON(REPORT, {}); r.store = v; localStorage.setItem(REPORT, JSON.stringify(r)); };
 
 let sub = { ok: false, status: 'none' }, mode = 'example', N = 7, repN = 7, logo = '';
+let bill = null; // GET /api/billing 결과 + uid(받을 때 로그인한 계정). 서버에 토스 테스트 키가 없으면 enabled: false
 const mine = () => mode === 'mine' && sub.ok;
 function src() {
+  if (mine() && cloudOn()) return { days: sync.data.sales, posts: D.mergePosts(collected, sync.data.posts), seeding: sync.data.seeding, end: today(), mine: true, cloud: true };
   return mine() ? { days: readRec().sales, posts: readJSON(POSTS, []), seeding: readJSON(SEED, {}), end: today(), mine: true }
     : { days: EX.days, posts: EX.posts, seeding: EX.seeding, end: EX_END, mine: false };
 }
 
 // ---------- 구독 ----------
+// 로그인한 계정의 PRO는 서버(운영자) 승인 기간으로만 열린다. 이용권 문자열은 로그인하지 않은 이 기기 전용이다.
+const SERVER_LOCK = { expired: ['PRO 만료', 'bad'], revoked: ['PRO 중지', 'bad'], scheduled: ['PRO 시작 전', 'off'], unknown: ['확인 못 함', 'off'] };
+const subInfo = r => r.source !== 'server' ? statusInfo(r)
+  : r.ok ? { tone: 'on', label: 'PRO 승인됨', detail: `운영자가 이 계정을 PRO로 승인했습니다(${C.syncText(r.expMs)}까지).` }
+  : { tone: (SERVER_LOCK[r.status] || [, 'off'])[1], label: (SERVER_LOCK[r.status] || ['무료 예시'])[0],
+    detail: `${C.proText(conns)}. 로그인한 계정의 PRO는 구독 신청 뒤 운영자가 서버에서 승인하면 켜집니다.` };
+// 계정 데이터(sync)를 못 불러왔거나 연결 상태를 못 받았으면 열지 않는다.
+let subTimer = 0;
 async function checkSub() {
-  sub = await access(localStorage);
-  const info = statusInfo(sub);
+  clearTimeout(subTimer);
+  const u = auth.user;
+  const r = u ? (sync ? C.serverAccess(conns) : { ok: false, status: 'unknown', source: 'server' }) : await access(localStorage);
+  if (auth.user !== u) return; // 기다리는 사이 로그아웃·계정 변경
+  sub = r;
+  if (sub.ok && sub.source === 'server') subTimer = setTimeout(checkSub, Math.min(sub.expMs - Date.now() + 1000, 2 ** 31 - 1)); // 승인 기간이 끝나면 화면에서도 잠금
+  const info = subInfo(sub);
   $('subPill').textContent = info.label; $('subPill').className = 'pill ' + info.tone;
   $('subDetail').textContent = info.detail; $('dlgStatus').textContent = info.detail;
-  $('legacyNote').hidden = !(localStorage.getItem(LEGACY_KEY) && !sub.ok);
-  $('codeIn').disabled = sub.status === 'unconfigured';
-  $('codeForm').querySelector('[type=submit]').disabled = sub.status === 'unconfigured';
+  $('legacyNote').hidden = !(localStorage.getItem(LEGACY_KEY) && !sub.ok && !auth.user);
+  $('codeIn').disabled = sub.status === 'unconfigured' || !!auth.user;
+  $('codeForm').querySelector('[type=submit]').disabled = sub.status === 'unconfigured' || !!auth.user;
   if (mode === 'mine' && !sub.ok) showModeNote();
+  if (auth.user && bill?.enabled && bill.uid !== auth.user.id) refreshBill(); else drawBill();
   render();
 }
 function showModeNote() {
   const n = $('modeNote');
   if (mode !== 'mine' || sub.ok) { n.hidden = true; return; }
-  const info = statusInfo(sub);
+  const info = subInfo(sub);
   n.hidden = false;
-  n.textContent = sub.status === 'expired' ? `PRO 구독이 만료되어 내 가게 화면을 잠갔습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`
-    : `내 가게 화면은 PRO 월 구독 이용자만 열 수 있습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`;
+  n.textContent = (sub.status === 'expired' ? `PRO 구독이 만료되어 내 가게 화면을 잠갔습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`
+    : `내 가게 화면은 PRO 월 구독 이용자만 열 수 있습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`)
+    + (auth.user ? ' 자동 수집 결과는 바이럴 구역의 "자동 수집 결과"에서 볼 수 있습니다.' : '');
 }
 const openDlg = () => { $('codeMsg').textContent = ''; $('codeDlg').showModal(); };
 $('openCode').onclick = openDlg;
@@ -313,10 +382,11 @@ $('dlgClose').onclick = () => $('codeDlg').close();
 $('dlgApply').addEventListener('click', () => $('codeDlg').close());
 $('codeForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const r = await register($('codeIn').value, localStorage);
+  if (auth.user) { $('codeMsg').textContent = '로그인한 계정은 운영자가 서버에서 PRO를 승인하면 켜집니다. 이용권 문자열은 로그인하지 않은 이 기기 전용입니다.'; return; }
+  const r = await register($('codeIn').value.trim(), localStorage);
   if (r.renewed) { $('codeIn').value = ''; $('codeDlg').close(); toast('이용권을 등록했습니다'); mode = 'mine'; setPressed('mode', 'm', 'mine'); await checkSub(); return; }
   const why = { '고객 불일치': '이미 다른 가게의 이용권이 이 기기에 등록돼 있습니다. 운영자에게 문의해 주세요.', '기존보다 짧은 기간': '지금 등록된 이용권보다 기간이 짧아 바꾸지 않았습니다.' }[r.reason];
-  $('codeMsg').textContent = why || statusInfo(r).detail;
+  $('codeMsg').textContent = why || subInfo(r).detail;
 });
 
 function setPressed(id, key, val) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[key] === String(val)))); }
@@ -341,7 +411,7 @@ function drawKpi(s) {
     + cell('객단가', cur.ticket == null ? '—' : won(cur.ticket) + '원', cur.ticket == null ? '<small class="note">주문 수를 적은 날이 없음</small>' : delta(cur.ticket, prev.ticket))
     + cell('매출 대비 광고비', cur.ratio == null ? '—' : pct(cur.ratio, 2), delta(cur.ratio, prev.ratio, { pp: true, invert: true }));
   const from = D.fromDay(D.toDay(s.end) - N + 1);
-  $('rangeText').textContent = `${s.mine ? '내 가게 · 이 기기 기록' : '성수식탁(가상 매장) · 가상 데이터'} · ${md(from)} – ${md(s.end)} · 기록 ${cur.recorded}/${N}일 · 직전 ${N}일 대비`;
+  $('rangeText').textContent = `${s.cloud ? `${auth.user.store || '내 가게'} · 계정 기록` : s.mine ? '내 가게 · 이 기기 기록' : '성수식탁(가상 매장) · 가상 데이터'} · ${md(from)} – ${md(s.end)} · 기록 ${cur.recorded}/${N}일 · 직전 ${N}일 대비`;
   return { cur, prev };
 }
 function drawChart(s, cur) {
@@ -406,7 +476,9 @@ function drawViral(s) {
   const posts = s.posts, cur = D.inWindow(posts, s.end, N), prev = D.inWindow(posts, s.end, N, N);
   const k = D.countKinds(cur), kp = D.countKinds(prev), react = l => l.reduce((a, p) => a + D.reaction(p), 0);
   const sales = D.comparePeriods(s.days, s.end, N);
-  $('viralConn').innerHTML = s.mine ? '<span>Instagram API 연결 안 됨</span><span>YouTube API 연결 안 됨</span><span>게시물은 CSV로 불러옵니다</span>'
+  const cb = s.cloud && C.connBadges(conns);
+  $('viralConn').innerHTML = s.cloud ? `<span>${esc(cb.instagram)}</span><span>${esc(cb.youtube)}</span><span>자동 수집 ${collected.length}건 + CSV ${sync.data.posts.length}건</span>`
+    : s.mine ? '<span>Instagram API 연결 안 됨</span><span>YouTube API 연결 안 됨</span><span>게시물은 CSV로 불러옵니다</span>'
     : '<span>예시 · 가상 계정과 게시물</span><span>Instagram·YouTube API 연결 안 됨</span>';
   const cell = (label, val, d) => `<div class="card kpi"><small>${label}</small><b>${val}</b>${d}</div>`;
   $('viralKpi').innerHTML = !posts.length ? `<div class="card" style="grid-column:1/-1"><p class="note" style="margin:0">아직 불러온 게시물이 없습니다. 아래 '게시물 CSV 불러오기'로 Instagram·YouTube 게시물 목록을 올리세요.</p></div>`
@@ -458,6 +530,7 @@ $('sponsorPick').onchange = () => drawViral(src());
 
 // ---------- 시딩 ----------
 let seedCands = [], seedSel = 0;
+const seedOf = (m, c) => m[D.accountKey(c)] || m[c.account];
 function drawSeeding(s) {
   const nat = s.posts.filter(p => p.kind === '자연').sort((a, b) => D.reaction(b) - D.reaction(a)).slice(0, 12), keep = $('seedSource').value;
   $('seedSource').innerHTML = nat.length ? nat.slice(0, vis(nat.length)).map((p, i) => `<option value="${i}">${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)} · 반응 ${won(D.reaction(p))}</option>`).join('') + (nat.length > vis(nat.length) ? `<option disabled>🔒 자연 게시물 ${nat.length - 1}건 더 · PRO</option>` : '') : '<option>자연 게시물 없음</option>';
@@ -465,15 +538,15 @@ function drawSeeding(s) {
   const src0 = nat[+$('seedSource').value || 0];
   if (!src0) { seedCands = []; $('seedReason').textContent = '자연으로 분류된 게시물이 있어야 후보를 찾을 수 있습니다.'; $('cands').innerHTML = ''; $('dm').value = ''; drawSeedTable(s); return; }
   $('seedReason').textContent = `${src0.date} · ${(src0.tags || []).join(' ')} · 좋아요 ${won(src0.likes)} + 댓글 ${won(src0.comments)}`;
-  const own = s.posts.filter(p => p.account === src0.account);
+  const own = s.posts.filter(p => p.account === src0.account && p.channel === src0.channel);
   seedCands = [{ account: src0.account, channel: src0.channel, author: true, posts: own.length, median: D.median(own.map(D.reaction)), shared: src0.tags || [], sponsored: own.filter(p => p.kind === '협찬').length },
     ...D.similarAccounts(s.posts, src0, 4)];
   if (seedSel >= vis(seedCands.length)) seedSel = 0;
   $('cands').innerHTML = seedCands.map((c, i) => i >= vis(seedCands.length) ? `<div class="cand lk" aria-hidden="true" inert><div><b>${mask(c.account)}</b> <small>유사 후보 · ${mask(c.channel)}</small><br><small>게시물 0건 · 반응 중앙값 000 · 공통 태그 ${mask(c.shared.join(' '))}</small></div></div>` : `<div class="cand" role="button" tabindex="0" data-i="${i}" aria-pressed="${i === seedSel}"><div><b>${esc(c.account)}</b> <small>${c.author ? '기존 작성자' : '유사 후보'} · ${esc(c.channel)}</small><br>
     <small>게시물 ${c.posts}건 · 반응 중앙값 ${won(c.median)}${c.author ? '' : ' · 공통 태그 ' + esc(c.shared.join(' '))}${c.sponsored ? ` · 협찬 ${c.sponsored}건` : ''}</small></div>
-    <select data-acc="${esc(c.account)}" aria-label="${esc(c.account)} 진행 상태">${['', ...D.SEED_STATUS].map(o => `<option${(s.seeding[c.account]?.status || '') === o ? ' selected' : ''} value="${o}">${o || '상태'}</option>`).join('')}</select></div>`).join('')
+    <select data-acc="${esc(D.accountKey(c))}" data-legacy="${esc(c.account)}" aria-label="${esc(c.channel)} ${esc(c.account)} 진행 상태">${['', ...D.SEED_STATUS].map(o => `<option${(seedOf(s.seeding, c)?.status || '') === o ? ' selected' : ''} value="${o}">${o || '상태'}</option>`).join('')}</select></div>`).join('')
     + (seedCands.length === 1 ? '<p class="note">같은 채널·같은 해시태그로 쓴 다른 계정이 아직 없습니다.</p>' : lockline('나머지 시딩 후보는 PRO에서 보입니다'));
-  $('seedSaveNote').textContent = s.mine ? '상태는 이 기기에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
+  $('seedSaveNote').textContent = s.cloud ? '상태는 계정에 저장됩니다.' : s.mine ? '상태는 이 기기에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
   $('cands').dataset.source = JSON.stringify({ title: src0.title, channel: src0.channel });
   writeDm(); drawSeedTable(s);
 }
@@ -484,7 +557,7 @@ function writeDm() {
 }
 function drawSeedTable(s) {
   const rows = Object.entries(s.seeding).filter(([, v]) => v.status).sort((a, b) => a[1].at < b[1].at ? 1 : -1);
-  $('seedTable').innerHTML = rows.length ? table(['계정', '상태', '바꾼 날'], rows.map(([a, v]) => [esc(a), esc(v.status), esc(v.at.slice(0, 10))]), vis(rows.length)) + (rows.length > 1 ? lockline('나머지 진행 상태는 PRO에서 보입니다') : '') : '<p class="note">아직 저장한 진행 상태가 없습니다. 후보 옆에서 상태를 고르세요.</p>';
+  $('seedTable').innerHTML = rows.length ? table(['계정', '상태', '바꾼 날'], rows.map(([a, v]) => [esc(a.replace(/^(Instagram|YouTube):/, '$1 · ')), esc(v.status), esc(v.at.slice(0, 10))]), vis(rows.length)) + (rows.length > 1 ? lockline('나머지 진행 상태는 PRO에서 보입니다') : '') : '<p class="note">아직 저장한 진행 상태가 없습니다. 후보 옆에서 상태를 고르세요.</p>';
 }
 $('seedSource').onchange = () => { seedSel = 0; drawSeeding(src()); };
 $('cands').addEventListener('click', e => { if (e.target.closest('select')) return; const c = e.target.closest('.cand'); if (!c || c.classList.contains('lk')) return; seedSel = +c.dataset.i; $('cands').querySelectorAll('.cand').forEach(x => x.setAttribute('aria-pressed', String(x === c))); writeDm(); });
@@ -492,11 +565,13 @@ $('cands').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key ==
 $('cands').addEventListener('change', e => {
   const sel = e.target.closest('select'); if (!sel) return; const s = src();
   if (!pro() && sel.closest('.cand')?.dataset.i !== '0') { drawSeeding(s); return; }
-  if (sel.value) s.seeding[sel.dataset.acc] = { status: sel.value, at: new Date().toISOString() }; else delete s.seeding[sel.dataset.acc];
-  if (s.mine) localStorage.setItem(SEED, JSON.stringify(s.seeding));
-  drawSeedTable(s); toast(s.mine ? '상태를 저장했습니다' : '예시라 저장하지 않았습니다');
+  // 같은 이름이라도 채널이 다르면 다른 계정: 상태 키는 '채널:계정'. 예전 키(계정만)는 새 키로 옮긴다.
+  const put = m => { delete m[sel.dataset.legacy]; if (sel.value) m[sel.dataset.acc] = { status: sel.value, at: new Date().toISOString() }; else delete m[sel.dataset.acc]; };
+  if (s.cloud) { sync.change(d => put(d.seeding)); s.seeding = sync.data.seeding; }
+  else { put(s.seeding); if (s.mine) localStorage.setItem(SEED, JSON.stringify(s.seeding)); }
+  drawSeedTable(s); toast(s.cloud ? '상태를 계정에 저장합니다' : s.mine ? '상태를 저장했습니다' : '예시라 저장하지 않았습니다');
 });
-$('dmStore').oninput = () => { writeDm(); const r = readJSON(REPORT, {}); r.store = $('dmStore').value; localStorage.setItem(REPORT, JSON.stringify(r)); if (!$('repStore').value) drawReport(src()); };
+$('dmStore').oninput = () => { writeDm(); saveStore($('dmStore').value); if (!$('repStore').value) drawReport(src()); };
 $('dmOffer').oninput = writeDm;
 $('copyDm').onclick = async () => { try { await navigator.clipboard.writeText($('dm').value); $('dmNote').textContent = '복사했습니다. 자동으로 보내지 않습니다.'; } catch { $('dm').select(); $('dmNote').textContent = '선택한 문구를 ⌘C 또는 Ctrl+C로 복사하세요.'; } };
 
@@ -543,14 +618,14 @@ function drawBE() {
   return r && ok ? $('beOut').textContent : '';
 }
 ['beSpend', 'beTicket', 'beVar'].forEach(id => $(id).addEventListener('input', drawBE));
-$('repStore').oninput = () => { const r = readJSON(REPORT, {}); r.store = $('repStore').value; localStorage.setItem(REPORT, JSON.stringify(r)); drawReport(src()); };
+$('repStore').oninput = () => { saveStore($('repStore').value); drawReport(src()); };
 $('repLogo').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 2e6) { toast('2MB 이하 이미지만 넣을 수 있습니다'); e.target.value = ''; return; } const fr = new FileReader(); fr.onload = () => { logo = fr.result; toast('로고를 넣었습니다'); }; fr.readAsDataURL(f); };
 $('printBtn').onclick = () => {
   if (!lastRep || needPro('성적표 PDF 저장·인쇄')) return;
   const be = drawBE();
   $('report').innerHTML = `<header><div><h1 style="margin:0;font-size:22px">${esc(lastRep.title)}</h1><small>${esc(lastRep.range)}</small></div>${logo ? `<img src="${logo}" alt="로고">` : ''}</header>`
     + lastRep.tbl + lastRep.notes.map(n => `<p>${esc(n)}</p>`).join('') + (be ? `<h3>광고비 손익분기</h3><p>${esc(be)} (광고비 ${won(+$('beSpend').value)}원 · 객단가 ${won(+$('beTicket').value)}원 · 변동비율 ${esc($('beVar').value)}%)</p>` : '')
-    + `<p style="font-size:11px;color:#555;margin-top:18px">MKT IN SEOUL · ${lastRep.s.mine ? '이 기기에 입력한 기록 기준' : '가상 예시 데이터 · 실제 성과 아님'} · 광고비율은 전체 매출 기준이며 광고가 만든 매출을 뜻하지 않습니다.</p>`;
+    + `<p style="font-size:11px;color:#555;margin-top:18px">MKT IN SEOUL · ${lastRep.s.cloud ? '계정에 입력한 기록과 자동 수집 결과 기준' : lastRep.s.mine ? '이 기기에 입력한 기록 기준' : '가상 예시 데이터 · 실제 성과 아님'} · 광고비율은 전체 매출 기준이며 광고가 만든 매출을 뜻하지 않습니다.</p>`;
   window.print();
 };
 
@@ -572,7 +647,7 @@ $('eDate').addEventListener('change', () => { const d = src().days.find(x => x.d
 $('salesFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (!mine()) return toast('CSV 불러오기는 PRO 내 가게 화면에서 씁니다');
-  const { rows, errors } = D.salesFromCSV(await f.text()), old = readRec().sales, have = new Set(old.map(d => d.date));
+  const { rows, errors } = D.salesFromCSV(await f.text()), old = src().days, have = new Set(old.map(d => d.date));
   const seen = new Set(), dupIn = rows.filter(r => seen.has(r.date) || !seen.add(r.date)).length, overlap = [...seen].filter(d => have.has(d)).length;
   if (!rows.length) { $('csvMsg').textContent = errors.slice(0, 3).join(' ') || '읽을 줄이 없습니다.'; return; }
   const msg = `${seen.size}일 읽음${overlap ? ` · 이미 있는 날짜 ${overlap}일은 새 값으로 바뀜` : ''}${dupIn ? ` · 파일 안 같은 날짜 ${dupIn}줄은 아래 줄 값 사용` : ''}${errors.length ? ` · 못 읽은 줄 ${errors.length}개` : ''}`;
@@ -585,12 +660,12 @@ $('salesTemplate').onclick = () => download('매출_양식.csv', D.toCSV([D.SALE
 $('postFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (!mine()) return toast('게시물 CSV는 PRO 내 가게 화면에서 불러옵니다');
-  const { rows, errors } = D.postsFromCSV(await f.text()), old = readJSON(POSTS, []), have = new Set(old.map(D.postKey));
+  const { rows, errors } = D.postsFromCSV(await f.text()), old = cloudOn() ? sync.data.posts : readJSON(POSTS, []), have = new Set(src().posts.map(D.postKey));
   if (!rows.length) { $('postMsg').textContent = errors.slice(0, 3).join(' ') || '읽을 줄이 없습니다.'; return; }
   const keys = new Set(rows.map(D.postKey)), overlap = [...keys].filter(k => have.has(k)).length, dupIn = rows.length - keys.size;
   const msg = `게시물 ${keys.size}건 읽음${overlap ? ` · 이미 있는 게시물 ${overlap}건은 새 값으로 바뀜` : ''}${dupIn ? ` · 파일 안 중복 ${dupIn}줄 합침` : ''}${errors.length ? ` · 못 읽은 줄 ${errors.length}개` : ''}`;
   if (!confirm(msg + '\n\n불러올까요?')) { $('postMsg').textContent = '불러오기를 취소했습니다.'; return; }
-  localStorage.setItem(POSTS, JSON.stringify(D.mergePosts(old, rows)));
+  writePosts(D.mergePosts(old, rows));
   $('postMsg').textContent = msg + (errors.length ? ' (' + errors.slice(0, 2).join(' ') + ')' : ''); render();
 };
 const postsCSV = posts => D.toCSV([D.POSTS_HEAD, ...D.sortLatest(posts).map(p => [p.date, p.channel, p.account, p.kind, p.title, (p.tags || []).join(' '), p.likes, p.comments, p.views, p.url])]);
@@ -602,17 +677,21 @@ let lastSrc = null;
 function render() {
   const s = src();
   document.querySelectorAll('[data-src], #srcTag').forEach(t => { t.textContent = s.mine ? '내 가게' : '예시'; t.className = 'tag ' + (s.mine ? 'mine' : 'ex'); });
-  $('entryTag').textContent = s.mine ? '이 기기에 저장' : '체험 · 저장 안 됨'; $('entryTag').className = 'tag ' + (s.mine ? 'mine' : '');
+  $('entryTag').textContent = s.cloud ? '계정에 저장' : s.mine ? '이 기기에 저장' : '체험 · 저장 안 됨';
+  $('storeNote').textContent = auth.user ? '로그인한 계정의 기록은 서버에 저장되고 이 기기에는 남기지 않습니다. 다른 기기에서도 같은 계정으로 로그인하면 이어집니다. 계정의 PRO는 운영자 승인으로 켜집니다.'
+    : '입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.';
+  drawCollect(); $('entryTag').className = 'tag ' + (s.mine ? 'mine' : '');
   ['salesFile', 'postFile'].forEach(id => { $(id).disabled = !s.mine; $(id).parentElement.title = s.mine ? '' : 'PRO 내 가게 화면에서 씁니다'; $(id).parentElement.style.opacity = s.mine ? 1 : .5; });
-  if (!$('eDate').value || lastSrc !== s.mine) $('eDate').value = s.end;
-  lastSrc = s.mine;
+  const who = s.cloud ? 'cloud:' + auth.user.id : s.mine;
+  if (!$('eDate').value || lastSrc !== who) $('eDate').value = s.end;
+  lastSrc = who;
   const { cur, prev } = drawKpi(s);
   drawChart(s, cur); drawChannels(cur, prev); drawAds(s, cur); drawViral(s); drawSeeding(s); drawReport(s);
 }
 
 // 신청 폼 두 개는 따로 보낸다: 하단 #ask = 네이버 플레이스 대행만, #pro 안 #proAsk = PRO 월 구독만.
 const mail = (subject, body) => { location.href = `mailto:alex@foodtrend.news?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
-const PLACE = '네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)', PRO_PLAN = 'PRO 월 구독 (월 100,000원)';
+const PLACE = '네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)', PRO_PLAN = `PRO 월 구독 (월 ${won(PRICE)}원)`;
 function goPro() { $('proAsk').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('pName').focus({ preventScroll: true }), 350); if (location.hash !== '#pro') history.replaceState(null, '', '#pro'); }
 // 상단 구독 신청·잠금 CTA·이용권 창의 신청 버튼은 모두 PRO 신청 폼으로 바로 간다(nav의 PRO 메뉴는 구역 맨 위로).
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#pro"]'); if (!a || a.closest('nav')) return; e.preventDefault(); goPro(); });
@@ -627,6 +706,43 @@ $('proAsk').addEventListener('submit', e => {
   toast('메일 앱에서 보내기를 눌러 주세요');
 });
 
+// 출시 알림 사전 신청(#early). POST /api/early {email, consent:true}에 { ok: true }가 돌아올 때만 접수됐다고 표시한다.
+// 서버가 없거나 실패하면 접수됐다고 하지 않고, 메일로 직접 신청하는 버튼을 보여 준다.
+const EARLY_PLAN = `PRO 출시 알림 사전 신청 (첫 달 ${won(EARLY_PRICE)}원, 2개월차부터 월 ${won(PRICE)}원)`;
+function openEarly(focus = true) {
+  $('early').hidden = false; $('early').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (focus) setTimeout(() => $('eEmail').focus({ preventScroll: true }), 350);
+}
+const earlyHash = () => { if (location.hash === '#early') openEarly(); };
+addEventListener('hashchange', earlyHash); earlyHash();
+document.addEventListener('click', e => { if (e.target.closest('a[href="#early"]') && location.hash === '#early') openEarly(); });
+const earlyEmail = () => $('eEmail').value.trim();
+const earlyValid = () => {
+  if (!$('eEmail').checkValidity() || !earlyEmail()) { $('earlyMsg').textContent = '이메일 주소를 확인해 주세요.'; $('eEmail').focus(); return false; }
+  if (!$('eAgree').checked) { $('earlyMsg').textContent = '사전 신청은 개인정보 수집·이용에 동의해야 접수됩니다.'; $('eAgree').focus(); return false; }
+  return true;
+};
+$('earlyForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('earlyMail').hidden = true;
+  if (!earlyValid()) return;
+  $('earlySend').disabled = true; $('earlyMsg').textContent = '보내는 중입니다.';
+  let ok = false;
+  try {
+    const res = await fetch('/api/early', { method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify({ email: earlyEmail(), consent: true }) });
+    const j = await res.json().catch(() => null);
+    ok = res.ok && j?.ok === true;
+  } catch { /* 서버 없음 */ }
+  $('earlySend').disabled = false;
+  if (ok) { $('earlyMsg').textContent = '사전 신청이 접수됐습니다. PRO 결제가 열리면 이 이메일로 알려 드립니다. 결제는 되지 않았습니다.'; $('earlyForm').reset(); return; }
+  $('earlyMsg').textContent = '접수되지 않았습니다.'; $('earlyMail').hidden = false;
+});
+$('earlyMailBtn').addEventListener('click', () => {
+  if (!earlyValid()) return;
+  mail('[MKT IN SEOUL] ' + EARLY_PLAN, `신청 종류: ${EARLY_PLAN}\n이메일: ${earlyEmail()}\n개인정보 수집·이용 동의(선택): 예 · 출시 안내와 첫 달 할인 확인 목적, 신청일부터 90일 안에 파기\n신청만으로 결제·자동 구독은 시작되지 않음`);
+  toast('메일 앱에서 보내기를 눌러야 접수됩니다');
+});
+
 // 기본기 체크리스트(기존 저장 키 mkt-basics 유지)
 const BASICS = [['PLACE', '플레이스 기본 정보 빈칸 0개', '영업시간·휴무일·메뉴와 가격·주차·예약 여부.'], ['PHOTO', '대표 사진 다섯 장', '대표 메뉴, 외관, 내부 자리, 가격 보이는 메뉴판, 가장 잘 나온 한 접시.'], ['SEARCH ★', '손님이 검색하는 말 알기', '"성수 브런치"처럼 찾는 말을 소개글과 메뉴 이름에.'], ['REVIEW', '리뷰에 모두 답하기', '칭찬엔 짧게, 불만엔 사과와 바꾼 점을.'], ['MENU', '대표 메뉴 하나로 기억되기', '사진·소개·메뉴판 맨 위를 같은 메뉴로.'], ['RETURN', '다시 오게 하는 장치', '알림받기·쿠폰·스탬프 중 하나를 계산대에서 권하기.'], ['SNS', '인스타그램 프로필 정리', '동네·대표 메뉴·영업시간·예약 링크.'], ['RECORD ★', '매일 매출, 매주 같은 날 숫자 적기', '매출·광고비·재고를 적어야 무엇이 효과 있었는지 압니다.']];
 const done = new Set(readJSON('mkt-basics', []));
@@ -634,9 +750,215 @@ function drawBasics() {
   $('basicCards').innerHTML = BASICS.map(([e, t, p], i) => `<label class="${done.has(i) ? 'done' : ''}"><input type="checkbox" data-i="${i}"${done.has(i) ? ' checked' : ''}><span><small class="note">${e}</small><b>${t}</b>${p}</span></label>`).join('');
   $('scoreText').textContent = `${done.size} / 8`; $('scoreBar').style.width = done.size / 8 * 100 + '%';
 }
-$('basicCards').addEventListener('change', e => { const i = +e.target.dataset.i; e.target.checked ? done.add(i) : done.delete(i); localStorage.setItem('mkt-basics', JSON.stringify([...done])); drawBasics(); });
+$('basicCards').addEventListener('change', e => { const i = +e.target.dataset.i; e.target.checked ? done.add(i) : done.delete(i);
+  if (cloudOn()) sync.change(d => { d.basics = [...done]; }); else localStorage.setItem('mkt-basics', JSON.stringify([...done])); drawBasics(); });
 drawBasics();
+
+// ---------- 계정 (Worker 배포에서만 보임) ----------
+// 로그인·로그아웃할 때 매장 이름·로고·후보 선택·체크리스트를 그 계정(또는 이 기기) 것으로 갈아 끼운다.
+function loadStoreFields() {
+  const store = cloudOn() ? (sync.data.store || auth.user.store) : readJSON(REPORT, {}).store || '';
+  $('dmStore').value = store; $('repStore').value = store; logo = ''; $('repLogo').value = ''; seedSel = 0;
+  $('seedSource').innerHTML = ''; $('sponsorPick').innerHTML = ''; $('csvMsg').textContent = ''; $('postMsg').textContent = ''; $('report').innerHTML = '';
+  ['eAmt', 'eOrd', 'eNav', 'eMeta', 'aEmail', 'aPass', 'aStore', 'aQuery', 'codeIn'].forEach(id => { $(id).value = ''; }); $('aAgree').checked = false;
+  done.clear(); (cloudOn() ? sync.data.basics : readJSON('mkt-basics', [])).forEach(i => done.add(i)); drawBasics();
+}
+const SAVE = { pending: ['저장 대기', 'warn'], saving: ['저장 중', 'warn'], saved: ['저장됨', 'on'], error: ['저장 실패 · 다시', 'bad'], stopped: ['저장 멈춤', 'bad'] };
+function showSave(st) { const [t, tone] = SAVE[st] || SAVE.saved; $('savePill').hidden = false; $('savePill').textContent = t; $('savePill').className = 'pill ' + tone; $('savePill').disabled = st !== 'error'; }
+$('savePill').onclick = () => sync?.flush().catch(saveFailed);
+function saveFailed(e) {
+  if (e.code === 'account' || e.status === 401) { toast(e.message); endSession(); recheck(); return; }
+  toast('저장하지 못했습니다: ' + e.message);
+}
+function drawAuth() {
+  $('authBox').hidden = !auth.available; $('loginBtn').hidden = !!auth.user; $('whoBox').hidden = !auth.user;
+  $('whoName').textContent = auth.user ? (auth.user.store || auth.user.email) : ''; $('whoName').title = auth.user?.email || '';
+  if (!auth.user) $('savePill').hidden = true;
+}
+async function startSession(user) {
+  endSession(true);
+  auth.user = user; drawAuth();
+  const s = C.createSync({ api, userId: user.id, onState: showSave, onError: saveFailed,
+    onMerged: posts => { collected = posts; toast('다른 기기에서 바뀐 내용과 합쳤습니다'); render(); } });
+  try { const r = await s.load(); if (auth.user?.id !== user.id) return s.stop(); sync = s; collected = r.posts; showSave('saved'); }
+  catch (e) { s.stop(); toast('계정 데이터를 불러오지 못했습니다: ' + e.message); if (e.status === 401) return endSession(); }
+  if (auth.user?.id !== user.id) return;
+  loadStoreFields();
+  await refreshConns(); if (auth.user?.id !== user.id) return; // 서버 승인 확인 뒤 잠금 여부를 정한다(실패하면 잠긴 채로)
+  if (sub.ok) { mode = 'mine'; setPressed('mode', 'm', 'mine'); showModeNote(); render(); }
+}
+function endSession(quiet) {
+  sync?.stop(); sync = null; auth.user = null; collected = []; conns = null;
+  sub = { ok: false, status: 'none' }; clearTimeout(subTimer); // 다음 계정에 이전 계정의 PRO가 남지 않게
+  if (quiet) return;
+  drawAuth(); mode = 'example'; setPressed('mode', 'm', 'example'); loadStoreFields(); showModeNote(); checkSub();
+}
+async function recheck() {
+  if (!auth.available) return;
+  const r = await C.detect(api); if (!r.available) return;
+  if ((r.user?.id || null) === (auth.user?.id || null)) return refreshConns(); // 같은 계정이면 승인 해지·만료만 다시 확인
+  if (auth.user) { toast('다른 창에서 로그인 상태가 바뀌어 화면을 새로 맞췄습니다'); endSession(); }
+  if (r.user) await startSession(r.user);
+}
+const bc = 'BroadcastChannel' in window ? new BroadcastChannel('mkt-auth') : null;
+if (bc) bc.onmessage = () => recheck();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
+window.addEventListener('beforeunload', e => { if (sync?.dirty) { sync.flush().catch(() => {}); e.preventDefault(); e.returnValue = ''; } });
+
+// 로그인·회원가입 창
+let authTab = 'login';
+function setAuthTab(t) {
+  authTab = t; setPressed('authTabs', 't', t); $('signupOnly').hidden = t !== 'signup'; $('authMsg').textContent = '';
+  $('authSubmit').textContent = t === 'signup' ? '가입하고 시작' : '로그인'; $('aPass').autocomplete = t === 'signup' ? 'new-password' : 'current-password';
+}
+$('authTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAuthTab(b.dataset.t); });
+$('loginBtn').onclick = () => { setAuthTab('login'); $('authDlg').showModal(); };
+$('authClose').onclick = () => $('authDlg').close();
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = { email: $('aEmail').value.trim(), password: $('aPass').value, store: $('aStore').value.trim(), query: $('aQuery').value.trim() }, up = authTab === 'signup';
+  const bad = C.checkSignup(f, up) || (up && !$('aAgree').checked ? '개인정보 수집에 동의해야 가입할 수 있습니다.' : '');
+  if (bad) { $('authMsg').textContent = bad; return; }
+  $('authSubmit').disabled = true; $('authMsg').textContent = up ? '가입하는 중…' : '로그인하는 중…';
+  try {
+    const r = up ? await api.signup(f) : await api.login({ email: f.email, password: f.password });
+    const user = C.validUser(r.user) || C.validUser((await api.me()).user);
+    if (!user) throw new Error('로그인 정보를 확인하지 못했습니다.');
+    $('aPass').value = ''; $('authDlg').close(); bc?.postMessage('auth');
+    toast(up ? '가입했습니다. 이 계정에 매장 기록이 저장됩니다' : '로그인했습니다');
+    await startSession(user);
+  } catch (err) { $('authMsg').textContent = err.message; }
+  finally { $('authSubmit').disabled = false; }
+});
+$('logoutBtn').onclick = async () => {
+  if (sync?.dirty) { try { await sync.flush(); } catch (e) { if (!confirm(`저장하지 못한 변경이 있습니다(${e.message}). 그래도 로그아웃할까요?`)) return; } }
+  try { await api.logout(); } catch (e) { toast('로그아웃 요청이 실패했습니다: ' + e.message + ' 화면의 계정 정보는 지웠습니다.'); }
+  endSession(); bc?.postMessage('auth'); toast('로그아웃했습니다. 이 기기에 계정 기록을 남기지 않았습니다');
+};
+
+// 카드 자동결제(토스페이먼츠 테스트). 서버에 키가 있고 로그인했을 때만 보인다. 메일 신청 폼은 그대로 둔다.
+async function billReq(method, path, body) {
+  const headers = { accept: 'application/json' }; if (body) headers['content-type'] = 'application/json';
+  let res; try { res = await fetch(path, { method, credentials: 'same-origin', cache: 'no-store', headers, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw new Error('서버에 연결하지 못했습니다.'); }
+  const j = await res.json().catch(() => null);
+  if (!res.ok || !j || typeof j !== 'object') throw Object.assign(new Error(j?.error || `서버 오류(${res.status})`), { status: res.status, state: j?.state });
+  return j;
+}
+const BILL_TEXT = { none: '등록된 카드가 없습니다.', pending: '카드 등록을 마치지 않았습니다.', canceled: '자동결제를 해지했습니다.', failed: '결제가 되지 않아 자동결제를 멈췄습니다. 카드를 다시 등록해 주세요.' };
+function drawBill() {
+  const on = !!(auth.user && bill?.enabled && bill.uid === auth.user.id);
+  $('billBox').hidden = !on; if (!on) return;
+  const s = bill.state || { status: 'none' }, lp = s.lastPayment;
+  $('billState').textContent = [s.status === 'active' ? `자동결제 중${s.card ? ` · ${s.card}` : ''}${s.nextChargeAt ? ` · 다음 결제 ${C.syncText(s.nextChargeAt)}` : ''}` : BILL_TEXT[s.status] || '',
+    lp?.status === 'pending' ? '마지막 결제 결과를 확인하는 중입니다.' : lp?.status === 'failed' ? `마지막 결제 실패(${lp.error || '사유 미상'})` : lp?.paidThrough ? `${C.syncText(lp.paidThrough)}까지 결제됨` : ''].filter(Boolean).join(' · ');
+  $('billStart').hidden = s.status === 'active'; $('billCancel').hidden = s.status !== 'active';
+  // 결제 금액은 서버가 준 amount를 그대로 보여 주고, 없거나 이상하면 정가를 보여 준다.
+  const amt = Number.isFinite(bill.amount) && bill.amount > 0 ? bill.amount : PRICE;
+  $('billStart').textContent = `카드 등록하고 월 ${won(amt)}원 자동결제`;
+}
+async function refreshBill() {
+  const uid = auth.user?.id || null;
+  if (!auth.available) { bill = null; return drawBill(); }
+  let b = null; try { b = await billReq('GET', '/api/billing'); } catch { /* 예전 서버면 자동결제 없음 */ }
+  if ((auth.user?.id || null) !== uid) return; // 기다리는 사이 계정이 바뀌면 버린다
+  bill = b ? { ...b, uid } : null; drawBill();
+}
+const loadToss = () => window.TossPayments ? Promise.resolve(window.TossPayments) : new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'https://js.tosspayments.com/v2/standard';
+  s.onload = () => window.TossPayments ? ok(window.TossPayments) : no(new Error('토스 결제창을 불러오지 못했습니다.'));
+  s.onerror = () => no(new Error('토스 결제창을 불러오지 못했습니다.')); document.head.append(s);
+});
+$('billStart').onclick = async () => {
+  if (!auth.user) return;
+  $('billStart').disabled = true;
+  try {
+    if (sync?.dirty) await sync.flush();
+    const s = await billReq('POST', '/api/billing/start', {});
+    const TP = await loadToss();
+    await TP(s.clientKey).payment({ customerKey: s.customerKey })
+      .requestBillingAuth({ method: 'CARD', successUrl: s.successUrl, failUrl: s.failUrl, customerEmail: s.customerEmail, customerName: auth.user.store || undefined });
+  } catch (e) { toast(e.message || '카드 등록을 시작하지 못했습니다'); await refreshBill(); }
+  finally { $('billStart').disabled = false; }
+};
+$('billCancel').onclick = async () => {
+  if (!confirm('자동결제를 해지할까요? 이미 결제한 기간까지는 PRO가 유지되고, 그 뒤로는 결제하지 않습니다.')) return;
+  try { const r = await billReq('POST', '/api/billing/cancel', {}); if (bill) bill.state = r.state; drawBill(); toast('자동결제를 해지했습니다'); }
+  catch (e) { toast(e.message); }
+};
+// 토스 결제창이 돌려보낸 주소(?billing=success&customerKey&authKey 또는 ?billing=fail&code&message)를 처리하고 주소에서 지운다.
+async function billReturn() {
+  const q = new URLSearchParams(location.search), kind = q.get('billing');
+  if (!kind) return;
+  const rest = new URLSearchParams(location.search); ['billing', 'customerKey', 'authKey', 'code', 'message', 'orderId'].forEach(k => rest.delete(k));
+  history.replaceState(null, '', location.pathname + (rest.toString() ? '?' + rest : '') + '#pro');
+  if (kind !== 'success') { toast('카드 등록을 마치지 못했습니다' + (q.get('message') ? ': ' + q.get('message').slice(0, 80) : '')); return; }
+  if (!auth.user) { toast('로그인이 풀려 카드 등록을 마치지 못했습니다. 로그인한 뒤 다시 등록해 주세요'); return; }
+  try {
+    const r = await billReq('POST', '/api/billing/confirm', { authKey: q.get('authKey') || '', customerKey: q.get('customerKey') || '' });
+    toast(r.result === 'done' ? '결제가 확인되어 PRO를 열었습니다' : '결제 결과를 확인하는 중입니다. 잠시 뒤 새로 고침해 주세요');
+  } catch (e) { toast(e.message); }
+  await refreshConns(); await refreshBill(); $('pro').scrollIntoView();
+}
+
+// 자동 수집 결과와 인스타그램 연결
+// 연결 상태(서버 PRO 승인 포함)를 다시 받는다. 실패하면 승인 없음으로 보고 잠근다. 기다리는 사이 계정이 바뀌면 결과를 버린다.
+async function refreshConns() {
+  const id = auth.user?.id;
+  if (!id) return;
+  let c = null, err = null;
+  try { c = await C.connectionsFor(api, id); } catch (e) { err = e; }
+  if (auth.user?.id !== id) return;
+  conns = c;
+  if (err && (err.code === 'account' || err.status === 401)) return saveFailed(err);
+  await checkSub();
+}
+function drawCollect() {
+  $('collect').hidden = !auth.user;
+  if (!auth.user) return;
+  const c = conns, n = C.countChannels(collected), ready = !!c;
+  const igSt = C.igState(c), igReady = !!(c?.instagramReady ?? c?.configured);
+  $('igBtn').textContent = c?.instagram ? '인스타그램 연결 해제' : igSt === 'expired' ? '인스타그램 다시 연결' : '인스타그램 연결';
+  // 연결은 서버가 승인한 PRO 기간 + 운영자 설정이 끝났을 때만, 해제는 언제나 가능
+  $('igBtn').disabled = !ready || (!c.instagram && (!C.proOn(c) || !igReady));
+  $('igBtn').title = !ready || c.instagram ? '' : !C.proOn(c) ? 'PRO 승인 기간에만 연결할 수 있습니다' : !igReady ? '인스타그램 연결은 운영자 설정이 끝나면 열립니다' : '';
+  $('collectStatus').textContent = !sync ? '계정 데이터를 불러오지 못했습니다. 페이지를 새로 고침해 주세요.' : !ready ? '연결 상태를 확인하지 못했습니다. 새로 고침을 눌러 보세요.'
+    : `${C.proText(c)} · YouTube: ${C.ytText(c, auth.user.query)} · Instagram: ${C.igText(c)} · 모은 게시물 ${collected.length}건(Instagram ${n.Instagram} · YouTube ${n.YouTube})`;
+  const list = collected.slice(0, 100);
+  $('collectList').innerHTML = list.length ? table(['게시일', '채널', '작성자', '유형', '내용', '좋아요', '댓글', '조회수'], list.map(p => [p.date, p.channel, esc(p.account), p.kind,
+    p.url ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title) || '링크'}</a>` : esc(p.title), won(p.likes), won(p.comments), p.views ? won(p.views) : '—']))
+    + (collected.length > list.length ? `<p class="note">최근 ${list.length}건만 표시합니다.</p>` : '')
+    : `<p class="note">아직 모은 게시물이 없습니다. ${!C.proOn(c) ? '수집이 켜지면 여기에 나옵니다.' : C.ytState(c) === 'ok' || C.igState(c) === 'ok' ? '수집은 끝났지만 검색어·태그에 맞는 게시물이 아직 없습니다.' : '서버가 정해진 시각에 모으면 여기에 나옵니다.'}</p>`;
+}
+$('collectRefresh').onclick = async () => {
+  if (!sync) return;
+  $('collectRefresh').disabled = true;
+  try {
+    if (sync.dirty) await sync.flush();
+    const r = await sync.load(); collected = r.posts; await refreshConns(); toast('수집 결과를 새로 불러왔습니다');
+  } catch (e) { saveFailed(e); } finally { $('collectRefresh').disabled = false; }
+};
+$('igBtn').onclick = async () => {
+  if (!conns) return;
+  try {
+    if (conns.instagram) {
+      if (!confirm('인스타그램 연결을 해제할까요? 이미 모은 게시물은 남고, 이후 인스타그램 수집만 멈춥니다.')) return;
+      await api.igDisconnect(); toast('인스타그램 연결을 해제했습니다'); await refreshConns(); return;
+    }
+    const { url } = await api.igStart();
+    if (!/^https:\/\//.test(String(url || ''))) throw new Error('연결 주소를 받지 못했습니다.');
+    if (sync?.dirty) await sync.flush();
+    location.href = url;
+  } catch (e) { toast(e.message); if (e.status === 401) saveFailed(e); }
+};
 
 const saved = readJSON(REPORT, {}); if (saved.store) { $('dmStore').value = saved.store; $('repStore').value = saved.store; }
 render(); checkSub();
+(async () => {
+  const cb = C.callbackResult(location.search);
+  if (cb) { history.replaceState(null, '', location.pathname + cb.search + location.hash); toast(cb.message); }
+  auth = await C.detect(api); auth.user = auth.user || null; drawAuth();
+  if (auth.user) await startSession(auth.user);
+  await refreshBill(); await billReturn();
+})();
 </script></body></html>

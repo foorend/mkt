@@ -4,7 +4,8 @@
 import { loadLicense, saveLicense } from './license.js';
 import { PUBLIC_JWK } from './config.js';
 
-export const PRICE = 100000; // 월 구독료(원)
+export const PRICE = 200000; // 월 구독료(원)
+export const EARLY_PRICE = 100000; // 출시 알림 사전 신청자의 첫 달만(50%). 2개월차부터 PRICE
 export const LEGACY_KEY = 'mkt-pro';
 
 export async function access(storage = globalThis.localStorage, now = Date.now(), jwk = PUBLIC_JWK) {

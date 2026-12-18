@@ -103,8 +103,22 @@ export function classify(kind, text = '') {
 }
 export const normChannel = s => { const v = String(s ?? '').toLowerCase(); return /insta|인스타|^ig$/.test(v) ? 'Instagram' : /youtube|유튜브|^yt$/.test(v) ? 'YouTube' : null; };
 export const tagsOf = s => [...new Set(String(s ?? '').match(/#[^\s#,]+/g) || [])];
-export const postKey = p => p.url || `${p.date}|${p.account}|${p.title}`;
+export const postKey = p => p.url || `${p.date}|${p.channel}|${p.account}|${p.title}`;
+// 인스타그램 @a와 유튜브 @a는 다른 사람일 수 있다. 계정은 항상 채널과 묶어서 센다.
+export const accountKey = p => `${p.channel}:${p.account}`;
 export const reaction = p => (+p.likes || 0) + (+p.comments || 0);
+
+// 서버 수집 결과·저장 데이터처럼 밖에서 온 게시물 객체를 화면이 쓰는 모양으로 맞춘다. 못 쓰는 값은 null.
+export function normPost(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
+  const date = normDate(p.date), channel = normChannel(p.channel), acc = String(p.account ?? '').trim().replace(/^@+/, '');
+  if (!date || !channel || !acc) return null;
+  const n = v => { const x = num(v); return x >= 0 ? x : 0; }, title = String(p.title ?? '').slice(0, 300);
+  const tags = Array.isArray(p.tags) ? [...new Set(p.tags.filter(t => typeof t === 'string' && /^#[^\s#,]+$/.test(t)))].slice(0, 30) : tagsOf(p.tags);
+  const url = String(p.url ?? '').trim();
+  return { date, channel, account: '@' + acc, kind: KINDS.includes(p.kind) ? p.kind : classify(p.kind, title + ' ' + tags.join(' ')),
+    title, tags, likes: n(p.likes), comments: n(p.comments), views: n(p.views), url: /^https?:\/\//i.test(url) ? url : '' };
+}
 
 export function postsFromCSV(text) {
   const [header, ...body] = parseCSV(text), rows = [], errors = [];
@@ -141,8 +155,8 @@ export function topTags(posts, k = 8) {
 }
 export function topAccounts(posts, k = 8) {
   const m = new Map();
-  posts.forEach(p => { const g = m.get(p.account) || { account: p.account, channel: p.channel, count: 0, reactions: 0, kinds: { 자연: 0, 협찬: 0, 미확인: 0 } };
-    g.count++; g.reactions += reaction(p); g.kinds[p.kind]++; m.set(p.account, g); });
+  posts.forEach(p => { const k = accountKey(p), g = m.get(k) || { account: p.account, channel: p.channel, count: 0, reactions: 0, kinds: { 자연: 0, 협찬: 0, 미확인: 0 } };
+    g.count++; g.reactions += reaction(p); if (p.kind in g.kinds) g.kinds[p.kind]++; m.set(k, g); });
   return [...m.values()].sort((a, b) => b.count - a.count || b.reactions - a.reactions).slice(0, k);
 }
 export const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };

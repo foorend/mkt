@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeys, issueLicense, renewLicenseToken } from './issue.mjs';
-import { access, register, statusInfo, LEGACY_KEY, PRICE } from './access.js';
+import { access, register, statusInfo, LEGACY_KEY, PRICE, EARLY_PRICE } from './access.js';
 import { PUBLIC_JWK } from './config.js';
 import { STORAGE_KEY } from './license.js';
 
@@ -11,9 +11,11 @@ const DAY = 86400000, NOW = Date.parse('2027-01-10T00:00:00Z');
 const { privatePem, publicJwk } = generateKeys();
 const mem = (init = {}) => { const m = new Map(Object.entries(init)); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), m }; };
 
-test('기본 공개키는 비어 있고 월 100,000원', () => {
+test('기본 공개키는 비어 있고 월 200,000원, 사전 신청 첫 달만 100,000원', () => {
   assert.equal(PUBLIC_JWK, null);
-  assert.equal(PRICE, 100000);
+  assert.equal(PRICE, 200000);
+  assert.equal(EARLY_PRICE, 100000);
+  assert.equal(EARLY_PRICE * 2, PRICE); // 50%
 });
 
 test('공개키 미설정: 유효 이용권·예전 코드가 있어도 잠김, 저장도 안 함', async () => {
