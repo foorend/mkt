@@ -208,6 +208,60 @@ test('무료 이용자 우회 차단: CSV·인쇄·필터·잠긴 후보 상태 
   assert.match(index, /body>\*:not\(#report\)\{display:none!important\}/); // 인쇄는 성적표 영역만
 });
 
+// 시딩 DM: writeDm을 가짜 DOM으로 돌린다
+const DSH = await import('./dash.js');
+function runDm({ pro = false, mine = false, kind = 'invite', fields = {} } = {}) {
+  const block = script.match(/const dmOpen = [\s\S]*?(?=\nfunction drawSeedTable)/)[0];
+  const el = {}, $ = id => el[id] ??= { id, hidden: false, value: '', textContent: '', innerHTML: '' };
+  $('dmKind').value = kind; for (const [k, v] of Object.entries(fields)) $(k).value = v;
+  $('cands').dataset = { source: JSON.stringify({ title: '단면 클로즈업', channel: 'Instagram' }) };
+  const cands = [{ account: '@가상_성수먹로그', channel: 'Instagram', author: true }];
+  new Function('$', 'D', 'mine', 'pro', 'seedCands', 'seedSel', [line('const mask'), block, 'writeDm();'].join('\n'))($, DSH, () => mine, () => pro, cands, 0);
+  return el;
+}
+
+test('시딩 DM 무료·예시: 앞 두 줄만 원문, 나머지는 가림 글자, 원문은 textarea·버튼에 없음', () => {
+  for (const o of [{}, { pro: true }]) {
+    const el = runDm({ ...o, fields: { dmStore: '진짜가게', dmEvent: '비밀행사' } });
+    assert.equal(el.dmHead.textContent, '[ㅇㅇ] 안녕하세요, @ㅇㅇ님!\nㅇㅇ 마케팅팀 ㅇㅇ입니다.');
+    assert.equal(el.dm.value, ''); assert.equal(el.dmWrap.hidden, true); assert.equal(el.dmPro.hidden, true); assert.equal(el.dmLock.hidden, false);
+    // 가림 본문엔 한 글자 '가'와 공백·문장부호만, 원문 단어나 입력값이 없다
+    assert.match(el.dmBlur.textContent, /^[가\s0.,%:/·()\-]+$/);
+    assert.ok(el.dmBlur.textContent.length > 300);
+    const all = ['dm', 'dmHead', 'dmBlur', 'dmCta', 'dmNote', 'copyDm'].map(k => [el[k].value, el[k].textContent, el[k].innerHTML].join(' ')).join(' ');
+    assert.doesNotMatch(all, /진짜가게|비밀행사|가상_성수먹로그|런칭 이벤트|선착순|디너 세션/);
+    assert.match(el.copyDm.textContent, /PRO/);
+    assert.match(el.dmCta.innerHTML, o.pro ? /id="dmMine"/ : /href="#pro">PRO 월 구독 신청/);
+  }
+  // 흐린 본문은 스크린리더·탭·선택에서 빠진다
+  assert.match(index, /<div class="dmblur" id="dmBlur" aria-hidden="true" inert><\/div>/);
+  assert.match(index, /\.dmblur\{[^}]*filter:blur\(5px\)[^}]*user-select:none;-webkit-user-select:none;pointer-events:none\}/);
+  assert.match(index, /\.dmhead\{margin:0;white-space:pre-line/);
+  assert.match(index, /@media\(max-width:480px\)\{\.dmcta \.btn\{width:100%\}/);
+});
+
+test('시딩 DM PRO 내 가게: 선택 계정·매장·혜택·행사 정보 반영, 일반 협찬 문구 선택 가능', () => {
+  const f = { dmStore: '성수식탁', dmOffer: '2인 코스 제공', dmEvent: '겨울 코스', dmSender: '김서울', dmPlace: '2층', dmDate: '1월 15일' };
+  const el = runDm({ pro: true, mine: true, fields: f });
+  assert.equal(el.dmLock.hidden, true); assert.equal(el.dmWrap.hidden, false); assert.equal(el.dmPro.hidden, false); assert.equal(el.dmInvite.hidden, false);
+  assert.match(el.dm.value, /^\[성수식탁\] 안녕하세요, @가상_성수먹로그님!\n성수식탁 마케팅팀 김서울입니다\./);
+  assert.match(el.dm.value, /◼ 혜택: 2인 코스 제공/); assert.match(el.dm.value, /겨울 코스 런칭 이벤트/); assert.match(el.dm.value, /◼ 장소: 2층/);
+  assert.equal(el.copyDm.textContent, '메시지 복사'); assert.match(el.dmNote.textContent, /자동으로 보내지 않습니다/);
+  const sp = runDm({ pro: true, mine: true, kind: 'sponsor', fields: f });
+  assert.equal(sp.dmInvite.hidden, true);
+  assert.match(sp.dm.value, /^안녕하세요, @가상_성수먹로그님\. 성수식탁입니다\./); assert.match(sp.dm.value, /2인 코스 제공 조건으로 협찬/);
+  assert.match(index, /<option value="invite">행사 초청[^<]*<\/option><option value="sponsor">일반 협찬 제안<\/option>/);
+});
+
+test('시딩 DM 복사 버튼: 잠긴 화면에선 복사하지 않고 PRO로, 열린 화면에서만 클립보드', () => {
+  const copy = script.match(/\$\('copyDm'\)\.onclick = [\s\S]*?\n\s*try \{ await navigator\.clipboard\.writeText\(\$\('dm'\)\.value\)/)?.[0];
+  assert.ok(copy, '복사 처리 위치');
+  assert.match(copy, /if \(!dmOpen\(\)\) \{[^}]*needPro\([^)]*\);? return; \}/);
+  assert.match(script, /const dmOpen = \(\) => mine\(\);/);
+  assert.doesNotMatch(script, /sendDm|fetch\([^)]*dm/i); // 전송 기능 없음
+  assert.match(script, /'codeIn', \.\.\.DM_FIELDS\]\.forEach/); // 계정 바뀌면 맞춤 입력 비움
+});
+
 test('기존 저장 키를 지우는 코드 없음', () => {
   for (const p of pages) assert.doesNotMatch(p, /localStorage\.(removeItem|clear)\(/);
 });

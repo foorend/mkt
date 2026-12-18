@@ -60,7 +60,13 @@ tr.blur td,.lk{filter:blur(4px);user-select:none;-webkit-user-select:none;pointe
 .bars i{display:block;height:8px;border-radius:6px;background:var(--sales)}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .cands{display:grid;gap:8px;margin:10px 0}.cand{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:#fff;text-align:left;cursor:pointer}
 .cand[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.cand small{color:var(--sub)}.cand select{width:auto;font-size:.85rem;padding:4px 6px}
-textarea.dm{min-height:170px;margin-top:6px}
+textarea.dm{min-height:260px;margin-top:6px}
+.dmlock{margin-top:10px;border:1px solid var(--ln);border-radius:10px;background:#fff;padding:12px 14px;font-size:.92rem;line-height:1.6}
+.dmhead{margin:0;white-space:pre-line;font-weight:650;color:var(--ink)}
+.dmbody{position:relative;margin-top:4px;max-height:300px;overflow:hidden}
+.dmblur{white-space:pre-wrap;word-break:break-all;filter:blur(5px);opacity:.7;user-select:none;-webkit-user-select:none;pointer-events:none}
+.dmcta{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f2f5ff;border-radius:9px;padding:10px 12px;font-size:.86rem;color:#344788;box-shadow:0 -24px 24px -6px #fff}
+@media(max-width:480px){.dmcta .btn{width:100%}.dmlock{padding:10px 12px}}
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .checks label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.88rem}
 .checks label.done{background:#eef7f3}.checks input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}.checks b{display:block;font-size:.95rem}
@@ -183,7 +189,13 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 <h3 style="margin-top:14px">02 기존 작성자와 비슷한 후보</h3><div class="cands" id="cands"></div><p class="note" id="seedSaveNote"></p></div>
 <div class="card form"><h3>03 협찬 제안 메시지</h3>
 <div class="two"><label>가게 이름<input id="dmStore" placeholder="예: 성수식탁"></label><label>제공 조건<input id="dmOffer" value="2인 식사 제공"></label></div>
-<label style="margin-top:8px">메시지 (고쳐 쓸 수 있음)<textarea class="dm" id="dm"></textarea></label>
+<div id="dmPro" hidden><label style="margin-top:8px">문구 종류<select id="dmKind"><option value="invite">행사 초청 (식음 이벤트)</option><option value="sponsor">일반 협찬 제안</option></select></label>
+<div id="dmInvite"><div class="two"><label>행사명 (공개할 메뉴·상품)<input id="dmEvent" placeholder="예: 겨울 시즌 코스"></label><label>함께 주최하는 곳<input id="dmPartner" placeholder="예: 협업 브랜드 이름"></label></div>
+<div class="two"><label>담당자 이름<input id="dmSender" placeholder="예: 김서울"></label><label>행사 주제<input id="dmTopic" placeholder="예: 제철 재료로 차린 겨울 식탁"></label></div>
+<div class="two"><label>날짜<input id="dmDate" placeholder="예: 1월 15일(목)"></label><label>시간<input id="dmTime" placeholder="예: 오후 6시"></label></div>
+<label>장소<input id="dmPlace" placeholder="예: 매장 2층 다이닝룸"></label></div></div>
+<div class="dmlock" id="dmLock" hidden><p class="dmhead" id="dmHead"></p><div class="dmbody"><div class="dmblur" id="dmBlur" aria-hidden="true" inert></div><div class="dmcta" id="dmCta"></div></div></div>
+<label style="margin-top:8px" id="dmWrap">메시지 (고쳐 쓸 수 있음)<textarea class="dm" id="dm"></textarea></label>
 <div class="row-actions"><button class="btn pri" type="button" id="copyDm">메시지 복사</button><span class="note" id="dmNote">자동으로 보내지 않습니다. 복사해서 직접 보내세요.</span></div>
 <h3 style="margin-top:16px">협찬 진행 상태</h3><div class="scroll" id="seedTable"></div></div>
 </div></section>
@@ -536,7 +548,7 @@ function drawSeeding(s) {
   $('seedSource').innerHTML = nat.length ? nat.slice(0, vis(nat.length)).map((p, i) => `<option value="${i}">${esc(p.channel)} · ${esc(p.account)} · ${esc(p.title)} · 반응 ${won(D.reaction(p))}</option>`).join('') + (nat.length > vis(nat.length) ? `<option disabled>🔒 자연 게시물 ${nat.length - 1}건 더 · PRO</option>` : '') : '<option>자연 게시물 없음</option>';
   if (keep && +keep < nat.length) $('seedSource').value = keep;
   const src0 = nat[+$('seedSource').value || 0];
-  if (!src0) { seedCands = []; $('seedReason').textContent = '자연으로 분류된 게시물이 있어야 후보를 찾을 수 있습니다.'; $('cands').innerHTML = ''; $('dm').value = ''; drawSeedTable(s); return; }
+  if (!src0) { seedCands = []; $('seedReason').textContent = '자연으로 분류된 게시물이 있어야 후보를 찾을 수 있습니다.'; $('cands').innerHTML = ''; writeDm(); drawSeedTable(s); return; }
   $('seedReason').textContent = `${src0.date} · ${(src0.tags || []).join(' ')} · 좋아요 ${won(src0.likes)} + 댓글 ${won(src0.comments)}`;
   const own = s.posts.filter(p => p.account === src0.account && p.channel === src0.channel);
   seedCands = [{ account: src0.account, channel: src0.channel, author: true, posts: own.length, median: D.median(own.map(D.reaction)), shared: src0.tags || [], sponsored: own.filter(p => p.kind === '협찬').length },
@@ -550,10 +562,31 @@ function drawSeeding(s) {
   $('cands').dataset.source = JSON.stringify({ title: src0.title, channel: src0.channel });
   writeDm(); drawSeedTable(s);
 }
+// 무료·예시 화면은 앞 두 줄만 실제 글자로 보이고, 나머지는 같은 모양의 가림 글자(mask)를 흐리게 둔다.
+// 이때 원문은 textarea·복사 버튼·스크린리더 어디에도 넣지 않는다. 전체 문구와 편집·복사는 PRO 내 가게에서만.
+const dmOpen = () => mine();
+const DM_FIELDS = ['dmEvent', 'dmPartner', 'dmSender', 'dmTopic', 'dmDate', 'dmTime', 'dmPlace'];
 function writeDm() {
-  const c = seedCands[seedSel]; if (!c) return;
-  const so = JSON.parse($('cands').dataset.source || '{}');
-  $('dm').value = D.dmText({ store: $('dmStore').value.trim(), account: c.account, isAuthor: c.author, title: so.title, channel: so.channel, offer: $('dmOffer').value.trim() });
+  const open = dmOpen(), c = seedCands[seedSel];
+  $('dmPro').hidden = !open; $('dmWrap').hidden = !open; $('dmLock').hidden = open;
+  $('copyDm').textContent = open ? '메시지 복사' : '🔒 메시지 복사 · PRO';
+  if (!open) {
+    const t = D.inviteText();
+    $('dm').value = '';
+    $('dmHead').textContent = D.dmHead(t);
+    $('dmBlur').textContent = mask(t.split('\n').slice(2).join('\n'));
+    $('dmCta').innerHTML = pro() ? '<span>🔒 전체 문구 편집과 복사는 내 가게 화면에서 됩니다</span><button class="btn sm pri" type="button" id="dmMine">내 가게 화면으로</button>'
+      : '<span>🔒 전체 문구, 맞춤 편집과 복사는 PRO에서 됩니다</span><a class="btn sm pri" href="#pro">PRO 월 구독 신청</a>';
+    $('dmNote').textContent = '예시 문구입니다. 고유명사는 모두 ㅇㅇ으로 가렸습니다.';
+    return;
+  }
+  const invite = $('dmKind').value === 'invite'; $('dmInvite').hidden = !invite;
+  $('dmNote').textContent = '자동으로 보내지 않습니다. 복사해서 직접 보내세요.';
+  if (!c) { $('dm').value = ''; return; }
+  const v = id => $(id).value.trim(), so = JSON.parse($('cands').dataset.source || '{}');
+  $('dm').value = invite
+    ? D.inviteText({ store: v('dmStore'), account: c.account, offer: v('dmOffer'), event: v('dmEvent'), partner: v('dmPartner'), sender: v('dmSender'), topic: v('dmTopic'), date: v('dmDate'), time: v('dmTime'), place: v('dmPlace') })
+    : D.dmText({ store: v('dmStore'), account: c.account, isAuthor: c.author, title: so.title, channel: so.channel, offer: v('dmOffer') });
 }
 function drawSeedTable(s) {
   const rows = Object.entries(s.seeding).filter(([, v]) => v.status).sort((a, b) => a[1].at < b[1].at ? 1 : -1);
@@ -573,7 +606,10 @@ $('cands').addEventListener('change', e => {
 });
 $('dmStore').oninput = () => { writeDm(); saveStore($('dmStore').value); if (!$('repStore').value) drawReport(src()); };
 $('dmOffer').oninput = writeDm;
-$('copyDm').onclick = async () => { try { await navigator.clipboard.writeText($('dm').value); $('dmNote').textContent = '복사했습니다. 자동으로 보내지 않습니다.'; } catch { $('dm').select(); $('dmNote').textContent = '선택한 문구를 ⌘C 또는 Ctrl+C로 복사하세요.'; } };
+$('dmKind').onchange = writeDm; DM_FIELDS.forEach(id => { $(id).oninput = writeDm; });
+$('dmCta').addEventListener('click', e => { if (e.target.id === 'dmMine') $('mode').querySelector('[data-m="mine"]').click(); });
+$('copyDm').onclick = async () => { if (!dmOpen()) { if (pro()) toast('전체 문구 복사는 내 가게 화면에서 됩니다'); else needPro('메시지 전체 복사와 편집'); return; }
+  try { await navigator.clipboard.writeText($('dm').value); $('dmNote').textContent = '복사했습니다. 자동으로 보내지 않습니다.'; } catch { $('dm').select(); $('dmNote').textContent = '선택한 문구를 ⌘C 또는 Ctrl+C로 복사하세요.'; } };
 
 // ---------- 성적표·손익분기 ----------
 let lastRep = null;
@@ -760,7 +796,7 @@ function loadStoreFields() {
   const store = cloudOn() ? (sync.data.store || auth.user.store) : readJSON(REPORT, {}).store || '';
   $('dmStore').value = store; $('repStore').value = store; logo = ''; $('repLogo').value = ''; seedSel = 0;
   $('seedSource').innerHTML = ''; $('sponsorPick').innerHTML = ''; $('csvMsg').textContent = ''; $('postMsg').textContent = ''; $('report').innerHTML = '';
-  ['eAmt', 'eOrd', 'eNav', 'eMeta', 'aEmail', 'aPass', 'aStore', 'aQuery', 'codeIn'].forEach(id => { $(id).value = ''; }); $('aAgree').checked = false;
+  ['eAmt', 'eOrd', 'eNav', 'eMeta', 'aEmail', 'aPass', 'aStore', 'aQuery', 'codeIn', ...DM_FIELDS].forEach(id => { $(id).value = ''; }); $('aAgree').checked = false; $('dmKind').value = 'invite';
   done.clear(); (cloudOn() ? sync.data.basics : readJSON('mkt-basics', [])).forEach(i => done.add(i)); drawBasics();
 }
 const SAVE = { pending: ['저장 대기', 'warn'], saving: ['저장 중', 'warn'], saved: ['저장됨', 'on'], error: ['저장 실패 · 다시', 'bad'], stopped: ['저장 멈춤', 'bad'] };

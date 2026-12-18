@@ -102,6 +102,30 @@ test('시딩 후보: 가진 게시물 안에서, 같은 채널·공통 태그만
   assert.match(D.dmText({ account: '@src', isAuthor: true, title: 't', channel: 'YouTube' }), /소개해 주신/);
 });
 
+test('행사 초청 DM: 빈 값은 ㅇㅇ, 앞 두 줄 고정, 구성 순서', () => {
+  const t = D.inviteText();
+  assert.equal(D.dmHead(t), '[ㅇㅇ] 안녕하세요, @ㅇㅇ님!\nㅇㅇ 마케팅팀 ㅇㅇ입니다.');
+  for (const re of [/ㅇㅇ와 함께 식음 이벤트를 주최하게 되어 연락드렸습니다/, /오는 ㅇ월 ㅇ일, ㅇㅇ 공개를 기념하는 행사/, /이 DM으로 회신/, /ㅇㅇ 런칭 이벤트/,
+    /◼ 행사 주제: ㅇㅇ/, /◼ 일시: ㅇ월 ㅇ일 ㅇ시 \(일정이 어려우시면 조정할 수/, /◼ 장소: ㅇㅇ/, /체험 세션/, /디너 세션/, /본인 포함 2인/, /임박/, /선착순/, /감사드립니다\.\nㅇㅇ 마케팅팀 ㅇㅇ 드림$/])
+    assert.match(t, re);
+  assert.equal((t.match(/─{5,}/g) || []).length, 2);
+  // 예시에 실제 고유명사가 들어가지 않는다
+  assert.doesNotMatch(t, /성수|가상_|@[^ㅇ\s]/);
+  const order = ['행사 주제', '일시', '장소', '프로그램', '초청 인원'].map(k => t.indexOf('◼ ' + k));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.ok(t.split('\n').length > 25, '길고 정중한 본문');
+});
+
+test('행사 초청 DM: 실제 계정·매장·혜택·행사 정보를 반영하고 받침에 맞춰 와/과', () => {
+  const t = D.inviteText({ store: '성수식탁', account: '@가상_성수먹로그', offer: '2인 코스 제공', event: '겨울 코스', partner: '서울숲빵집', sender: '김서울', topic: '겨울 식탁', date: '1월 15일', time: '오후 6시', place: '2층 다이닝룸' });
+  assert.equal(D.dmHead(t), '[성수식탁] 안녕하세요, @가상_성수먹로그님!\n성수식탁 마케팅팀 김서울입니다.');
+  for (const re of [/서울숲빵집과 함께/, /오는 1월 15일, 겨울 코스 공개/, /◼ 일시: 1월 15일 오후 6시/, /◼ 장소: 2층 다이닝룸/, /◼ 혜택: 2인 코스 제공/, /겨울 코스 런칭 이벤트/, /성수식탁 마케팅팀 김서울 드림$/])
+    assert.match(t, re);
+  assert.doesNotMatch(t, /ㅇ/);
+  assert.match(D.inviteText({ partner: '카페나무' }), /카페나무와 함께/);
+  assert.match(D.inviteText({ account: 'noat' }), /@noat님!/);
+});
+
 test('손익분기', () => {
   assert.deepEqual(D.breakEven({ spend: 140000, ticket: 12500, variable: 40 }), { margin: 7500, orders: 19, sales: 237500 });
   assert.equal(D.breakEven({ spend: 1, ticket: 0, variable: 40 }), null);
