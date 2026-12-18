@@ -265,3 +265,8 @@ test('시딩 DM 복사 버튼: 잠긴 화면에선 복사하지 않고 PRO로, �
 test('기존 저장 키를 지우는 코드 없음', () => {
   for (const p of pages) assert.doesNotMatch(p, /localStorage\.(removeItem|clear)\(/);
 });
+
+test('dash.js import에 캐시 무효화 버전 쿼리가 붙음', () => {
+  assert.match(index, /import \* as D from '\.\/tool\/dash\.js\?v=12a44f4';/);
+  assert.doesNotMatch(index, /from '\.\/tool\/dash\.js';/);
+});
