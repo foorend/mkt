@@ -5,11 +5,12 @@
 <link rel="stylesheet" href="tool.css"></head><body><div class="wrap">
 <header><a href="../#tool-record">← MKT IN SEOUL</a><small>PRO · 매출·재고 기록</small></header>
 
-<section id="gate" class="gate" hidden><h1>PRO 이용권을 넣어 주세요</h1><p class="note">PRO 월 구독(월 200,000원)을 신청하면 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 만료되면 갱신 이용권을 넣어 주세요.</p>
-<form id="gateForm"><label>이용권<input id="code" type="text" autocomplete="off" spellcheck="false" required></label><button class="btn">열기</button><p id="gateMsg" class="warn" role="alert"></p></form>
-<p class="note"><a href="../#pro">이용권이 없다면 PRO 월 구독 신청</a></p>
-<p class="note">잠겨 있어도 이 기기에 입력해 둔 기록은 지워지지 않습니다. <button class="del" id="gateBackup" type="button">기록 백업 파일 저장</button></p></section>
-<p class="note" id="subNote"></p>
+<section id="gate" class="gate" hidden><h1>PRO 도구입니다</h1><p id="gateMsg" class="warn" role="alert"></p>
+<p class="note">PRO 월 구독(월 200,000원)을 쓰는 브랜드의 소유자와 팀원이 로그인하면 열립니다. 기록은 브랜드 계정에 저장됩니다.</p>
+<p><a href="../#loginBtn">MKT IN SEOUL에서 로그인하기</a> · <a href="../#pro">PRO 월 구독 보기</a></p>
+<button class="btn line" id="retry" type="button">다시 확인</button></section>
+<p class="note"><span id="subNote"></span> <button class="del" id="save" type="button" hidden></button></p>
+<p class="note" id="oldNote" hidden>이 기기에 예전 방식으로 저장한 매출·재고 기록이 남아 있습니다. 자동으로 옮기거나 지우지 않습니다. <button class="del" id="oldBackup" type="button">예전 기록 파일로 저장</button></p>
 
 <section id="app" hidden>
 <div class="tabs" role="tablist"><button data-t="sales" aria-pressed="true">매출 입력</button><button data-t="stock" aria-pressed="false">재고 입력</button><button data-t="dash" aria-pressed="false">한눈에</button></div>
@@ -17,31 +18,31 @@
 <div data-p="sales"><form id="salesForm" class="box"><h1>오늘 매출</h1>
 <div class="row"><label>날짜<input id="sDate" type="date" required></label><label>매출(원)<input id="sAmt" type="number" inputmode="numeric" min="0" required></label></div>
 <div class="row"><label>주문 수(선택)<input id="sOrd" type="number" inputmode="numeric" min="0"></label><label class="chk" style="align-self:center"><input id="sAd" type="checkbox"> 오늘 광고 켬</label></div>
-<button class="btn">저장</button><p class="note">같은 날짜를 다시 저장하면 덮어씁니다.</p></form>
+<button class="btn">저장</button><p class="note">같은 날짜를 다시 저장하면 덮어씁니다. 대시보드에서 넣은 광고비는 그대로 둡니다.</p></form>
 <h2>최근 기록</h2><div class="scroll"><table id="salesList"></table></div></div>
 
-<div data-p="stock" hidden><form id="itemForm" class="box"><h1>재고 품목</h1><div class="row"><label>품목<input id="iName" type="text" placeholder="예: 원두" required></label><label>단위<input id="iUnit" type="text" placeholder="kg, 개, 팩" required></label></div><button class="btn line">품목 추가</button></form>
+<div data-p="stock" hidden><form id="itemForm" class="box"><h1>재고 품목</h1><div class="row"><label>품목<input id="iName" type="text" maxlength="60" placeholder="예: 원두" required></label><label>단위<input id="iUnit" type="text" maxlength="20" placeholder="kg, 개, 팩" required></label></div><button class="btn line">품목 추가</button></form>
 <form id="stockForm" class="box"><h1>이번 주 재고 세기</h1><label>센 날<input id="kDate" type="date" required></label><div id="stockRows"></div><button class="btn">저장</button>
 <p class="note">남은 양: 지금 창고에 있는 양 · 들어온 양: 지난번 센 뒤로 받은 양. 두 번째 기록부터 주 사용량과 소진 예상이 나옵니다.</p></form></div>
 
 <div data-p="dash" hidden><h1>한눈에</h1><p class="note" id="dashNote"></p><div class="kpis" id="kpis"></div>
 <h2>최근 14일 매출</h2><div id="chart"></div><p class="note">검은 막대 = 광고 켠 날 · 회색 = 광고 안 한 날</p>
 <h2>재고</h2><div class="scroll"><table id="stockTable"></table></div>
-<h2>백업</h2><p class="note">기록은 이 기기의 브라우저에만 저장됩니다. 폰을 바꾸거나 다른 기기에서 보려면 백업 파일을 옮기세요.</p>
+<h2>백업</h2><p class="note">기록은 브랜드 계정에 저장되어 팀원과 다른 기기에서도 같이 보입니다. 백업 파일을 불러오면 계정에 없는 기록만 더합니다.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" id="exp" type="button">백업 파일 저장</button><label class="btn line" style="margin:0;display:inline-block">백업 불러오기<input id="imp" type="file" accept="application/json" hidden></label></div></div>
 </section></div>
 <script type="module">
 import { weekSummary, adSplit, lastDays, stockStatus } from './record.js';
-import { gate } from './gate.js';
+import { gate } from './gate.js?v=brand1';
+import { normData } from './cloud.js?v=brand1';
 const $ = id => document.getElementById(id), won = n => n == null ? '—' : Math.round(n).toLocaleString('ko-KR');
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-const KEY = 'mkt-record';
-let db = JSON.parse(localStorage.getItem(KEY) || '{"sales":[],"items":[],"counts":[]}');
+const old = localStorage.getItem('mkt-record'); // 예전 기기 저장 기록. 파일로 내보내기만 하고 쓰거나 지우지 않는다
+let sync = null; // 브랜드 서버 기록은 sync.data
 const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const save = () => localStorage.setItem(KEY, JSON.stringify(db));
 const toast = t => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 1600); };
 
-gate(draw);
+gate(s => { sync = s; draw(); }, { onChange: () => draw() });
 
 document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -50,24 +51,28 @@ document.querySelector('.tabs').onclick = e => { const b = e.target.closest('but
 $('sDate').value = $('kDate').value = today();
 $('salesForm').onsubmit = e => { e.preventDefault();
   const r = { date: $('sDate').value, amount: +$('sAmt').value, orders: +$('sOrd').value || 0, ad: $('sAd').checked };
-  db.sales = db.sales.filter(s => s.date !== r.date).concat({ ...db.sales.find(s => s.date === r.date), ...r }) // 대시보드에서 넣은 광고비(adNaver·adMeta) 유지.sort((a, b) => a.date < b.date ? 1 : -1); save();
-  $('sAmt').value = $('sOrd').value = ''; $('sAd').checked = false; toast('저장했습니다'); draw(); };
-$('itemForm').onsubmit = e => { e.preventDefault(); const n = $('iName').value.trim();
-  if (db.items.some(i => i.name === n)) return toast('이미 있는 품목입니다');
-  db.items.push({ name: n, unit: $('iUnit').value.trim() }); save(); $('iName').value = $('iUnit').value = ''; draw(); };
-$('stockForm').onsubmit = e => { e.preventDefault(); const d = $('kDate').value;
-  db.items.forEach((it, i) => { const l = $('L' + i).value; if (l === '') return;
-    db.counts = db.counts.filter(c => !(c.date === d && c.item === it.name)).concat({ date: d, item: it.name, left: +l, inbound: +$('N' + i).value || 0 }); });
-  save(); toast('저장했습니다'); draw(); };
+  // 같은 날짜는 뒤엣것만 남는다. 대시보드에서 넣은 광고비(adNaver·adMeta)는 유지
+  sync.change(d => { d.sales.push({ ...d.sales.find(s => s.date === r.date), ...r }); });
+  $('sAmt').value = $('sOrd').value = ''; $('sAd').checked = false; toast('기록했습니다'); draw(); };
+$('itemForm').onsubmit = e => { e.preventDefault(); const name = $('iName').value.trim(), unit = $('iUnit').value.trim(); if (!name) return;
+  if (sync.data.items.some(i => i.name === name)) return toast('이미 있는 품목입니다');
+  sync.change(d => { d.items.push({ name, unit }); }); $('iName').value = $('iUnit').value = ''; draw(); };
+$('stockForm').onsubmit = e => { e.preventDefault(); const date = $('kDate').value;
+  const rows = sync.data.items.flatMap((it, i) => $('L' + i).value === '' ? [] : [{ date, item: it.name, left: +$('L' + i).value, inbound: +$('N' + i).value || 0 }]);
+  if (!rows.length) return toast('남은 양을 적어 주세요');
+  sync.change(d => { d.counts.push(...rows); }); $('stockRows').innerHTML = ''; toast('기록했습니다'); draw(); };
 document.addEventListener('click', e => { const t = e.target.dataset;
-  if (t.delSale && confirm(`${t.delSale} 매출 기록을 지울까요?`)) { db.sales = db.sales.filter(s => s.date !== t.delSale); save(); draw(); }
-  if (t.delItem && confirm(`${t.delItem} 품목과 기록을 지울까요?`)) { db.items = db.items.filter(i => i.name !== t.delItem); db.counts = db.counts.filter(c => c.item !== t.delItem); save(); draw(); } });
+  if (t.delSale && confirm(`${t.delSale} 매출 기록을 지울까요? 대시보드의 같은 날 매출과 광고비도 지워집니다.`)) { sync.change(d => { d.sales = d.sales.filter(s => s.date !== t.delSale); }); draw(); }
+  if (t.delItem && confirm(`${t.delItem} 품목과 기록을 지울까요?`)) { sync.change(d => { d.items = d.items.filter(i => i.name !== t.delItem); d.counts = d.counts.filter(c => c.item !== t.delItem); }); draw(); } });
 
 function draw() {
+  if (!sync) return;
+  const db = sync.data, typed = new Map([...document.querySelectorAll('#stockRows input')].map(i => [i.dataset.k, i.value])); // 다시 그려도 입력 중인 재고는 유지
   $('salesList').innerHTML = '<tr><th>날짜</th><th>매출</th><th>주문</th><th>광고</th><th></th></tr>' + (db.sales.slice(0, 14).map(s =>
     `<tr><td>${s.date}</td><td>${won(s.amount)}</td><td>${s.orders || '—'}</td><td>${s.ad ? '켬' : ''}</td><td><button class="del" data-del-sale="${s.date}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">아직 기록이 없습니다.</td></tr>');
   $('stockRows').innerHTML = db.items.length ? db.items.map((it, i) =>
-    `<div class="row"><label>${esc(it.name)} 남은 양(${esc(it.unit)})<input id="L${i}" type="number" inputmode="decimal" min="0" step="any"></label><label>들어온 양(${esc(it.unit)})<input id="N${i}" type="number" inputmode="decimal" min="0" step="any"></label></div>`).join('') : '<p class="note">먼저 위에서 품목을 추가하세요.</p>';
+    `<div class="row"><label>${esc(it.name)} 남은 양(${esc(it.unit)})<input id="L${i}" data-k="L${esc(it.name)}" type="number" inputmode="decimal" min="0" step="any"></label><label>들어온 양(${esc(it.unit)})<input id="N${i}" data-k="N${esc(it.name)}" type="number" inputmode="decimal" min="0" step="any"></label></div>`).join('') : '<p class="note">먼저 위에서 품목을 추가하세요.</p>';
+  document.querySelectorAll('#stockRows input').forEach(i => { i.value = typed.get(i.dataset.k) ?? ''; });
   const t = today(), w = weekSummary(db.sales, t), a = adSplit(db.sales);
   $('dashNote').textContent = `최근 7일(${w.days}일 기록) 기준`;
   $('kpis').innerHTML = `<div><small>최근 7일 매출</small><strong>${won(w.amount)}</strong></div><div><small>그 전 7일 대비</small><strong>${w.change == null ? '—' : (w.change >= 0 ? '+' : '') + Math.round(w.change * 100) + '%'}</strong></div><div><small>객단가</small><strong>${won(w.ticket)}</strong></div><div><small>일평균: 광고 켠 날 / 안 켠 날</small><strong>${won(a.ad)} / ${won(a.noAd)}</strong></div>`;
@@ -78,7 +83,12 @@ function draw() {
   $('stockTable').innerHTML = '<tr><th>품목</th><th>남은 양</th><th>주 사용량</th><th>소진 예상</th><th></th></tr>' + (st.map(s =>
     `<tr><td>${esc(s.name)}</td><td>${s.left ?? '—'} ${esc(s.unit)}</td><td>${s.weekly == null ? '—' : +s.weekly.toFixed(1) + ' ' + esc(s.unit)}</td><td class="${s.daysLeft != null && s.daysLeft <= 7 ? 'warn' : ''}">${s.daysLeft == null ? '—' : Math.floor(s.daysLeft) + '일'}</td><td><button class="del" data-del-item="${esc(s.name)}">지우기</button></td></tr>`).join('') || '<tr><td colspan="5">재고 품목이 없습니다.</td></tr>');
 }
-$('gateBackup').onclick = $('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: 'application/json' })); a.download = `매출재고_${today()}.json`; a.click(); };
+const saveFile = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$('exp').onclick = () => { const { sales, items, counts } = sync.data; saveFile(`매출재고_${today()}.json`, JSON.stringify({ sales, items, counts }, null, 1)); };
+$('oldNote').hidden = !old;
+$('oldBackup').onclick = () => saveFile(`매출재고_이기기_${today()}.json`, old);
 $('imp').onchange = async e => { try { const v = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(v.sales) || !Array.isArray(v.items) || !Array.isArray(v.counts)) throw 0;
-  if (confirm('지금 기록을 백업 파일 내용으로 바꿀까요?')) { db = v; save(); draw(); toast('불러왔습니다'); } } catch { toast('백업 파일이 아닙니다'); } e.target.value = ''; };
+  const n = normData(v);
+  if (confirm(`매출 ${n.sales.length}일, 품목 ${n.items.length}개를 이 브랜드 계정에 더할까요? 계정에 이미 있는 기록은 바꾸지 않습니다.`)) {
+    sync.change(d => { for (const k of ['sales', 'items', 'counts']) d[k] = [...n[k], ...d[k]]; }); draw(); toast('불러왔습니다'); } } catch { toast('백업 파일이 아닙니다'); } e.target.value = ''; };
 </script></body></html>

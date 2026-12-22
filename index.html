@@ -9,7 +9,10 @@ body{background:var(--bg);color:var(--ink);letter-spacing:-.2px}
 .hd .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
 .hd .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.05em;font-size:1.15rem}
 .hd nav{flex:1;gap:20px;min-width:0}.hd nav a{padding:18px 0 15px;font-size:.88rem}
-.acct{display:flex;gap:8px;align-items:center;margin-left:auto}
+.acct{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.startf{display:flex;gap:6px;align-items:center}.startf input{font:inherit;font-size:16px;width:9.5em;min-width:0;border:1px solid #d9dce6;border-radius:8px;padding:5px 9px;min-height:32px}.startf input[readonly]{background:#f2f4f8}
+.tlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.tlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:9px;padding:6px 10px;font-size:.88rem;word-break:break-all}
+td.lk{filter:blur(4px)}
 .pill{font-size:.78rem;font-weight:750;border-radius:99px;padding:4px 10px;background:#eef0f6;color:var(--sub);white-space:nowrap}
 .pill.on{background:#e3f6ef;color:var(--good)}.pill.warn{background:#fff3e0;color:#a55a00}.pill.bad{background:#fde8e1;color:var(--bad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d9dce6;background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:.9rem;text-decoration:none;min-height:40px;cursor:pointer}
@@ -104,11 +107,11 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 <header class="hd"><div class="wrap">
 <a class="logo" href="#top"><img src="art/foorend-original.png" alt="FOOREND" width="64" height="32">MKT IN SEOUL</a>
 <nav aria-label="주 메뉴"><a href="#summary">주간 요약</a><a href="#ads">광고</a><a href="#viral">바이럴</a><a href="#seeding">시딩</a><a href="#report-card">성적표</a><a href="#basics">기본기</a><a href="#pro">PRO</a><a href="#agency">대행</a></nav>
-<div class="acct"><span id="authBox" class="who" hidden><button class="btn sm" id="loginBtn" type="button">로그인</button><span class="who" id="whoBox" hidden><b id="whoName"></b><button class="pill" id="savePill" type="button" hidden></button><button class="btn sm" id="logoutBtn" type="button">로그아웃</button></span></span><span class="pill" id="subPill">확인 중</span><button class="btn sm" id="openCode" type="button">PRO 코드 열기</button><a class="btn sm pri" href="#pro">구독 신청</a></div>
+<div class="acct"><span id="authBox" class="who" hidden><button class="btn sm" id="loginBtn" type="button">로그인</button><span class="who" id="whoBox" hidden><b id="whoName"></b><button class="pill" id="savePill" type="button" hidden></button><button class="btn sm" id="logoutBtn" type="button">로그아웃</button></span></span><span class="pill" id="subPill">확인 중</span><form class="startf" id="startForm"><input id="brandIn" maxlength="40" placeholder="브랜드명" aria-label="브랜드명" autocomplete="organization"><button class="btn sm pri" type="submit" id="startBtn">PRO 시작</button></form></div>
 </div></header>
 
 <main class="wrap" id="top">
-<div class="hero"><div><h1>내 가게 매출과 광고, 바이럴을 한 화면에서</h1><p>무료로 예시 매장을 둘러보고, PRO 월 200,000원 구독으로 내 가게 숫자를 넣어 씁니다. 네이버 플레이스 광고 대행은 별도입니다.</p></div>
+<div class="hero"><div><h1>내 가게 매출과 광고, 바이럴을 한 화면에서</h1><p>무료로 예시 매장을 둘러보고, PRO 월 200,000원 구독으로 내 가게 숫자를 넣어 씁니다. 네이버 플레이스 광고 대행은 별도입니다.<b id="payHero" hidden> 지금은 카드 결제 준비 중입니다.</b></p></div>
 <div class="seg" id="mode" role="group" aria-label="데이터 선택"><button type="button" data-m="example" aria-pressed="true">예시 매장</button><button type="button" data-m="mine" aria-pressed="false">내 가게 · PRO</button></div></div>
 <p class="warnbox" id="modeNote" hidden></p>
 
@@ -208,11 +211,8 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 <div class="card"><h3 id="repTitle"></h3><div class="scroll" id="repTable"></div><div id="repNotes"></div>
 <div class="form two" style="margin-top:12px"><label>보고서 매장명<input id="repStore" placeholder="예: 성수식탁"></label><label>로고(PNG·JPG)<input id="repLogo" type="file" accept="image/png,image/jpeg"></label></div>
 <div class="row-actions"><button class="btn pri" type="button" id="printBtn">PDF로 저장 · 인쇄</button><span class="note">인쇄 창에서 'PDF로 저장'을 고르세요.</span></div></div>
-<div class="card form"><h3>광고비 손익분기</h3><small>광고비를 메우려면 주문이 몇 건 더 필요한지 계산합니다.</small>
-<label style="margin-top:10px">광고비(원)<input id="beSpend" type="number" min="0" step="1"></label>
-<label style="margin-top:8px">객단가(원)<input id="beTicket" type="number" min="0" step="1"></label>
-<label style="margin-top:8px">변동비율(%) · 원가·수수료 등<input id="beVar" type="number" min="0" max="99" step="1" value="40"></label>
-<p class="hint" id="beOut" aria-live="polite"></p><p class="note">추가 주문 하나가 객단가만큼 매출을 내고 그중 변동비를 뺀 만큼 남는다고 가정합니다.</p></div>
+<div class="card"><h3>직전 기간 대비 변화 <span class="tag">자동 계산</span></h3><small>성적표 기간의 매출·주문·광고비 기록으로 계산합니다. 따로 넣을 값은 없습니다.</small>
+<div id="chgOut" aria-live="polite"></div><p class="note">기록이 없는 기간은 0으로 치지 않고 비교하지 않습니다.</p></div>
 </div></section>
 
 <!-- 기본기 (기존 기능 유지) -->
@@ -232,36 +232,33 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 <div><dt>CPM</dt><dd><code>광고비 ÷ 노출 × 1,000</code> 메타 광고 비용을 가늠할 때 씁니다.</dd></div>
 <div><dt>조회·전화·길찾기</dt><dd>네이버 플레이스 통계의 행동 수. 대행 고객 보고서에서만 캠페인별로 나눠 보여 주며, 실제 방문 수와는 다릅니다.</dd></div>
 <div><dt>자연 / 협찬 / 미확인</dt><dd>대가 없이 올라온 글, 대가를 받은 글, 판단할 근거가 없는 글. 협찬 뒤 자연 언급이 늘었는지 함께 봅니다.</dd></div>
-<div><dt>손익분기 주문 수</dt><dd><code>광고비 ÷ (객단가 × (1 − 변동비율))</code> 올림.</dd></div>
 </dl></section>
 
 <!-- PRO 구독 -->
 <section class="sec" id="pro">
 <div class="shead"><div><h2>PRO 월 구독</h2><p>예시 화면은 무료입니다. 내 가게 숫자를 넣어 쓰려면 PRO가 필요합니다.</p></div></div>
 <div class="grid g21">
-<div class="card price"><span class="tag">PRO</span><div style="margin:8px 0"><b>월 200,000원</b> <span class="note">1개월 이용권</span></div>
+<div class="card price"><span class="tag">PRO</span><div style="margin:8px 0"><b>월 200,000원</b> <span class="note">브랜드 하나당 · 카드 자동결제</span> <span class="tag" id="payTag" hidden>결제 준비 중</span></div>
 <p class="note" style="margin:0">출시 알림을 사전 신청한 분은 첫 달만 100,000원(50%)이고, 2개월차부터 월 200,000원입니다. <a class="link" href="#early">사전 신청</a></p>
 <ul><li>매일 매출·주문·광고비 입력과 기간 비교, 매출 CSV 불러오기·저장</li><li>인스타그램·유튜브 게시물 CSV로 바이럴 대시보드와 협찬 전후 비교</li><li>시딩 후보·제안 메시지·협찬 진행 상태 저장</li><li>주간·월간 성적표 PDF, 메타 광고 예시 표 전체</li>
 <li id="tool-record"><a class="link" href="tool/record.html">매출·재고 기록</a> · <a class="link" href="tool/keyword.html" id="tool-keyword">검색어 만들기</a> 도구</li></ul>
-<p class="note">결제 연결 전이라 신청을 받고 운영자가 확인한 뒤 1개월 이용권을 보내 드립니다. 이용권은 이 기기 브라우저에 저장되고, 만료 전에 갱신 이용권을 넣으면 남은 기간 뒤로 한 달이 이어집니다. 만료돼도 입력한 기록은 지워지지 않습니다.</p>
-<div class="row-actions"><button class="btn" type="button" data-open-code>이용권 넣기</button></div>
+<h3 style="margin-top:14px">시작하는 법</h3>
+<ol class="note" style="padding-left:18px;margin:4px 0"><li>맨 위에 브랜드명을 적고 'PRO 시작'을 누릅니다.</li><li>개인 계정으로 로그인하거나 가입합니다. 브랜드 하나에 계정 하나입니다.</li><li id="payStep">결제 금액을 확인하고 자동결제에 동의해야 카드 등록 창으로 갑니다. 결제가 확인되면 그 브랜드의 PRO가 열립니다.</li></ol>
+<p class="warnbox" id="payNote" role="status" hidden></p>
 <h3 style="margin-top:14px">내 구독 상태</h3><p id="subDetail" class="hint"></p>
-<div id="billBox" hidden><h3 style="margin-top:14px">카드 자동결제 <span class="tag">테스트</span></h3><p class="hint" id="billState"></p>
+<div id="billBox" hidden><h3 style="margin-top:14px">카드 자동결제 <span class="tag" id="billTag" hidden></span></h3><p class="hint" id="billState"></p><p style="margin:6px 0"><b id="billPrice"></b></p>
 <div class="row-actions"><button class="btn pri" type="button" id="billStart">카드 등록하고 월 200,000원 자동결제</button><button class="btn" type="button" id="billCancel" hidden>자동결제 해지</button></div>
-<p class="note">토스페이먼츠 테스트 결제라 실제 돈이 나가지 않습니다. 결제가 확인되면 이 계정의 PRO가 30일 열리고, 끝나기 하루 전에 다음 달을 결제합니다. 해지하면 이미 결제한 기간까지 쓰고 그 뒤로는 결제하지 않습니다. 오른쪽 신청 폼도 그대로 쓸 수 있습니다.</p></div>
-<p class="note" id="storeNote">입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.</p></div>
-<div class="card"><h3>PRO 월 구독 신청</h3><small>네이버 플레이스 광고 대행과 별개인 신청입니다. 신청 방법을 골라 주세요.</small>
-<div class="choice" role="group" aria-label="PRO 신청 방법">
-<div><b>1. 일반 구독 신청</b> · 월 200,000원<br><span class="note">아래 폼으로 보내면 운영자가 확인한 뒤 이용권을 보내 드립니다.</span></div>
-<div><b>2. 출시 알림 사전 신청</b> · 첫 달 100,000원, 2개월차부터 월 200,000원<br><span class="note">이메일만 받는 별도 폼입니다. 신청만으로 결제되거나 구독이 시작되지 않습니다.</span><br><a class="btn sm" href="#early" id="toEarly">사전 신청 폼 열기</a></div></div>
-<form class="form proform" id="proAsk">
-<label>가게 이름<input id="pName" required></label>
-<label>연락처(전화 또는 이메일)<input id="pTel" required></label>
-<label>동네·업종<input id="pArea" placeholder="예: 성수동 브런치 카페"></label>
-<label>궁금한 점<textarea id="pMsg" rows="2"></textarea></label>
-<label class="consent"><input type="checkbox" id="pAgree" required> 이용권 발송과 연락을 위해 가게 이름·연락처를 받고, 구독이 끝나면 지웁니다. 동의합니다.</label>
-<button class="btn pri" type="submit">PRO 구독 신청 보내기</button>
-<p class="note">보내기를 누르면 메일 앱이 열립니다. 메일 앱에서 한 번 더 보내기를 눌러야 접수됩니다 · alex@foodtrend.news</p></form></div>
+<p class="note" id="billNote">결제가 확인되면 이 브랜드의 PRO가 30일 열리고, 30일이 끝나면 다음 달을 자동으로 결제합니다. 해지하면 이미 결제한 기간까지 쓰고 그 뒤로는 결제하지 않습니다.</p></div>
+<p class="note" id="storeNote">로그인하지 않으면 예시만 볼 수 있습니다. 로그인한 브랜드의 기록은 서버에 저장되고 이 기기에는 남기지 않습니다.</p></div>
+<div class="card" id="teamCard"><h3>팀 <span class="tag" id="teamTag" hidden></span></h3><p class="note" id="teamState">로그인하면 팀원을 초대하거나 초대 코드로 참여할 수 있습니다.</p>
+<div id="teamOwner" hidden><ul class="tlist" id="teamList"></ul>
+<form class="form row-actions" id="inviteForm"><input id="inviteEmail" type="email" placeholder="함께 쓸 사람 이메일" aria-label="초대할 이메일" required style="flex:1"><button class="btn sm pri" type="submit">초대 코드 만들기</button></form>
+<p class="hint" id="inviteOut" hidden></p></div>
+<form class="form row-actions" id="joinForm" hidden><input id="joinCode" placeholder="받은 초대 코드" aria-label="초대 코드" autocomplete="off" spellcheck="false" style="flex:1"><label class="consent" style="flex:1 0 100%"><input type="checkbox" id="joinAgree" required><span>참여하면 초대한 브랜드의 기록을 팀과 함께 보고 고치며, 소유자에게 내 이메일이 보입니다. 지금 내 계정의 기록은 공유되거나 섞이지 않습니다. 동의합니다.</span></label><button class="btn sm" type="submit">팀 참여</button></form>
+<div class="row-actions"><button class="btn sm" type="button" id="teamLeave" hidden>팀 나가기</button></div>
+<p class="note">팀원은 같은 브랜드의 기록을 함께 보고 고칩니다. 결제와 팀원 관리는 브랜드 소유자만 할 수 있습니다.</p>
+<h3 style="margin-top:16px">출시 알림 사전 신청</h3><p class="note" style="margin:0">사전 신청한 분은 첫 달만 100,000원(50%)이고, 2개월차부터 월 200,000원입니다. 신청만으로 결제되거나 구독이 시작되지 않습니다.</p>
+<div class="row-actions"><a class="btn sm" href="#early" id="toEarly">사전 신청 폼 열기</a></div></div>
 </div></section>
 
 <!-- 출시 알림 사전 신청: #early 주소로 열린다. 이메일만 받는다 -->
@@ -294,20 +291,16 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 </main>
 <footer class="wrap ft"><span>FOOREND · MKT IN SEOUL</span><span>예시 매장·게시물·광고 수치는 설명용 가상 데이터입니다. 실제 성과가 아닙니다.</span><a class="link" href="https://openinseoul.foodtrend.news/">OPEN IN SEOUL</a></footer>
 
-<dialog id="codeDlg"><h3 style="margin-top:0">PRO 이용권 넣기</h3><p class="hint" id="dlgStatus"></p>
-<form id="codeForm" method="dialog"><label class="note" for="codeIn">운영자에게 받은 이용권 문자열 전체</label><textarea id="codeIn" autocomplete="off" spellcheck="false"></textarea>
-<p class="note" id="codeMsg" role="alert"></p><p class="note" id="legacyNote" hidden>예전 PRO 코드는 월 구독으로 바뀌면서 더 이상 열리지 않습니다. 운영자에게 월 이용권을 요청해 주세요. 이 기기에 입력해 둔 기록은 그대로 있습니다.</p>
-<div class="row-actions"><button class="btn pri" type="submit" value="save">등록</button><button class="btn" type="button" id="dlgClose">닫기</button><a class="btn" href="#pro" id="dlgApply">구독 신청</a></div></form></dialog>
-
 <dialog id="authDlg"><h3 style="margin-top:0">MKT IN SEOUL 계정</h3>
 <div class="seg" id="authTabs" role="group" aria-label="로그인 또는 회원가입"><button type="button" data-t="login" aria-pressed="true">로그인</button><button type="button" data-t="signup" aria-pressed="false">회원가입</button></div>
 <form class="form proform" id="authForm" novalidate>
 <label>이메일<input id="aEmail" type="email" autocomplete="email" inputmode="email" required></label>
 <label>비밀번호 (8자 이상)<input id="aPass" type="password" minlength="8" autocomplete="current-password" required></label>
 <div id="signupOnly" class="proform" style="margin:0" hidden>
-<label>매장 이름<input id="aStore" maxlength="40" placeholder="예: 유미분김밥 당산 본점"></label>
+<label>브랜드명(매장 이름)<input id="aStore" maxlength="40" placeholder="예: 유미분김밥 당산 본점"></label>
+<p class="note" style="margin:0">직원은 본인 이름 대신 소속 브랜드명을 적고, 가입한 뒤 '팀' 칸에 받은 초대 코드를 넣으면 됩니다.</p>
 <label>수집 검색어<input id="aQuery" maxlength="60" placeholder="예: 유미분김밥 당산"></label>
-<p class="note" style="margin:0">계정 하나에 매장 하나입니다. 유튜브는 이 검색어로 공개 영상을 모읍니다. 다른 매장은 다른 계정으로 가입하세요.</p>
+<p class="note" style="margin:0">계정 하나에 브랜드(매장) 하나이고, PRO도 브랜드마다 월 200,000원입니다. 유튜브는 이 검색어로 공개 영상을 모읍니다. 다른 매장은 다른 계정으로 가입하세요.</p>
 <label class="consent"><input type="checkbox" id="aAgree"> 로그인과 수집 결과 저장을 위해 이메일·매장 이름·검색어를 받습니다. 삭제는 alex@foodtrend.news로 요청할 수 있습니다. 동의합니다.</label></div>
 <p class="note" id="authMsg" role="alert"></p>
 <div class="row-actions"><button class="btn pri" type="submit" id="authSubmit">로그인</button><button class="btn" type="button" id="authClose">닫기</button></div>
@@ -317,8 +310,8 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.78rem;font-weight:75
 
 <script type="module">
 import * as D from './tool/dash.js?v=12a44f4';
-import { access, register, statusInfo, LEGACY_KEY, PRICE, EARLY_PRICE } from './subscription/access.js';
-import * as C from './tool/cloud.js';
+import { PRICE, EARLY_PRICE } from './subscription/access.js';
+import * as C from './tool/cloud.js?v=brand1';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -330,52 +323,53 @@ const toast = t => { const e = document.createElement('div'); e.className = 'toa
 const download = (name, text, type = 'text/csv;charset=utf-8') => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
-// ---------- 데이터 출처: 예시(메모리) / 내 가게(이 기기 저장소) ----------
+// ---------- 데이터 출처: 예시(메모리) / 내 가게(로그인한 브랜드의 서버 기록) ----------
 const EX_END = '2026-12-13';
 const EX = { days: D.exampleDays(EX_END), posts: D.examplePosts(EX_END), seeding: {} };
-const REC = 'mkt-record', POSTS = 'mkt-posts', SEED = 'mkt-seeding', REPORT = 'mkt-report';
-const readRec = () => { const r = readJSON(REC, null); return r && Array.isArray(r.sales) ? r : { items: [], counts: [], ...(r || {}), sales: [] }; };
+const REPORT = 'mkt-report';
 // 로그인(서버 있는 배포만)하면 매장 데이터는 계정(sync.data)에만 쓰고 이 기기 저장소는 건드리지 않는다.
 const api = C.client();
-let auth = { available: false, user: null }, sync = null, collected = [], conns = null;
+let auth = { available: null, user: null }, sync = null, collected = [], conns = null;
+// auth.available: null = 서버 확인 전, false = 서버 없는 정적 배포
+let teamInfo = null; // C.teamFor 결과 { available, team } · 못 받았으면 { available: true, team: null, error }
 const cloudOn = () => !!(auth.user && sync);
-const writeSales = sales => { if (cloudOn()) return sync.change(d => { d.sales = sales; }); const r = readRec(); r.sales = sales; localStorage.setItem(REC, JSON.stringify(r)); }; // 재고(items·counts)는 그대로 둔다
-const writePosts = posts => cloudOn() ? sync.change(d => { d.posts = posts; }) : localStorage.setItem(POSTS, JSON.stringify(posts));
+// 팀원이면 자기 매장 이름이 아니라 브랜드 표시명만 쓴다.
+const brandName = () => teamInfo?.team?.brandName || (C.isMember(teamInfo) ? '' : auth.user?.store) || '';
+const writeSales = sales => sync.change(d => { d.sales = sales; });
+const writePosts = posts => sync.change(d => { d.posts = posts; });
 const saveStore = v => { if (cloudOn()) return sync.change(d => { d.store = v; }); const r = readJSON(REPORT, {}); r.store = v; localStorage.setItem(REPORT, JSON.stringify(r)); };
 
 let sub = { ok: false, status: 'none' }, mode = 'example', N = 7, repN = 7, logo = '';
-let bill = null; // GET /api/billing 결과 + uid(받을 때 로그인한 계정). 서버에 토스 테스트 키가 없으면 enabled: false
-const mine = () => mode === 'mine' && sub.ok;
+let bill = null; // GET /api/billing 결과 + uid(받을 때 로그인한 계정). mode: live·test·off, 결제 설정이 없으면 enabled: false
+let wantPay = false; // 상단 'PRO 시작' → 로그인·가입 창을 거쳐 결제 안내로 이어갈지
+const payOff = () => auth.available === false || bill?.enabled === false; // 결제 미설정이 확인됨(응답 전·일시 오류는 false)
+const mine = () => mode === 'mine' && sub.ok && cloudOn();
 function src() {
-  if (mine() && cloudOn()) return { days: sync.data.sales, posts: D.mergePosts(collected, sync.data.posts), seeding: sync.data.seeding, end: today(), mine: true, cloud: true };
-  return mine() ? { days: readRec().sales, posts: readJSON(POSTS, []), seeding: readJSON(SEED, {}), end: today(), mine: true }
+  return mine() ? { days: sync.data.sales, posts: D.mergePosts(collected, sync.data.posts), seeding: sync.data.seeding, end: today(), mine: true }
     : { days: EX.days, posts: EX.posts, seeding: EX.seeding, end: EX_END, mine: false };
 }
 
 // ---------- 구독 ----------
-// 로그인한 계정의 PRO는 서버(운영자) 승인 기간으로만 열린다. 이용권 문자열은 로그인하지 않은 이 기기 전용이다.
+// 로그인한 계정의 PRO는 서버 구독 기간(결제 확인 또는 운영자 승인)으로만 열린다.
+// 로그인하지 않으면 언제나 예시만 보인다. 이 기기에 남은 예전 이용권으로는 열지 않는다.
 const SERVER_LOCK = { expired: ['PRO 만료', 'bad'], revoked: ['PRO 중지', 'bad'], scheduled: ['PRO 시작 전', 'off'], unknown: ['확인 못 함', 'off'] };
-const subInfo = r => r.source !== 'server' ? statusInfo(r)
-  : r.ok ? { tone: 'on', label: 'PRO 승인됨', detail: `운영자가 이 계정을 PRO로 승인했습니다(${C.syncText(r.expMs)}까지).` }
+const startText = () => payOff() ? `예시 화면은 무료입니다. PRO는 브랜드당 월 ${won(PRICE)}원이며, 지금은 카드 결제 준비 중입니다.`
+  : `예시 화면은 무료입니다. PRO는 로그인한 뒤 브랜드당 월 ${won(PRICE)}원 자동결제에 동의하고 카드로 결제하면 열립니다.`;
+const subInfo = r => r.source !== 'server' ? { tone: 'off', label: '무료 예시', detail: startText() }
+  : r.ok ? { tone: 'on', label: 'PRO 이용 중', detail: `${brandName() || '이 브랜드'} PRO가 ${C.syncText(r.expMs)}까지 열려 있습니다.` }
   : { tone: (SERVER_LOCK[r.status] || [, 'off'])[1], label: (SERVER_LOCK[r.status] || ['무료 예시'])[0],
-    detail: `${C.proText(conns)}. 로그인한 계정의 PRO는 구독 신청 뒤 운영자가 서버에서 승인하면 켜집니다.` };
+    detail: `${C.proText(conns)}. ${C.isMember(teamInfo) ? '팀원은 결제하지 않습니다. 브랜드 소유자가 결제하면 함께 열립니다.' : payOff() ? '카드 결제는 아직 준비 중입니다.' : `카드 결제(브랜드당 월 ${won(PRICE)}원)가 확인되면 열립니다.`}` };
 // 계정 데이터(sync)를 못 불러왔거나 연결 상태를 못 받았으면 열지 않는다.
 let subTimer = 0;
-async function checkSub() {
+function checkSub() {
   clearTimeout(subTimer);
-  const u = auth.user;
-  const r = u ? (sync ? C.serverAccess(conns) : { ok: false, status: 'unknown', source: 'server' }) : await access(localStorage);
-  if (auth.user !== u) return; // 기다리는 사이 로그아웃·계정 변경
-  sub = r;
+  sub = !auth.user ? { ok: false, status: 'none' } : sync ? C.serverAccess(conns) : { ok: false, status: 'unknown', source: 'server' };
   if (sub.ok && sub.source === 'server') subTimer = setTimeout(checkSub, Math.min(sub.expMs - Date.now() + 1000, 2 ** 31 - 1)); // 승인 기간이 끝나면 화면에서도 잠금
   const info = subInfo(sub);
   $('subPill').textContent = info.label; $('subPill').className = 'pill ' + info.tone;
-  $('subDetail').textContent = info.detail; $('dlgStatus').textContent = info.detail;
-  $('legacyNote').hidden = !(localStorage.getItem(LEGACY_KEY) && !sub.ok && !auth.user);
-  $('codeIn').disabled = sub.status === 'unconfigured' || !!auth.user;
-  $('codeForm').querySelector('[type=submit]').disabled = sub.status === 'unconfigured' || !!auth.user;
+  $('subDetail').textContent = info.detail;
   if (mode === 'mine' && !sub.ok) showModeNote();
-  if (auth.user && bill?.enabled && bill.uid !== auth.user.id) refreshBill(); else drawBill();
+  if (auth.user && bill && bill.uid !== auth.user.id) refreshBill(); else drawBill();
   render();
 }
 function showModeNote() {
@@ -387,19 +381,6 @@ function showModeNote() {
     : `내 가게 화면은 PRO 월 구독 이용자만 열 수 있습니다. ${info.detail} 지금은 예시 매장을 보여 줍니다.`)
     + (auth.user ? ' 자동 수집 결과는 바이럴 구역의 "자동 수집 결과"에서 볼 수 있습니다.' : '');
 }
-const openDlg = () => { $('codeMsg').textContent = ''; $('codeDlg').showModal(); };
-$('openCode').onclick = openDlg;
-document.querySelectorAll('[data-open-code]').forEach(b => b.onclick = openDlg);
-$('dlgClose').onclick = () => $('codeDlg').close();
-$('dlgApply').addEventListener('click', () => $('codeDlg').close());
-$('codeForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (auth.user) { $('codeMsg').textContent = '로그인한 계정은 운영자가 서버에서 PRO를 승인하면 켜집니다. 이용권 문자열은 로그인하지 않은 이 기기 전용입니다.'; return; }
-  const r = await register($('codeIn').value.trim(), localStorage);
-  if (r.renewed) { $('codeIn').value = ''; $('codeDlg').close(); toast('이용권을 등록했습니다'); mode = 'mine'; setPressed('mode', 'm', 'mine'); await checkSub(); return; }
-  const why = { '고객 불일치': '이미 다른 가게의 이용권이 이 기기에 등록돼 있습니다. 운영자에게 문의해 주세요.', '기존보다 짧은 기간': '지금 등록된 이용권보다 기간이 짧아 바꾸지 않았습니다.' }[r.reason];
-  $('codeMsg').textContent = why || subInfo(r).detail;
-});
 
 function setPressed(id, key, val) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[key] === String(val)))); }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; setPressed('mode', 'm', mode); showModeNote(); render(); });
@@ -423,7 +404,7 @@ function drawKpi(s) {
     + cell('객단가', cur.ticket == null ? '—' : won(cur.ticket) + '원', cur.ticket == null ? '<small class="note">주문 수를 적은 날이 없음</small>' : delta(cur.ticket, prev.ticket))
     + cell('매출 대비 광고비', cur.ratio == null ? '—' : pct(cur.ratio, 2), delta(cur.ratio, prev.ratio, { pp: true, invert: true }));
   const from = D.fromDay(D.toDay(s.end) - N + 1);
-  $('rangeText').textContent = `${s.cloud ? `${auth.user.store || '내 가게'} · 계정 기록` : s.mine ? '내 가게 · 이 기기 기록' : '성수식탁(가상 매장) · 가상 데이터'} · ${md(from)} – ${md(s.end)} · 기록 ${cur.recorded}/${N}일 · 직전 ${N}일 대비`;
+  $('rangeText').textContent = `${s.mine ? `${brandName() || '내 가게'} · 계정 기록` : '성수식탁(가상 매장) · 가상 데이터'} · ${md(from)} – ${md(s.end)} · 기록 ${cur.recorded}/${N}일 · 직전 ${N}일 대비`;
   return { cur, prev };
 }
 function drawChart(s, cur) {
@@ -456,9 +437,12 @@ function drawChannels(cur, prev) {
 // ---------- 광고 표 ----------
 // 잠긴 줄은 실제 값을 화면(DOM)에 넣지 않는다: 같은 길이의 가림 글자만 흐리게 보여 선택·복사·인쇄로 새지 않게 한다.
 const mask = c => String(c ?? '').replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, 'x').replace(/\d/g, '0').replace(/[^\s0.,%:/·()\-]/g, '가');
-const table = (head, rows, visible = rows.length) => `<table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => i >= visible ? `<tr class="blur" aria-hidden="true" inert>${r.map(c => `<td>${mask(c)}</td>`).join('')}</tr>` : `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// keep: 잠긴 줄에서도 그대로 보일 앞쪽 칸 수(성적표의 항목명처럼 값이 아닌 칸만).
+const table = (head, rows, visible = rows.length, keep = 0) => `<table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => i >= visible
+  ? (keep ? `<tr>${r.map((c, j) => j < keep ? `<td>${c}</td>` : `<td class="lk" aria-hidden="true">${mask(c)}</td>`).join('')}</tr>` : `<tr class="blur" aria-hidden="true" inert>${r.map(c => `<td>${mask(c)}</td>`).join('')}</tr>`)
+  : `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const pro = () => sub.ok, vis = n => pro() ? n : Math.min(n, 1);
-const lockline = t => pro() ? '' : `<div class="lockline"><span>🔒 ${t}</span><a class="btn sm pri" href="#pro">PRO 월 구독 신청</a></div>`;
+const lockline = t => pro() ? '' : `<div class="lockline"><span>🔒 ${t}</span><a class="btn sm pri" href="#pro">PRO 시작하기</a></div>`;
 const needPro = what => { if (pro()) return false; toast(`${what}은 PRO 월 구독에서 됩니다`); goPro(); return true; };
 function drawAds(s, cur) {
   if (s.mine) {
@@ -488,9 +472,8 @@ function drawViral(s) {
   const posts = s.posts, cur = D.inWindow(posts, s.end, N), prev = D.inWindow(posts, s.end, N, N);
   const k = D.countKinds(cur), kp = D.countKinds(prev), react = l => l.reduce((a, p) => a + D.reaction(p), 0);
   const sales = D.comparePeriods(s.days, s.end, N);
-  const cb = s.cloud && C.connBadges(conns);
-  $('viralConn').innerHTML = s.cloud ? `<span>${esc(cb.instagram)}</span><span>${esc(cb.youtube)}</span><span>자동 수집 ${collected.length}건 + CSV ${sync.data.posts.length}건</span>`
-    : s.mine ? '<span>Instagram API 연결 안 됨</span><span>YouTube API 연결 안 됨</span><span>게시물은 CSV로 불러옵니다</span>'
+  const cb = s.mine && C.connBadges(conns);
+  $('viralConn').innerHTML = s.mine ? `<span>${esc(cb.instagram)}</span><span>${esc(cb.youtube)}</span><span>자동 수집 ${collected.length}건 + CSV ${sync.data.posts.length}건</span>`
     : '<span>예시 · 가상 계정과 게시물</span><span>Instagram·YouTube API 연결 안 됨</span>';
   const cell = (label, val, d) => `<div class="card kpi"><small>${label}</small><b>${val}</b>${d}</div>`;
   $('viralKpi').innerHTML = !posts.length ? `<div class="card" style="grid-column:1/-1"><p class="note" style="margin:0">아직 불러온 게시물이 없습니다. 아래 '게시물 CSV 불러오기'로 Instagram·YouTube 게시물 목록을 올리세요.</p></div>`
@@ -558,7 +541,7 @@ function drawSeeding(s) {
     <small>게시물 ${c.posts}건 · 반응 중앙값 ${won(c.median)}${c.author ? '' : ' · 공통 태그 ' + esc(c.shared.join(' '))}${c.sponsored ? ` · 협찬 ${c.sponsored}건` : ''}</small></div>
     <select data-acc="${esc(D.accountKey(c))}" data-legacy="${esc(c.account)}" aria-label="${esc(c.channel)} ${esc(c.account)} 진행 상태">${['', ...D.SEED_STATUS].map(o => `<option${(seedOf(s.seeding, c)?.status || '') === o ? ' selected' : ''} value="${o}">${o || '상태'}</option>`).join('')}</select></div>`).join('')
     + (seedCands.length === 1 ? '<p class="note">같은 채널·같은 해시태그로 쓴 다른 계정이 아직 없습니다.</p>' : lockline('나머지 시딩 후보는 PRO에서 보입니다'));
-  $('seedSaveNote').textContent = s.cloud ? '상태는 계정에 저장됩니다.' : s.mine ? '상태는 이 기기에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
+  $('seedSaveNote').textContent = s.mine ? '상태는 계정에 저장됩니다.' : '예시에서는 상태가 저장되지 않습니다.';
   $('cands').dataset.source = JSON.stringify({ title: src0.title, channel: src0.channel });
   writeDm(); drawSeedTable(s);
 }
@@ -576,7 +559,7 @@ function writeDm() {
     $('dmHead').textContent = D.dmHead(t);
     $('dmBlur').textContent = mask(t.split('\n').slice(2).join('\n'));
     $('dmCta').innerHTML = pro() ? '<span>🔒 전체 문구 편집과 복사는 내 가게 화면에서 됩니다</span><button class="btn sm pri" type="button" id="dmMine">내 가게 화면으로</button>'
-      : '<span>🔒 전체 문구, 맞춤 편집과 복사는 PRO에서 됩니다</span><a class="btn sm pri" href="#pro">PRO 월 구독 신청</a>';
+      : '<span>🔒 전체 문구, 맞춤 편집과 복사는 PRO에서 됩니다</span><a class="btn sm pri" href="#pro">PRO 시작하기</a>';
     $('dmNote').textContent = '예시 문구입니다. 고유명사는 모두 ㅇㅇ으로 가렸습니다.';
     return;
   }
@@ -600,9 +583,9 @@ $('cands').addEventListener('change', e => {
   if (!pro() && sel.closest('.cand')?.dataset.i !== '0') { drawSeeding(s); return; }
   // 같은 이름이라도 채널이 다르면 다른 계정: 상태 키는 '채널:계정'. 예전 키(계정만)는 새 키로 옮긴다.
   const put = m => { delete m[sel.dataset.legacy]; if (sel.value) m[sel.dataset.acc] = { status: sel.value, at: new Date().toISOString() }; else delete m[sel.dataset.acc]; };
-  if (s.cloud) { sync.change(d => put(d.seeding)); s.seeding = sync.data.seeding; }
-  else { put(s.seeding); if (s.mine) localStorage.setItem(SEED, JSON.stringify(s.seeding)); }
-  drawSeedTable(s); toast(s.cloud ? '상태를 계정에 저장합니다' : s.mine ? '상태를 저장했습니다' : '예시라 저장하지 않았습니다');
+  if (s.mine) { sync.change(d => put(d.seeding)); s.seeding = sync.data.seeding; }
+  else put(s.seeding);
+  drawSeedTable(s); toast(s.mine ? '상태를 계정에 저장합니다' : '예시라 저장하지 않았습니다');
 });
 $('dmStore').oninput = () => { writeDm(); saveStore($('dmStore').value); if (!$('repStore').value) drawReport(src()); };
 $('dmOffer').oninput = writeDm;
@@ -611,7 +594,7 @@ $('dmCta').addEventListener('click', e => { if (e.target.id === 'dmMine') $('mod
 $('copyDm').onclick = async () => { if (!dmOpen()) { if (pro()) toast('전체 문구 복사는 내 가게 화면에서 됩니다'); else needPro('메시지 전체 복사와 편집'); return; }
   try { await navigator.clipboard.writeText($('dm').value); $('dmNote').textContent = '복사했습니다. 자동으로 보내지 않습니다.'; } catch { $('dm').select(); $('dmNote').textContent = '선택한 문구를 ⌘C 또는 Ctrl+C로 복사하세요.'; } };
 
-// ---------- 성적표·손익분기 ----------
+// ---------- 성적표 ----------
 let lastRep = null;
 function drawReport(s) {
   const { cur, prev } = D.comparePeriods(s.days, s.end, repN), pc = D.inWindow(s.posts, s.end, repN), pp = D.inWindow(s.posts, s.end, repN, repN);
@@ -628,7 +611,7 @@ function drawReport(s) {
     ['매출 기록한 날', `${cur.recorded}/${repN}일`, `${prev.recorded}/${repN}일`, '']];
   const title = `${store} ${repN === 7 ? '주간' : '월간'} 마케팅 성적표`, range = `${from} – ${s.end} · 직전 ${repN}일 대비${s.mine ? '' : ' · 예시 데이터'}`;
   $('repTitle').innerHTML = `${esc(title)} <small class="note">${range}</small>`;
-  const tbl = table(['항목', `이번 ${repN}일`, `직전 ${repN}일`, '변화'], rows, vis(rows.length));
+  const tbl = table(['항목', `이번 ${repN}일`, `직전 ${repN}일`, '변화'], rows, vis(rows.length), 1); // 무료도 항목명은 보이고 매출 아래 값만 가림
   $('repTable').innerHTML = tbl + lockline('주문·객단가·광고비·언급 비교와 PDF 저장은 PRO에서 됩니다');
   const notes = [];
   if (!cur.recorded) notes.push('이 기간 매출 기록이 없어 비교하지 않았습니다.');
@@ -640,28 +623,34 @@ function drawReport(s) {
   }
   if (!pro()) notes.length = 0;
   $('repNotes').innerHTML = notes.map(n => `<p class="hint">${esc(n)}</p>`).join('');
-  lastRep = { title, range, tbl, notes, s, cur };
-  if (document.activeElement?.id !== 'beSpend') $('beSpend').value = Math.round(cur.spend);
-  if (document.activeElement?.id !== 'beTicket') $('beTicket').value = cur.ticket == null ? '' : Math.round(cur.ticket);
-  drawBE();
+  const ordDays = o => D.inWindow(s.days, s.end, repN, o).filter(d => +d.orders > 0).length;
+  const chg = changeSummary(cur, prev, repN, [ordDays(0), ordDays(repN)]);
+  lastRep = { title, range, tbl, notes, s, chg };
+  $('chgOut').innerHTML = pro() ? chg.map(t => `<p class="hint">${esc(t)}</p>`).join('') : lockline('직전 기간 대비 증감은 PRO에서 보입니다');
 }
-function drawBE() {
-  const r = D.breakEven({ spend: +$('beSpend').value, ticket: +$('beTicket').value, variable: +$('beVar').value });
-  const ok = ['beSpend', 'beTicket', 'beVar'].every(id => $(id).value !== '' && $(id).validity.valid);
-  $('beOut').textContent = !ok || !r ? '광고비, 객단가(0보다 큼), 변동비율(0~99%)을 확인하세요.'
-    : `주문 1건이 남기는 돈 ${won(r.margin)}원 · 광고비를 메우려면 추가 주문 ${won(r.orders)}건(매출 ${won(r.sales)}원)이 필요합니다.`
-      + (lastRep?.cur.orders ? ` 이 기간 전체 주문은 ${won(lastRep.cur.orders)}건이었습니다.` : '');
-  return r && ok ? $('beOut').textContent : '';
+// 직전 기간 대비 매출 증감액·주문 증감 건수·광고비 비중 변화. 기록이 없는 쪽이 있으면 0으로 보지 않고 비교하지 않았다고 쓴다.
+// [oc, op]: 이번·직전 기간에 주문 수를 적은 날 수
+function changeSummary(cur, prev, n, [oc, op]) {
+  if (!cur.recorded || !prev.recorded) return [`${cur.recorded ? '직전' : '이번'} ${n}일 매출 기록이 없어 비교하지 않았습니다.`];
+  const say = (label, d, same, text, up, down) => Math.abs(d) < same ? `${label} 직전 ${n}일과 같습니다.` : `${label} 직전 ${n}일보다 ${text} ${d > 0 ? up : down}.`;
+  const a = cur.amount - prev.amount, o = cur.orders - prev.orders, r = D.pointDiff(cur.ratio, prev.ratio);
+  const out = [say('매출은', a, .5, won(Math.abs(a)) + '원', '늘었습니다', '줄었습니다'),
+    oc && op ? say('주문은', o, .5, won(Math.abs(o)) + '건', '늘었습니다', '줄었습니다') : '주문 수를 적지 않은 기간이 있어 주문은 비교하지 않았습니다.',
+    r != null && cur.spend && prev.spend ? say('매출 대비 광고비 비중은', r, .005, `${Math.abs(r).toFixed(2)}%p`, '올랐습니다', '내렸습니다')
+      : '광고비나 매출 금액이 없는 기간이 있어 광고비 비중은 비교하지 않았습니다.'];
+  if (cur.recorded < n || prev.recorded < n) out.push(`매출을 적은 날은 이번 ${cur.recorded}/${n}일, 직전 ${prev.recorded}/${n}일입니다. 빠진 날이 있어 실제 증감과 다를 수 있습니다.`);
+  if (oc && op && (oc < cur.recorded || op < prev.recorded)) out.push(`주문 수를 적은 날은 이번 ${oc}일, 직전 ${op}일입니다. 적지 않은 날의 주문은 증감에 들어 있지 않습니다.`);
+  if (cur.adNoSpend || prev.adNoSpend) out.push(`광고를 켰다고 표시하고 광고비를 안 적은 날이 이번 ${cur.adNoSpend}일, 직전 ${prev.adNoSpend}일 있어 광고비 비중이 실제보다 낮게 나올 수 있습니다.`);
+  return out;
 }
-['beSpend', 'beTicket', 'beVar'].forEach(id => $(id).addEventListener('input', drawBE));
 $('repStore').oninput = () => { saveStore($('repStore').value); drawReport(src()); };
 $('repLogo').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 2e6) { toast('2MB 이하 이미지만 넣을 수 있습니다'); e.target.value = ''; return; } const fr = new FileReader(); fr.onload = () => { logo = fr.result; toast('로고를 넣었습니다'); }; fr.readAsDataURL(f); };
 $('printBtn').onclick = () => {
   if (!lastRep || needPro('성적표 PDF 저장·인쇄')) return;
-  const be = drawBE();
   $('report').innerHTML = `<header><div><h1 style="margin:0;font-size:22px">${esc(lastRep.title)}</h1><small>${esc(lastRep.range)}</small></div>${logo ? `<img src="${logo}" alt="로고">` : ''}</header>`
-    + lastRep.tbl + lastRep.notes.map(n => `<p>${esc(n)}</p>`).join('') + (be ? `<h3>광고비 손익분기</h3><p>${esc(be)} (광고비 ${won(+$('beSpend').value)}원 · 객단가 ${won(+$('beTicket').value)}원 · 변동비율 ${esc($('beVar').value)}%)</p>` : '')
-    + `<p style="font-size:11px;color:#555;margin-top:18px">MKT IN SEOUL · ${lastRep.s.cloud ? '계정에 입력한 기록과 자동 수집 결과 기준' : lastRep.s.mine ? '이 기기에 입력한 기록 기준' : '가상 예시 데이터 · 실제 성과 아님'} · 광고비율은 전체 매출 기준이며 광고가 만든 매출을 뜻하지 않습니다.</p>`;
+    + lastRep.tbl + lastRep.notes.map(n => `<p>${esc(n)}</p>`).join('')
+    + `<h3>직전 기간 대비 변화</h3>${lastRep.chg.map(t => `<p>${esc(t)}</p>`).join('')}`
+    + `<p style="font-size:11px;color:#555;margin-top:18px">MKT IN SEOUL · ${lastRep.s.mine ? '계정에 입력한 기록과 자동 수집 결과 기준' : '가상 예시 데이터 · 실제 성과 아님'} · 광고비율은 전체 매출 기준이며 광고가 만든 매출을 뜻하지 않습니다.</p>`;
   window.print();
 };
 
@@ -696,7 +685,7 @@ $('salesTemplate').onclick = () => download('매출_양식.csv', D.toCSV([D.SALE
 $('postFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (!mine()) return toast('게시물 CSV는 PRO 내 가게 화면에서 불러옵니다');
-  const { rows, errors } = D.postsFromCSV(await f.text()), old = cloudOn() ? sync.data.posts : readJSON(POSTS, []), have = new Set(src().posts.map(D.postKey));
+  const { rows, errors } = D.postsFromCSV(await f.text()), old = sync.data.posts, have = new Set(src().posts.map(D.postKey));
   if (!rows.length) { $('postMsg').textContent = errors.slice(0, 3).join(' ') || '읽을 줄이 없습니다.'; return; }
   const keys = new Set(rows.map(D.postKey)), overlap = [...keys].filter(k => have.has(k)).length, dupIn = rows.length - keys.size;
   const msg = `게시물 ${keys.size}건 읽음${overlap ? ` · 이미 있는 게시물 ${overlap}건은 새 값으로 바뀜` : ''}${dupIn ? ` · 파일 안 중복 ${dupIn}줄 합침` : ''}${errors.length ? ` · 못 읽은 줄 ${errors.length}개` : ''}`;
@@ -713,32 +702,28 @@ let lastSrc = null;
 function render() {
   const s = src();
   document.querySelectorAll('[data-src], #srcTag').forEach(t => { t.textContent = s.mine ? '내 가게' : '예시'; t.className = 'tag ' + (s.mine ? 'mine' : 'ex'); });
-  $('entryTag').textContent = s.cloud ? '계정에 저장' : s.mine ? '이 기기에 저장' : '체험 · 저장 안 됨';
-  $('storeNote').textContent = auth.user ? '로그인한 계정의 기록은 서버에 저장되고 이 기기에는 남기지 않습니다. 다른 기기에서도 같은 계정으로 로그인하면 이어집니다. 계정의 PRO는 운영자 승인으로 켜집니다.'
-    : '입력한 숫자는 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다. 기기를 바꿀 땐 CSV로 옮기세요.';
+  $('entryTag').textContent = s.mine ? '계정에 저장' : '체험 · 저장 안 됨';
+  $('storeNote').textContent = auth.user ? `${brandName() || '이 브랜드'} 기록은 서버에 저장되고 이 기기에는 남기지 않습니다. 다른 기기나 팀원이 같은 브랜드로 로그인하면 자동으로 맞춰집니다. 로그인 전 이 기기에 적은 기록은 섞지 않습니다.`
+    : auth.available !== false ? '로그인하지 않으면 예시만 볼 수 있습니다. 로그인한 브랜드의 기록은 서버에 저장되고 이 기기에는 남기지 않습니다.'
+    : '이 주소에는 로그인·결제 서버가 아직 연결되지 않았습니다. 지금은 예시만 볼 수 있습니다.';
   drawCollect(); $('entryTag').className = 'tag ' + (s.mine ? 'mine' : '');
   ['salesFile', 'postFile'].forEach(id => { $(id).disabled = !s.mine; $(id).parentElement.title = s.mine ? '' : 'PRO 내 가게 화면에서 씁니다'; $(id).parentElement.style.opacity = s.mine ? 1 : .5; });
-  const who = s.cloud ? 'cloud:' + auth.user.id : s.mine;
+  const who = s.mine && sync.brandId;
   if (!$('eDate').value || lastSrc !== who) $('eDate').value = s.end;
   lastSrc = who;
   const { cur, prev } = drawKpi(s);
   drawChart(s, cur); drawChannels(cur, prev); drawAds(s, cur); drawViral(s); drawSeeding(s); drawReport(s);
 }
 
-// 신청 폼 두 개는 따로 보낸다: 하단 #ask = 네이버 플레이스 대행만, #pro 안 #proAsk = PRO 월 구독만.
+// 하단 #ask = 네이버 플레이스 대행 메일 신청만. PRO는 메일 신청 없이 상단 브랜드명 → 로그인·가입 → 카드 결제로 바로 간다.
 const mail = (subject, body) => { location.href = `mailto:alex@foodtrend.news?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
-const PLACE = '네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)', PRO_PLAN = `PRO 월 구독 (월 ${won(PRICE)}원)`;
-function goPro() { $('proAsk').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('pName').focus({ preventScroll: true }), 350); if (location.hash !== '#pro') history.replaceState(null, '', '#pro'); }
-// 상단 구독 신청·잠금 CTA·이용권 창의 신청 버튼은 모두 PRO 신청 폼으로 바로 간다(nav의 PRO 메뉴는 구역 맨 위로).
+const PLACE = '네이버 플레이스 광고 대행 (월 200,000원 · 광고비 별도)';
+function goPro() { $('pro').scrollIntoView({ behavior: 'smooth', block: 'start' }); if (!$('brandIn').readOnly) setTimeout(() => $('brandIn').focus({ preventScroll: true }), 350); if (location.hash !== '#pro') history.replaceState(null, '', '#pro'); }
+// 잠금 CTA는 #pro 구역으로 가고 상단 브랜드명 칸에 커서를 둔다(nav의 PRO 메뉴는 기본 이동).
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#pro"]'); if (!a || a.closest('nav')) return; e.preventDefault(); goPro(); });
 $('ask').addEventListener('submit', e => {
   e.preventDefault(); const v = id => $(id).value.trim();
   mail('[MKT IN SEOUL] ' + PLACE, `신청 종류: ${PLACE}\n가게 이름: ${v('fName')}\n동네·업종: ${v('fArea')}\n연락처: ${v('fTel')}\n상담 희망: ${v('fDate') || '아무 때나'} ${v('fTime')}\n개인정보 수집 동의: 예\n\n${v('fMsg')}`);
-  toast('메일 앱에서 보내기를 눌러 주세요');
-});
-$('proAsk').addEventListener('submit', e => {
-  e.preventDefault(); const v = id => $(id).value.trim();
-  mail('[MKT IN SEOUL] ' + PRO_PLAN, `신청 종류: ${PRO_PLAN}\n가게 이름: ${v('pName')}\n동네·업종: ${v('pArea') || '-'}\n연락처: ${v('pTel')}\n개인정보 수집 동의: 예\n\n${v('pMsg')}`);
   toast('메일 앱에서 보내기를 눌러 주세요');
 });
 
@@ -793,49 +778,81 @@ drawBasics();
 // ---------- 계정 (Worker 배포에서만 보임) ----------
 // 로그인·로그아웃할 때 매장 이름·로고·후보 선택·체크리스트를 그 계정(또는 이 기기) 것으로 갈아 끼운다.
 function loadStoreFields() {
-  const store = cloudOn() ? (sync.data.store || auth.user.store) : readJSON(REPORT, {}).store || '';
+  const store = cloudOn() ? (sync.data.store || brandName()) : auth.user ? '' : readJSON(REPORT, {}).store || ''; // 로그인 상태에선 이 기기 값을 쓰지 않는다
   $('dmStore').value = store; $('repStore').value = store; logo = ''; $('repLogo').value = ''; seedSel = 0;
   $('seedSource').innerHTML = ''; $('sponsorPick').innerHTML = ''; $('csvMsg').textContent = ''; $('postMsg').textContent = ''; $('report').innerHTML = '';
-  ['eAmt', 'eOrd', 'eNav', 'eMeta', 'aEmail', 'aPass', 'aStore', 'aQuery', 'codeIn', ...DM_FIELDS].forEach(id => { $(id).value = ''; }); $('aAgree').checked = false; $('dmKind').value = 'invite';
-  done.clear(); (cloudOn() ? sync.data.basics : readJSON('mkt-basics', [])).forEach(i => done.add(i)); drawBasics();
+  ['eAmt', 'eOrd', 'eNav', 'eMeta', 'aEmail', 'aPass', 'aStore', 'aQuery', 'inviteEmail', 'joinCode', ...DM_FIELDS].forEach(id => { $(id).value = ''; });
+  $('inviteOut').hidden = true; $('payNote').hidden = true; $('aAgree').checked = false; $('joinAgree').checked = false; $('dmKind').value = 'invite';
+  done.clear(); (cloudOn() ? sync.data.basics : auth.user ? [] : readJSON('mkt-basics', [])).forEach(i => done.add(i)); drawBasics();
 }
 const SAVE = { pending: ['저장 대기', 'warn'], saving: ['저장 중', 'warn'], saved: ['저장됨', 'on'], error: ['저장 실패 · 다시', 'bad'], stopped: ['저장 멈춤', 'bad'] };
 function showSave(st) { const [t, tone] = SAVE[st] || SAVE.saved; $('savePill').hidden = false; $('savePill').textContent = t; $('savePill').className = 'pill ' + tone; $('savePill').disabled = st !== 'error'; }
 $('savePill').onclick = () => sync?.flush().catch(saveFailed);
+let needLogin = false; // 브랜드가 바뀌어 멈춘 뒤에는 직접 다시 로그인할 때까지 자동으로 세션을 열지 않는다
 function saveFailed(e) {
+  if (e.code === 'brand') {
+    endSession(); needLogin = true; setAuthTab('login'); $('authMsg').textContent = e.message;
+    if (!$('authDlg').open) $('authDlg').showModal();
+    return;
+  }
   if (e.code === 'account' || e.status === 401) { toast(e.message); endSession(); recheck(); return; }
   toast('저장하지 못했습니다: ' + e.message);
 }
 function drawAuth() {
   $('authBox').hidden = !auth.available; $('loginBtn').hidden = !!auth.user; $('whoBox').hidden = !auth.user;
-  $('whoName').textContent = auth.user ? (auth.user.store || auth.user.email) : ''; $('whoName').title = auth.user?.email || '';
+  $('whoName').textContent = auth.user ? (brandName() || auth.user.email) : ''; $('whoName').title = auth.user?.email || '';
   if (!auth.user) $('savePill').hidden = true;
+  drawStart(); drawTeam();
 }
 async function startSession(user) {
-  endSession(true);
+  endSession(true); needLogin = false;
   auth.user = user; drawAuth();
-  const s = C.createSync({ api, userId: user.id, onState: showSave, onError: saveFailed,
+  // 팀 정보의 브랜드 ID를 세션에 고정한다. 데이터의 brandId가 다르면 열지 않는다.
+  let ti; try { ti = await C.teamFor(api, user.id); } catch (e) { ti = { available: true, team: null, error: e.message }; if (e.code === 'account') { if (auth.user?.id === user.id) saveFailed(e); return; } }
+  if (auth.user?.id !== user.id) return;
+  teamInfo = ti; drawAuth();
+  const s = C.createSync({ api, userId: user.id, brandId: ti.team?.brand ?? null, onState: showSave, onError: e => { if (sync === s) saveFailed(e); },
     onMerged: posts => { collected = posts; toast('다른 기기에서 바뀐 내용과 합쳤습니다'); render(); } });
   try { const r = await s.load(); if (auth.user?.id !== user.id) return s.stop(); sync = s; collected = r.posts; showSave('saved'); }
-  catch (e) { s.stop(); toast('계정 데이터를 불러오지 못했습니다: ' + e.message); if (e.status === 401) return endSession(); }
+  catch (e) { s.stop(); if (auth.user?.id !== user.id) return; if (e.code === 'brand') return saveFailed(e); toast('계정 데이터를 불러오지 못했습니다: ' + e.message); if (e.status === 401) return endSession(); }
   if (auth.user?.id !== user.id) return;
   loadStoreFields();
   await refreshConns(); if (auth.user?.id !== user.id) return; // 서버 승인 확인 뒤 잠금 여부를 정한다(실패하면 잠긴 채로)
   if (sub.ok) { mode = 'mine'; setPressed('mode', 'm', 'mine'); showModeNote(); render(); }
 }
 function endSession(quiet) {
-  sync?.stop(); sync = null; auth.user = null; collected = []; conns = null;
+  sync?.stop(); sync = null; auth.user = null; collected = []; conns = null; teamInfo = null; wantPay = false;
   sub = { ok: false, status: 'none' }; clearTimeout(subTimer); // 다음 계정에 이전 계정의 PRO가 남지 않게
   if (quiet) return;
   drawAuth(); mode = 'example'; setPressed('mode', 'm', 'example'); loadStoreFields(); showModeNote(); checkSub();
 }
 async function recheck() {
-  if (!auth.available) return;
+  if (!auth.available || needLogin) return;
   const r = await C.detect(api); if (!r.available) return;
-  if ((r.user?.id || null) === (auth.user?.id || null)) return refreshConns(); // 같은 계정이면 승인 해지·만료만 다시 확인
+  if ((r.user?.id || null) === (auth.user?.id || null)) return autoSync(); // 같은 계정이면 서버 데이터·PRO만 다시 맞춘다
   if (auth.user) { toast('다른 창에서 로그인 상태가 바뀌어 화면을 새로 맞췄습니다'); endSession(); }
   if (r.user) await startSession(r.user);
 }
+// 서버 데이터(다른 기기·팀원 변경)와 서버 PRO(결제·만료·해지)를 자동으로 다시 받는다. 화면이 보일 때 1분마다.
+let pulling = false;
+async function autoSync() {
+  const s = sync, id = auth.user?.id;
+  if (!s || pulling) return;
+  pulling = true;
+  try {
+    const r = await s.pull();
+    if (r && sync === s && auth.user?.id === id) {
+      const posts = JSON.stringify(r.posts) !== JSON.stringify(collected);
+      collected = r.posts;
+      if (r.changed || posts) { loadStoreFieldsSoft(); render(); }
+    }
+  } catch (e) { if (sync === s && (e.code === 'account' || e.status === 401)) saveFailed(e); }
+  finally { pulling = false; }
+  await refreshConns(); await refreshTeam();
+}
+// 자동 동기화 뒤에는 입력 중인 칸은 두고 기본기 체크만 서버 값으로 맞춘다.
+function loadStoreFieldsSoft() { if (!cloudOn()) return; done.clear(); sync.data.basics.forEach(i => done.add(i)); drawBasics(); }
+setInterval(() => { if (document.visibilityState === 'visible' && sync) autoSync(); }, 60000);
 const bc = 'BroadcastChannel' in window ? new BroadcastChannel('mkt-auth') : null;
 if (bc) bc.onmessage = () => recheck();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
@@ -849,7 +866,8 @@ function setAuthTab(t) {
 }
 $('authTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAuthTab(b.dataset.t); });
 $('loginBtn').onclick = () => { setAuthTab('login'); $('authDlg').showModal(); };
-$('authClose').onclick = () => $('authDlg').close();
+$('authClose').onclick = () => { wantPay = false; $('authDlg').close(); };
+$('authDlg').addEventListener('cancel', () => { wantPay = false; });
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = { email: $('aEmail').value.trim(), password: $('aPass').value, store: $('aStore').value.trim(), query: $('aQuery').value.trim() }, up = authTab === 'signup';
@@ -861,8 +879,10 @@ $('authForm').addEventListener('submit', async e => {
     const user = C.validUser(r.user) || C.validUser((await api.me()).user);
     if (!user) throw new Error('로그인 정보를 확인하지 못했습니다.');
     $('aPass').value = ''; $('authDlg').close(); bc?.postMessage('auth');
-    toast(up ? '가입했습니다. 이 계정에 매장 기록이 저장됩니다' : '로그인했습니다');
+    toast(up ? '가입했습니다. 이 계정에 브랜드 기록이 저장됩니다' : '로그인했습니다');
+    const pay = wantPay; wantPay = false;
     await startSession(user);
+    if (pay && auth.user?.id === user.id) await goPay(); // 상단 'PRO 시작'에서 왔으면 바로 결제로
   } catch (err) { $('authMsg').textContent = err.message; }
   finally { $('authSubmit').disabled = false; }
 });
@@ -872,7 +892,7 @@ $('logoutBtn').onclick = async () => {
   endSession(); bc?.postMessage('auth'); toast('로그아웃했습니다. 이 기기에 계정 기록을 남기지 않았습니다');
 };
 
-// 카드 자동결제(토스페이먼츠 테스트). 서버에 키가 있고 로그인했을 때만 보인다. 메일 신청 폼은 그대로 둔다.
+// 카드 자동결제(기존 토스페이먼츠 연동). 서버에 키가 있고 로그인한 브랜드 소유자에게만 보인다. 팀원은 결제하지 않는다.
 async function billReq(method, path, body) {
   const headers = { accept: 'application/json' }; if (body) headers['content-type'] = 'application/json';
   let res; try { res = await fetch(path, { method, credentials: 'same-origin', cache: 'no-store', headers, body: body ? JSON.stringify(body) : undefined }); }
@@ -882,40 +902,153 @@ async function billReq(method, path, body) {
   return j;
 }
 const BILL_TEXT = { none: '등록된 카드가 없습니다.', pending: '카드 등록을 마치지 않았습니다.', canceled: '자동결제를 해지했습니다.', failed: '결제가 되지 않아 자동결제를 멈췄습니다. 카드를 다시 등록해 주세요.' };
+const billTest = b => b?.mode === 'test'; // 서버가 알려 준 결제 모드(live·test). 테스트면 실제 돈이 나가지 않는다
 function drawBill() {
-  const on = !!(auth.user && bill?.enabled && bill.uid === auth.user.id);
+  drawStart();
+  const on = !!(auth.user && bill?.enabled && bill.uid === auth.user.id && !C.isMember(teamInfo));
   $('billBox').hidden = !on; if (!on) return;
+  const test = billTest(bill), live = bill.mode === 'live';
+  $('billTag').hidden = !test && !live; $('billTag').textContent = test ? '테스트' : live ? '실결제' : '';
+  $('billNote').textContent = (test ? '토스페이먼츠 테스트 결제라 실제 돈이 나가지 않습니다. ' : live ? '등록한 카드로 실제 결제됩니다. ' : '')
+    + '결제가 확인되면 이 브랜드의 PRO가 30일 열리고, 30일이 끝나면 다음 달을 자동으로 결제합니다. 해지하면 이미 결제한 기간까지 쓰고 그 뒤로는 결제하지 않습니다.';
   const s = bill.state || { status: 'none' }, lp = s.lastPayment;
   $('billState').textContent = [s.status === 'active' ? `자동결제 중${s.card ? ` · ${s.card}` : ''}${s.nextChargeAt ? ` · 다음 결제 ${C.syncText(s.nextChargeAt)}` : ''}` : BILL_TEXT[s.status] || '',
     lp?.status === 'pending' ? '마지막 결제 결과를 확인하는 중입니다.' : lp?.status === 'failed' ? `마지막 결제 실패(${lp.error || '사유 미상'})` : lp?.paidThrough ? `${C.syncText(lp.paidThrough)}까지 결제됨` : ''].filter(Boolean).join(' · ');
   $('billStart').hidden = s.status === 'active'; $('billCancel').hidden = s.status !== 'active';
   // 결제 금액은 서버가 준 amount를 그대로 보여 주고, 없거나 이상하면 정가를 보여 준다.
   const amt = Number.isFinite(bill.amount) && bill.amount > 0 ? bill.amount : PRICE;
-  $('billStart').textContent = `카드 등록하고 월 ${won(amt)}원 자동결제`;
+  // 할인은 첫 결제 한 번뿐이라 다음 달부터의 정가를 늘 함께 적는다.
+  const full = Number.isFinite(bill.regularAmount) && bill.regularAmount > 0 ? bill.regularAmount : PRICE;
+  const price = amt === full ? `월 ${won(full)}원` : `첫 달 ${won(amt)}원, 다음 달부터 월 ${won(full)}원`;
+  $('billPrice').textContent = s.status === 'active' ? '' : price;
+  $('billStart').textContent = `카드 등록하고 ${price} 자동결제`;
 }
 async function refreshBill() {
   const uid = auth.user?.id || null;
   if (!auth.available) { bill = null; return drawBill(); }
-  let b = null; try { b = await billReq('GET', '/api/billing'); } catch { /* 예전 서버면 자동결제 없음 */ }
+  let b = null; try { b = await billReq('GET', '/api/billing'); } catch (e) { if (e.status === 404) b = { enabled: false }; } // 404 = 결제 미설정. 그 밖의 오류는 모름(null)
   if ((auth.user?.id || null) !== uid) return; // 기다리는 사이 계정이 바뀌면 버린다
   bill = b ? { ...b, uid } : null; drawBill();
+  $('subDetail').textContent = subInfo(sub).detail; showModeNote(); // 결제 가능 여부를 알게 됐으니 안내 문구도 맞춘다
 }
 const loadToss = () => window.TossPayments ? Promise.resolve(window.TossPayments) : new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'https://js.tosspayments.com/v2/standard';
   s.onload = () => window.TossPayments ? ok(window.TossPayments) : no(new Error('토스 결제창을 불러오지 못했습니다.'));
   s.onerror = () => no(new Error('토스 결제창을 불러오지 못했습니다.')); document.head.append(s);
 });
-$('billStart').onclick = async () => {
-  if (!auth.user) return;
-  $('billStart').disabled = true;
+async function startBilling() {
+  if (!auth.user || C.isMember(teamInfo)) return;
+  const shown = bill?.amount;
+  if (!confirm(`${billTest(bill) ? '[테스트 결제 · 실제 돈이 나가지 않습니다]\n' : ''}MKT IN SEOUL PRO: ${$('billPrice').textContent}\n\n등록한 카드로 30일마다 자동결제되고, 해지하면 다음 결제부터 멈춥니다.\n자동결제에 동의하고 카드 등록 창으로 갈까요?`))
+    return payMsg('카드 등록을 시작하지 않았습니다. 결제되지 않았습니다.');
+  $('payNote').hidden = true;
+  $('billStart').disabled = $('startBtn').disabled = true;
   try {
     if (sync?.dirty) await sync.flush();
     const s = await billReq('POST', '/api/billing/start', {});
+    if (s.mode !== bill?.mode) throw new Error('결제 모드가 바뀌었습니다. 결제 안내를 다시 확인한 뒤 눌러 주세요.'); // 테스트 안내를 보고 실제 결제하는 일 방지
+    if (s.amount !== shown) throw new Error('결제 금액이 바뀌었습니다. 금액을 다시 확인한 뒤 눌러 주세요.'); // 동의한 금액과 다르면 멈춘다
     const TP = await loadToss();
     await TP(s.clientKey).payment({ customerKey: s.customerKey })
-      .requestBillingAuth({ method: 'CARD', successUrl: s.successUrl, failUrl: s.failUrl, customerEmail: s.customerEmail, customerName: auth.user.store || undefined });
+      .requestBillingAuth({ method: 'CARD', successUrl: s.successUrl, failUrl: s.failUrl, customerEmail: s.customerEmail, customerName: brandName() || undefined });
   } catch (e) { toast(e.message || '카드 등록을 시작하지 못했습니다'); await refreshBill(); }
-  finally { $('billStart').disabled = false; }
+  finally { $('billStart').disabled = $('startBtn').disabled = false; }
+}
+$('billStart').onclick = startBilling;
+
+// 상단 브랜드명 → (로그인하지 않았으면) 로그인·가입 → 기존 토스 카드 결제. 서버·결제 설정이 없으면 결제됐다고 하지 않고 준비 중이라고 알린다.
+const payMsg = t => { $('payNote').textContent = t; $('payNote').hidden = false; $('pro').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+const PAY_UNREADY = `카드 결제는 아직 준비 중입니다(운영자 결제 설정 전). 결제되지 않았고 PRO도 열리지 않았습니다. 출시 알림을 사전 신청하면 첫 달만 ${won(EARLY_PRICE)}원이고, 다음 달부터 월 ${won(PRICE)}원입니다.`;
+function drawStart() {
+  const u = auth.user, member = C.isMember(teamInfo);
+  if (!u && $('brandIn').readOnly) $('brandIn').value = ''; // 로그아웃하면 이전 브랜드명을 남기지 않는다
+  $('brandIn').readOnly = !!u; if (u) $('brandIn').value = brandName();
+  const off = payOff();
+  $('payHero').hidden = $('payTag').hidden = !off;
+  $('payStep').textContent = off ? '지금은 카드 결제 준비 중이라 결제할 수 없고 PRO도 열리지 않습니다. 결제가 열리면 금액을 확인하고 자동결제에 동의한 뒤 직접 결제합니다.'
+    : '결제 금액을 확인하고 자동결제에 동의해야 카드 등록 창으로 갑니다. 결제가 확인되면 그 브랜드의 PRO가 열립니다.';
+  $('startBtn').textContent = auth.available === false ? 'PRO 시작 · 준비 중' : !u ? (off ? 'PRO 시작 · 결제 준비 중' : 'PRO 시작') : sub.ok ? 'PRO 이용 중' : member ? '팀원 · 결제 안 함'
+    : bill && bill.uid === u.id && !bill.enabled ? 'PRO 시작 · 준비 중' : billTest(bill) ? 'PRO 시작 · 테스트 결제' : 'PRO 시작';
+  $('startBtn').disabled = !!u && (sub.ok || member);
+}
+$('startForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (auth.available == null) return toast('서버 연결을 확인하는 중입니다. 잠시 뒤 다시 눌러 주세요');
+  if (!auth.available) return payMsg(`이 주소에는 로그인·결제 서버가 아직 연결되지 않아 결제할 수 없습니다. 결제되지 않았습니다. 출시 알림을 사전 신청하면 첫 달만 ${won(EARLY_PRICE)}원이고, 다음 달부터 월 ${won(PRICE)}원입니다.`);
+  if (auth.user) return goPay();
+  const brand = $('brandIn').value.trim();
+  if (!brand) { $('brandIn').focus(); return toast('브랜드명을 먼저 적어 주세요'); }
+  wantPay = true; setAuthTab('signup'); $('aStore').value = brand;
+  $('authMsg').textContent = '가입하거나, 이미 계정이 있으면 로그인 탭에서 로그인하세요. ' + (payOff() ? '지금은 카드 결제 준비 중이라 브랜드 가입만 되고, 결제되지 않습니다.' : '가입만으로 결제되지 않습니다. 금액을 확인하고 자동결제에 동의해야 카드 등록 창으로 갑니다.');
+  $('authDlg').showModal();
+});
+async function goPay() {
+  if (!auth.user) return;
+  if (C.isMember(teamInfo)) return payMsg('팀원은 결제할 수 없습니다. 브랜드 소유자가 결제하면 팀원도 함께 PRO를 씁니다.');
+  if (!bill || bill.uid !== auth.user.id) await refreshBill();
+  if (!auth.user) return;
+  if (!bill) return payMsg('결제 서버 응답을 받지 못했습니다. 결제되지 않았습니다. 잠시 뒤 다시 시도하세요.');
+  if (!bill.enabled) return payMsg(PAY_UNREADY);
+  if (sub.ok || bill.state?.status === 'active') return payMsg(`${brandName() || '이 브랜드'}는 이미 PRO 결제 중입니다. 결제 상태는 아래 '카드 자동결제'에서 봅니다.`);
+  $('payNote').hidden = true;
+  await startBilling();
+}
+
+// ---------- 팀 (GET /api/team, POST /api/team/invite·join·remove·leave). 서버에 없으면 준비 중으로 둔다 ----------
+function drawTeam() {
+  const u = auth.user, ti = teamInfo, t = ti?.team, own = !!t?.owner, has = own && t.members.length > 0, member = C.isMember(ti);
+  const ready = !!(u && ti?.available && t);
+  $('teamOwner').hidden = !(ready && own); $('joinForm').hidden = !(ready && own && !has); $('teamLeave').hidden = !(ready && member);
+  $('teamTag').hidden = !(ready && (has || member)); $('teamTag').textContent = own ? '소유자' : '팀원';
+  $('teamState').textContent = auth.available == null ? '확인 중입니다.' : !auth.available ? '팀 기능은 로그인 서버가 연결된 주소에서 씁니다.' : !u ? '로그인하면 팀원을 초대하거나 초대 코드로 참여할 수 있습니다.'
+    : !ti ? '팀 정보를 확인하는 중입니다.' : !ti.available ? '팀 기능은 준비 중입니다. 지금은 계정 하나로 씁니다.' : !t ? `팀 정보를 불러오지 못했습니다${ti.error ? `(${ti.error})` : ''}. 잠시 뒤 다시 시도하세요.`
+    : has ? `${brandName() || '브랜드'} 팀 소유자입니다. 팀원 ${t.members.length}명.` : member ? `${brandName() || '브랜드'} 팀원입니다. 결제와 팀원 관리는 소유자가 합니다.`
+    : '아직 팀이 없습니다. 이메일로 초대 코드를 만들거나, 받은 코드로 참여하세요.';
+  $('teamList').innerHTML = own ? (t.members.length ? t.members.map(m => `<li><span>${esc(m.email)}</span><button class="btn sm" type="button" data-rm="${esc(m.email)}">내보내기</button></li>`).join('') : '<li>아직 팀원이 없습니다.</li>') : '';
+}
+// 팀 요청 공통: 같은 계정인지 확인하고, 아직 없는 API(404 등)는 준비 중으로 알린다.
+async function teamAct(fn, done) {
+  const id = auth.user?.id; if (!id) return;
+  try { const r = await fn(); if (auth.user?.id !== id) return; await done(r); }
+  catch (e) { if (e.code === 'account' || e.status === 401) return saveFailed(e); toast([404, 405, 501].includes(e.status) ? '팀 기능은 아직 준비 중입니다' : e.message); }
+}
+async function refreshTeam() {
+  const id = auth.user?.id, s = sync; if (!id) return;
+  let ti; try { ti = await C.teamFor(api, id); } catch (e) { if (e.code === 'account') return saveFailed(e); ti = { available: true, team: null, error: e.message }; }
+  if (auth.user?.id !== id || sync !== s) return; // 기다리는 사이 세션이 바뀌면 버린다
+  if (s && ti.team && ti.team.brand !== s.brandId) return saveFailed(C.brandError()); // 팀 가입·탈퇴가 다른 곳에서 일어남
+  if (!ti.team && teamInfo?.team) return; // 잠깐 못 받았으면 알고 있던 팀원 여부를 지우지 않는다
+  teamInfo = ti; drawAuth(); drawBill();
+}
+// 팀에 들어가거나 나오면 보는 브랜드가 바뀐다. 저장하지 않은 변경은 바꾸기 전에 원래 브랜드에 저장하고(실패하면 바꾸지 않음), 새 브랜드로 세션을 다시 연다.
+const switchBrand = (act, msg) => teamAct(async () => { await sync?.flush(); return act(); }, async () => { $('joinCode').value = ''; $('joinAgree').checked = false; toast(msg); await startSession(auth.user); });
+$('inviteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('inviteEmail').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('이메일 주소를 확인하세요');
+  teamAct(() => api.teamInvite(email), async r => {
+    if (!C.validCode(r.code)) throw new Error('초대 코드를 받지 못했습니다.');
+    $('inviteEmail').value = '';
+    $('inviteOut').hidden = false;
+    $('inviteOut').innerHTML = `${esc(email)} 초대 코드: <b>${esc(r.code.trim())}</b><br><span class="note">받는 사람이 로그인한 뒤 이 화면의 '팀 참여'에 넣습니다. 직접 전달하세요. 메일은 보내지 않았습니다.</span>`;
+    await refreshTeam();
+  });
+});
+$('joinCode').addEventListener('input', () => { $('joinAgree').checked = false; }); // 코드가 바뀌면 다시 동의받는다
+$('joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = $('joinCode').value.trim();
+  if (!C.validCode(code)) return toast('받은 초대 코드를 그대로 넣어 주세요');
+  switchBrand(() => api.teamJoin(code), '팀에 참여했습니다');
+});
+$('teamList').addEventListener('click', e => {
+  const email = e.target.closest('[data-rm]')?.dataset.rm; if (!email) return;
+  if (!confirm(`${email} 님을 팀에서 내보낼까요?`)) return;
+  teamAct(() => api.teamRemove(email), async () => { toast('팀원을 내보냈습니다'); await refreshTeam(); });
+});
+$('teamLeave').onclick = () => {
+  if (!confirm('팀에서 나갈까요? 이 브랜드 기록과 PRO는 더 이상 보이지 않고, 이 계정 자신의 기록으로 돌아갑니다.')) return;
+  switchBrand(() => api.teamLeave(), '팀에서 나왔습니다');
 };
 $('billCancel').onclick = async () => {
   if (!confirm('자동결제를 해지할까요? 이미 결제한 기간까지는 PRO가 유지되고, 그 뒤로는 결제하지 않습니다.')) return;
@@ -932,7 +1065,7 @@ async function billReturn() {
   if (!auth.user) { toast('로그인이 풀려 카드 등록을 마치지 못했습니다. 로그인한 뒤 다시 등록해 주세요'); return; }
   try {
     const r = await billReq('POST', '/api/billing/confirm', { authKey: q.get('authKey') || '', customerKey: q.get('customerKey') || '' });
-    toast(r.result === 'done' ? '결제가 확인되어 PRO를 열었습니다' : '결제 결과를 확인하는 중입니다. 잠시 뒤 새로 고침해 주세요');
+    toast(r.result === 'done' ? (billTest(r) ? '테스트 ' : '') + '결제가 확인되어 PRO를 열었습니다' : '결제 결과를 확인하는 중입니다. 잠시 뒤 새로 고침해 주세요');
   } catch (e) { toast(e.message); }
   await refreshConns(); await refreshBill(); $('pro').scrollIntoView();
 }
@@ -947,7 +1080,7 @@ async function refreshConns() {
   if (auth.user?.id !== id) return;
   conns = c;
   if (err && (err.code === 'account' || err.status === 401)) return saveFailed(err);
-  await checkSub();
+  checkSub();
 }
 function drawCollect() {
   $('collect').hidden = !auth.user;
@@ -994,7 +1127,7 @@ render(); checkSub();
   const cb = C.callbackResult(location.search);
   if (cb) { history.replaceState(null, '', location.pathname + cb.search + location.hash); toast(cb.message); }
   auth = await C.detect(api); auth.user = auth.user || null; drawAuth();
-  if (auth.user) await startSession(auth.user);
+  if (auth.user) await startSession(auth.user); else render();
   await refreshBill(); await billReturn();
 })();
 </script></body></html>

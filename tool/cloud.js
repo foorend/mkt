@@ -7,6 +7,9 @@ export class ApiError extends Error {
   constructor(message, status = 0, json = false, code = '') { super(message); this.status = status; this.json = json; this.code = code; }
 }
 
+// 화면이 붙잡은 브랜드와 서버가 돌려준 브랜드가 다를 때. 저장·병합을 멈추고 다시 로그인하게 한다.
+export const brandError = () => new ApiError('이 계정의 브랜드가 바뀌어 저장과 병합을 멈췄습니다. 다시 로그인하세요.', 401, true, 'brand');
+
 const MSG = { 0: '서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.', 401: '로그인이 필요합니다.', 409: '다른 곳에서 먼저 바뀌었습니다.', 429: '요청이 많습니다. 잠시 뒤 다시 시도하세요.' };
 
 // ---------- API ----------
@@ -29,10 +32,15 @@ export function client(fetchFn = (...a) => globalThis.fetch(...a)) {
     login: f => req('POST', '/api/login', f),
     logout: () => req('POST', '/api/logout', {}),
     load: () => req('GET', '/api/data'),
-    save: (data, version) => req('PUT', '/api/data', { data, version }),
+    save: (data, version, brandId) => req('PUT', '/api/data', { brandId, data, version }),
     connections: () => req('GET', '/api/connections'),
     igStart: () => req('POST', '/api/instagram/start', {}),
     igDisconnect: () => req('POST', '/api/instagram/disconnect', {}),
+    team: () => req('GET', '/api/team'),
+    teamInvite: email => req('POST', '/api/team/invite', { email }),
+    teamJoin: code => req('POST', '/api/team/join', { code }),
+    teamRemove: email => req('POST', '/api/team/remove', { email }),
+    teamLeave: () => req('POST', '/api/team/leave', {}),
   };
 }
 
@@ -59,7 +67,7 @@ export function checkSignup({ email, password, store, query } = {}, signup = tru
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
 const arr = a => Array.isArray(a) ? a : [];
 const nonneg = v => { const n = +v; return Number.isFinite(n) && n >= 0 ? n : 0; };
-export const emptyData = (owner = '') => ({ v: 1, owner, sales: [], posts: [], seeding: {}, store: '', basics: [], license: '' });
+export const emptyData = (owner = '') => ({ v: 1, owner, sales: [], posts: [], seeding: {}, store: '', basics: [], license: '', items: [], counts: [], keyword: null });
 
 export function normSale(d) {
   const date = isObj(d) && normDate(d.date), amount = isObj(d) ? +d.amount : NaN;
@@ -67,6 +75,16 @@ export function normSale(d) {
   const s = { date, amount, orders: nonneg(d.orders), adNaver: nonneg(d.adNaver), adMeta: nonneg(d.adMeta) };
   return { ...s, ad: !!d.ad || s.adNaver + s.adMeta > 0 };
 }
+// 재고(record.html)와 검색어 설정(keyword.html)
+const text = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+const normItem = i => isObj(i) && text(i.name, 60) ? { name: text(i.name, 60), unit: text(i.unit, 20) } : null;
+function normCount(c) {
+  const date = isObj(c) && normDate(c.date), item = isObj(c) ? text(c.item, 60) : '', left = isObj(c) ? parseFloat(c.left) : NaN;
+  return date && item && Number.isFinite(left) && left >= 0 ? { date, item, left, inbound: nonneg(c.inbound) } : null;
+}
+const normKeyword = k => isObj(k) ? { name: text(k.name, 60), areas: text(k.areas, 300), type: text(k.type, 60), menus: text(k.menus, 300),
+  situations: [...new Set(arr(k.situations).filter(s => typeof s === 'string'))].slice(0, 30) } : null;
+const itemKey = i => i.name, countKey = c => `${c.date}|${c.item}`;
 const byKey = (list, key) => [...new Map(list.map(x => [key(x), x])).values()];
 export function normData(d, owner = '') {
   const o = isObj(d) ? d : {};
@@ -76,10 +94,12 @@ export function normData(d, owner = '') {
     sales: byKey(arr(o.sales).map(normSale).filter(Boolean), d => d.date).sort((a, b) => a.date < b.date ? 1 : -1),
     posts: sortLatest(byKey(arr(o.posts).map(normPost).filter(Boolean), postKey)), seeding,
     store: String(o.store ?? '').slice(0, 60), basics: [...new Set(arr(o.basics).filter(i => Number.isInteger(i) && i >= 0 && i < 8))],
-    license: typeof o.license === 'string' ? o.license.trim() : '' };
+    license: typeof o.license === 'string' ? o.license.trim() : '',
+    items: byKey(arr(o.items).map(normItem).filter(Boolean), itemKey), counts: byKey(arr(o.counts).map(normCount).filter(Boolean), countKey),
+    keyword: normKeyword(o.keyword) };
 }
-// 저장된 데이터에 다른 계정 표시가 있으면 쓰지 않는다(공용 기기·탭 전환으로 섞이는 것 방지).
-export const foreign = (d, userId) => isObj(d) && typeof d.owner === 'string' && d.owner !== '' && d.owner !== userId;
+// 저장된 데이터에 다른 브랜드 표시(owner = 브랜드 소유자 ID)가 있으면 쓰지 않는다(공용 기기·탭 전환으로 섞이는 것 방지).
+export const foreign = (d, brandId) => isObj(d) && typeof d.owner === 'string' && d.owner !== '' && d.owner !== brandId;
 
 // 서버 posts 표의 행({channel,url,data}) 또는 게시물 객체를 받아 화면용으로 맞춘다.
 export function normServerPosts(list) {
@@ -108,28 +128,34 @@ export function merge3(base, local, remote) {
     sales: [...mergeMap(toMap(base.sales, d => d.date), toMap(local.sales, d => d.date), toMap(remote.sales, d => d.date)).values()].sort((a, b) => a.date < b.date ? 1 : -1),
     posts: sortLatest([...mergeMap(toMap(base.posts, postKey), toMap(local.posts, postKey), toMap(remote.posts, postKey)).values()]),
     seeding: Object.fromEntries(mergeMap(new Map(Object.entries(base.seeding)), new Map(Object.entries(local.seeding)), new Map(Object.entries(remote.seeding)))),
-    store: scalar('store'), basics: scalar('basics'), license: scalar('license') };
+    store: scalar('store'), basics: scalar('basics'), license: scalar('license'), // 필드 순서는 normData와 같게(pull이 문자열로 비교)
+    items: [...mergeMap(toMap(base.items, itemKey), toMap(local.items, itemKey), toMap(remote.items, itemKey)).values()],
+    counts: [...mergeMap(toMap(base.counts, countKey), toMap(local.counts, countKey), toMap(remote.counts, countKey)).values()], keyword: scalar('keyword') };
 }
 
 // ---------- 동기화 ----------
-// 저장 전마다 /api/me로 지금 로그인한 계정이 불러온 계정과 같은지 확인한다. 다르면 저장하지 않는다.
-export function createSync({ api, userId, delay = 800, onState = () => {}, onMerged = () => {}, onError = () => {}, timer = { set: setTimeout, clear: clearTimeout } }) {
-  let base = emptyData(userId), data = emptyData(userId), version = null, dirty = false, t = null, saving = null, stopped = false;
+// 불러오기·저장 전마다 /api/me로 지금 로그인한 계정이 처음 계정과 같은지 확인한다. 다르면 저장하지 않는다.
+// brandId는 세션에 고정한다(팀 정보에서 받았으면 그 값, 없으면 첫 응답 값). 이후 GET의 brandId가 다르면 저장·병합을 모두 멈춘다.
+export function createSync({ api, userId, brandId = null, delay = 800, onState = () => {}, onMerged = () => {}, onError = () => {}, timer = { set: setTimeout, clear: clearTimeout } }) {
+  let base = emptyData(), data = emptyData(), version = null, dirty = false, t = null, saving = null, stopped = false;
   const clone = d => JSON.parse(JSON.stringify(d));
   async function sameUser() {
     const id = validUser((await api.me()).user)?.id;
     if (id !== userId) { stopped = true; throw new ApiError('로그인한 계정이 바뀌어 저장을 멈췄습니다. 다시 로그인하세요.', 401, true, 'account'); }
   }
   async function fetchRemote() {
+    await sameUser();
     const r = await api.load();
-    if (foreign(r.data, userId)) { stopped = true; throw new ApiError('다른 계정의 데이터가 와서 쓰지 않았습니다. 다시 로그인하세요.', 401, true, 'account'); }
-    return { data: normData(r.data, userId), version: r.version ?? null, posts: normServerPosts(r.posts) };
+    if (typeof r.brandId !== 'string' || !r.brandId) { stopped = true; throw new ApiError('서버가 브랜드 정보를 보내지 않아 기록을 열지 않았습니다. 잠시 뒤 새로 고침해 주세요.', 502, true, 'nobrand'); }
+    brandId ??= r.brandId;
+    if (r.brandId !== brandId || foreign(r.data, brandId)) { stopped = true; throw brandError(); }
+    return { data: normData(r.data, brandId), version: r.version ?? null, posts: normServerPosts(r.posts) };
   }
   async function run() {
     for (let i = 0; i < 3; i++) {
       await sameUser();
       const snap = clone(data); dirty = false;
-      try { version = (await api.save(snap, version)).version ?? version; base = snap; onState(dirty ? 'pending' : 'saved'); return true; }
+      try { version = (await api.save(snap, version, brandId)).version ?? version; base = snap; onState(dirty ? 'pending' : 'saved'); return true; }
       catch (e) {
         dirty = true;
         if (e.status !== 409) throw e;
@@ -152,10 +178,21 @@ export function createSync({ api, userId, delay = 800, onState = () => {}, onMer
     get data() { return data; },
     get dirty() { return dirty; },
     get version() { return version; },
+    get brandId() { return brandId; },
     async load() { const r = await fetchRemote(); base = r.data; data = clone(r.data); version = r.version; dirty = false; return r; },
+    // 서버 값을 다시 받아 이 화면의 저장 전 변경과 합친다(다른 기기·팀원이 바꾼 것 반영). 저장 중이면 끝난 뒤에, 받는 사이 저장이 시작되면 버린다.
+    async pull() {
+      while (saving) await saving.catch(() => {});
+      if (stopped) return null;
+      const before = JSON.stringify(data), r = await fetchRemote();
+      if (saving || stopped) return null;
+      data = merge3(base, data, r.data); base = r.data; version = r.version;
+      return { ...r, changed: JSON.stringify(data) !== before };
+    },
     change(fn) {
       if (stopped) throw new ApiError('저장이 멈춘 상태입니다. 다시 로그인하세요.', 401, true, 'account');
-      fn(data); dirty = true; onState('pending');
+      // 서버에서 받은 값과 같은 모양으로 맞춰야 병합이 바뀐 것과 지운 것을 바르게 가린다.
+      fn(data); data = normData(data, brandId ?? ''); dirty = true; onState('pending');
       if (t) timer.clear(t);
       t = timer.set(() => { t = null; flush().catch(onError); }, delay);
     },
@@ -165,7 +202,7 @@ export function createSync({ api, userId, delay = 800, onState = () => {}, onMer
 }
 
 // ---------- 서버(운영자) PRO 승인 ----------
-// 로그인한 계정의 PRO는 서버 subscriptions 표의 승인 기간으로만 연다. 브라우저 이용권 문자열은 로그인하지 않은 이 기기 전용이다.
+// 로그인한 계정의 PRO는 서버 subscriptions 표의 승인 기간으로만 연다. 브라우저에 남은 예전 이용권으로는 열지 않는다.
 // 응답이 없거나 만료일을 읽을 수 없거나 기간이 지났으면 닫고, 닫힌 이유(none·expired·revoked·scheduled·unknown)를 돌려준다.
 export function serverAccess(c, now = Date.now()) {
   const exp = c?.pro?.active === true ? Date.parse(c.pro.expiresAt) : NaN;
@@ -178,6 +215,26 @@ export async function connectionsFor(api, userId) {
   if (validUser((await api.me()).user)?.id !== userId) throw new ApiError('로그인한 계정이 바뀌었습니다. 다시 로그인하세요.', 401, true, 'account');
   return isObj(c) ? c : null;
 }
+
+// ---------- 팀(브랜드 공유) ----------
+// GET /api/team {owner, brand: 소유자 ID, brandName: 표시명, members:[{email}], active: 서버 PRO 여부}. 모양이 다르면 null.
+// 팀원 여부는 owner로만 정한다. active(유료 여부)와 섞지 않는다. brandName은 표시용이라 없으면 ''.
+export function normTeam(t) {
+  if (!isObj(t) || typeof t.owner !== 'boolean' || typeof t.active !== 'boolean' || typeof t.brand !== 'string' || !t.brand || !Array.isArray(t.members)) return null;
+  const emails = t.members.filter(m => isObj(m) && typeof m.email === 'string' && /^[^\s@]+@[^\s@]+$/.test(m.email.trim())).map(m => m.email.trim().toLowerCase());
+  return { owner: t.owner, active: t.active, brand: t.brand, brandName: String(t.brandName ?? '').trim().slice(0, 60), members: [...new Set(emails)].map(email => ({ email })) };
+}
+// 팀 API가 아직 배포되지 않은 서버(404·405·501·JSON 아님·모양 다름)는 available:false. 연결 실패·그 밖의 서버 오류는 던진다.
+export async function teamFor(api, userId) {
+  let j;
+  try { j = await api.team(); }
+  catch (e) { if (e.status !== 0 && (!e.json || [404, 405, 501].includes(e.status))) return { available: false, team: null }; throw e; }
+  if (validUser((await api.me()).user)?.id !== userId) throw new ApiError('로그인한 계정이 바뀌었습니다. 다시 로그인하세요.', 401, true, 'account');
+  const team = normTeam(j);
+  return team ? { available: true, team } : { available: false, team: null };
+}
+export const isMember = info => info?.team?.owner === false;
+export const validCode = c => typeof c === 'string' && /^\S{4,128}$/.test(c.trim());
 
 // ---------- 표시 ----------
 // lastSync: ISO 문자열, 초 또는 밀리초. 한국 시간으로.
